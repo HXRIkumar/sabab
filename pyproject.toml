@@ -1,0 +1,25 @@
+[project]
+name = "sabab"
+version = "0.1.0"
+description = "Hears every call, finds the one reason a score fell, gets it fixed, and calls the customer back."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = ["fastapi>=0.115", "uvicorn>=0.30", "numpy>=1.26", "httpx>=0.27"]
+
+[project.optional-dependencies]
+models = ["mlx-lm>=0.28", "mlx-whisper>=0.4", "onnxruntime>=1.20", "tokenizers>=0.20", "scikit-learn>=1.5", "scipy>=1.13", "supertonic>=1.0", "huggingface_hub>=0.30"]
+dev = ["pytest>=8", "ruff>=0.6", "playwright>=1.48"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sabab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
