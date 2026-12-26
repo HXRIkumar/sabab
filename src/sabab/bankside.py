@@ -57,7 +57,7 @@ class Bankside:
         if kind == "task":  # a person in the bank does the work. For some cases the first repair doesn't help.
             return dict(done=True, works=not (b["week"] in self.bad and b["round"] == 1))
         if kind == "nudge":
-            return dict(ok=True)
+            return dict(done=h("done", b["call"], b["turn"]) < 0.6)
         if kind == "phone":  # one sentence to a customer, and what they answer
             c, lang = b["customer"], b["lang"]
             works = b["works"] and h("fix", c, b["case"]) > 0.05  # even a good repair misses a few people

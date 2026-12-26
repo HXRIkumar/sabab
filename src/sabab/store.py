@@ -102,6 +102,11 @@ class Store:
         with self.tx() as db:
             db.execute("UPDATE jobs SET state='waiting', ready_at=?, error=? WHERE id=? AND token=?", (time.time() + wait, error[:500], job["id"], job["token"]))
 
+    def later(self, job, at: float):
+        """Not now. Goes back to the queue for a set time, and this doesn't count as a failed try."""
+        with self.tx() as db:
+            db.execute("UPDATE jobs SET state='waiting', ready_at=?, tries=tries-1 WHERE id=? AND token=?", (at, job["id"], job["token"]))
+
     def saved(self, key: str):
         r = self.db.execute("SELECT value FROM steps WHERE key=?", (key,)).fetchone()
         return json.loads(r["value"]) if r else None

@@ -6,7 +6,7 @@
     watch    after the fix: line up a call back for everyone who called about it
     call     one call back, sentence by sentence
     settle   all answers are in: close the case, or open it again
-    promise  a promise is due soon and nothing happened yet: remind the owner
+    promise  the day before a promise is due: is it done? If not, remind the person who made it
 """
 
 from __future__ import annotations
@@ -18,12 +18,13 @@ import time
 import urllib.request
 from pathlib import Path
 
-from sabab.callback import Callback
+from sabab.callback import Callback, may_call, next_opening
 from sabab.store import LostLease, Store
 from sabab.trial import Bank
 from sabab.world import bank
 
 BATCH = 25
+ZONE = dt.timezone(dt.timedelta(hours=4))  # Dubai
 ENOUGH_NO = 0.2  # if more than this share says "no", the fix did not work
 
 
@@ -74,13 +75,18 @@ class Worker:
     # ---- hearing and judging ------------------------------------------------------------------------------
 
     def do_read(self, job):
-        w, out = job["body"]["week"], []
+        w, out, promises = job["body"]["week"], [], []
         for cid in job["body"]["calls"]:
-            out.append((cid, w, json.dumps(self.reader.read(self.data.calls[cid]), ensure_ascii=False)))
+            r = self.reader.read(self.data.calls[cid])
+            out.append((cid, w, json.dumps(r, ensure_ascii=False)))
+            promises += [(cid, p) for p in r["promises"]]
             if self.speed:
                 time.sleep(self.speed)
         with self.store.finish(job) as db:
             db.executemany("INSERT OR IGNORE INTO readings VALUES(?,?,?)", out)
+            for cid, p in promises:  # wake up in the morning of the day before it is due
+                eve = dt.datetime.combine(dt.date.fromisoformat(p["due"]) - dt.timedelta(days=1), dt.time(9), ZONE)
+                self.store.put(db, f"promise:{cid}:{p['turn']}", "promise", dict(call=cid, turn=p["turn"], due=p["due"], agent=self.data.calls[cid]["agent"]), prio=7, ready_at=eve.timestamp())
             want = int(db.execute("SELECT value FROM meta WHERE key=?", (f"calls:{w}",)).fetchone()[0])
             have = db.execute("SELECT COUNT(*) FROM readings WHERE week=?", (w,)).fetchone()[0]
             if have == want:  # the last batch of this week starts the trial, in the same transaction
@@ -129,6 +135,9 @@ class Worker:
 
     def do_call(self, job):
         """One phone call. Every sentence has its own key, so a new worker continues where the last one died."""
+        now = dt.datetime.now(ZONE)
+        if os.environ.get("SABAB_HOURS") != "off" and not may_call(now):  # nobody is called at night. The tests switch this off.
+            return self.store.later(job, next_opening(now).timestamp())
         b = job["body"]
         c, p = self.store.case(b["case"]), self.data.by_id[b["customer"]]
         talk = Callback(p["name"], p["lang"], c["title"])
@@ -167,9 +176,11 @@ class Worker:
                 self.store.note(db, b["case"], "customers", "reopened", dict(yes=len(yes), no=len(no)))
 
     def do_promise(self, job):
-        post(self.url, job["id"], "nudge", job["body"])
+        """Ask the bank's system if it is done. If not, it reminds the person who promised."""
+        a = post(self.url, job["id"], "nudge", job["body"])
         with self.store.finish(job) as db:
-            self.store.note(db, None, "sabab", "reminded", job["body"])
+            if not a["done"]:
+                self.store.note(db, None, "sabab", "reminded", job["body"])
 
 
 def move(db, case_id: str, old: str, new: str, **more):

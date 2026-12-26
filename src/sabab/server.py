@@ -80,7 +80,12 @@ class Engine:
         for pid, p in list(self.workers.items()):
             if p.poll() is not None:
                 del self.workers[pid]
-        if self.ended is None:
+        if self.ended is not None:  # the job is done, so nobody has to stay
+            for p in self.workers.values():
+                p.kill()
+                p.wait()
+            self.workers.clear()
+        else:
             while len(self.workers) < self.want:
                 self.spawn()
 

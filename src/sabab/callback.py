@@ -44,6 +44,11 @@ def may_call(now: dt.datetime) -> bool:
     return OPENS <= now.hour < CLOSES
 
 
+def next_opening(now: dt.datetime) -> dt.datetime:
+    day = now if now.hour < OPENS else now + dt.timedelta(days=1)
+    return day.replace(hour=OPENS, minute=0, second=0, microsecond=0)
+
+
 class Callback:
     """One call. Feed it what the customer says, it answers with (line, outcome or None)."""
 

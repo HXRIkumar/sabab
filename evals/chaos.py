@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def run(data, weeks, kills, port, seed=0, workers=4, mode="recorded", approve_first=3, only=None):
     rng = random.Random(seed)
     tmp = Path(tempfile.mkdtemp(prefix="sabab-", dir=ROOT / "run"))
-    env = {**os.environ, "SABAB_MODE": mode, "SABAB_LEASE": "2.0", "SABAB_MAX_TRIES": "60", "SABAB_SPEED": "0.002" if kills else "0", "PYTHONPATH": str(ROOT / "src")}
+    env = {**os.environ, "SABAB_MODE": mode, "SABAB_LEASE": "2.0", "SABAB_MAX_TRIES": "60", "SABAB_HOURS": "off", "SABAB_SPEED": "0.002" if kills else "0", "PYTHONPATH": str(ROOT / "src")}
     store = Store(tmp / "work.db")
     fill(store, data, weeks)
     weeks[-1]  # for one case the first repair will not help
@@ -78,7 +78,7 @@ def run(data, weeks, kills, port, seed=0, workers=4, mode="recorded", approve_fi
             seconds=round(time.time() - t0, 1), kills=killed, bank_kills=bank_kills, calls=len(rows), dead=store.db.execute("SELECT COUNT(*) FROM jobs WHERE state='dead'").fetchone()[0],
             retried=store.db.execute("SELECT COUNT(*) FROM jobs WHERE tries>1").fetchone()[0], effects=effects,
             readings=hashlib.sha256("".join(r["value"] for r in rows).encode()).hexdigest(), findings=hashlib.sha256("".join(r["value"] for r in finds).encode()).hexdigest(),
-            cases=[dict(id=c["id"], state=c["state"], rounds=c["round"], yes=c.get("yes"), no=c.get("no"), handed=len(c.get("handed", [])), called=len(c["callers"])) for c in cases if c["id"] in approved],
+            reminded=store.db.execute("SELECT COUNT(*) FROM events WHERE what='reminded'").fetchone()[0], cases=[dict(id=c["id"], state=c["state"], rounds=c["round"], yes=c.get("yes"), no=c.get("no"), handed=len(c.get("handed", [])), called=len(c["callers"])) for c in cases if c["id"] in approved],
             events=[dict(case=e["case_id"], who=e["who"], what=e["what"]) for e in store.db.execute("SELECT * FROM events WHERE case_id IS NOT NULL ORDER BY n") if e["case_id"] in approved],
         ), killed
     finally:
@@ -107,7 +107,7 @@ def main():
     checks = {
         "every call read, in every run": every(lambda r: r["calls"] == want), "no job given up": every(lambda r: r["dead"] == 0), "same readings as without kills, byte for byte": every(lambda r: r["readings"] == calm["readings"]),
         "same findings as without kills, byte for byte": every(lambda r: r["findings"] == calm["findings"]), "no outside action done twice": every(lambda r: r["effects"]["acted_twice"] == 0),
-        "same outside actions as without kills": every(lambda r: r["effects"]["acted"] == calm["effects"]["acted"]), "at least 3 cases closed by customers": every(lambda r: sum(c["state"] == "closed" for c in r["cases"]) >= 3),
+        "every reminder sent once": every(lambda r: r["reminded"] == calm["reminded"] > 0), "same outside actions as without kills": every(lambda r: r["effects"]["acted"] == calm["effects"]["acted"]), "at least 3 cases closed by customers": every(lambda r: sum(c["state"] == "closed" for c in r["cases"]) >= 3),
         "one bad fix was opened again": every(lambda r: any(c["rounds"] > 1 for c in r["cases"])),
     }
     asked, acted = sum(x["effects"]["asked"] for x in runs), sum(x["effects"]["acted"] for x in runs)

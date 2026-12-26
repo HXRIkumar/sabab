@@ -125,5 +125,38 @@ def test_a_stranger_does_not_hear_why_we_call():
     assert "card" not in first + second
 
 
+def test_nobody_is_called_at_night(store, monkeypatch):
+    from sabab import work
+
+    class Night(dt.datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 6, 5, 21, 30, tzinfo=tz)
+
+    monkeypatch.setattr(work.dt, "datetime", Night)
+    monkeypatch.delenv("SABAB_HOURS", raising=False)
+    monkeypatch.setattr(work, "post", lambda *a: pytest.fail("it called at night"))
+    with store.tx() as db:
+        store.put(db, "call:1", "call", dict(case="case-1", round=1, customer="C1"))
+    work.Worker(store, None, None, None, "http://nowhere").step()
+    row = store.db.execute("SELECT * FROM jobs").fetchone()
+    assert row["state"] == "waiting" and row["tries"] == 0
+    assert dt.datetime.fromtimestamp(row["ready_at"], work.ZONE).strftime("%d %H:%M") == "06 09:00"
+
+
+def test_a_promise_wakes_up_the_day_before(store):
+    from sabab import work
+
+    call = dict(id="K1", week=0, agent="Reem", turns=[])
+    data = type("D", (), dict(calls={"K1": call}, weeks=[0]))
+    reader = type("R", (), dict(read=lambda self, c: dict(call="K1", problem=None, mood=None, promises=[dict(turn=6, due="2099-07-22", sure=1)])))()
+    with store.tx() as db:
+        db.execute("INSERT INTO meta VALUES('calls:0', '1')")
+        store.put(db, "read:0", "read", dict(week=0, calls=["K1"]))
+    work.Worker(store, data, reader, None, "http://nowhere").step()
+    row = store.db.execute("SELECT * FROM jobs WHERE kind='promise'").fetchone()
+    assert dt.datetime.fromtimestamp(row["ready_at"], work.ZONE).strftime("%Y-%m-%d %H") == "2099-07-21 09"
+
+
 def test_calling_hours():
     assert may_call(dt.datetime(2026, 6, 5, 9)) and not may_call(dt.datetime(2026, 6, 5, 18)) and not may_call(dt.datetime(2026, 6, 5, 7, 59))
