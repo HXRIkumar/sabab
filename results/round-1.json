@@ -1,0 +1,425 @@
+{
+ "total": {
+  "causes_found": 12,
+  "causes": 12,
+  "wrong_blame": 0,
+  "said_unsure": 0,
+  "false_alarms": 0,
+  "quiet_weeks": 4,
+  "quotes_checked": 1605,
+  "quotes_made_up": 0,
+  "promise_recall": 1.0,
+  "promise_precision": 1.0,
+  "promises": 1329,
+  "problem_line": 1.0,
+  "mood_recall": 1.0,
+  "mood_precision": 1.0,
+  "calls": 5000,
+  "read_seconds": 73.4,
+  "judge_seconds": 30.5,
+  "bank": "dev",
+  "label": "round-1"
+ },
+ "weeks": [
+  {
+   "week": 4,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 27.1,
+    "usual": 38.4,
+    "last": 37.5,
+    "fair": 27.2,
+    "fair_usual": 38.4,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Card refused outside the country",
+   "change": "Stricter fraud rule for credit cards used abroad",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. The hotel could not charge my card, it was declined three times.",
+   "named_change": "Stricter fraud rule for credit cards used abroad",
+   "size": {
+    "points": 8.1,
+    "without": 35.2
+   },
+   "ok": true
+  },
+  {
+   "week": 5,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 26.1,
+    "usual": 37.5,
+    "last": 27.1,
+    "fair": 25.9,
+    "fair_usual": 37.6,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Accounts blocked over an old ID copy",
+   "change": "Business accounts with an old ID copy are now blocked automatically",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "My account is blocked because of an ID copy I already sent.",
+   "named_change": "Business accounts with an old ID copy are now blocked automatically",
+   "size": {
+    "points": 11.2,
+    "without": 37.3
+   },
+   "ok": true
+  },
+  {
+   "week": 6,
+   "kind": "mix",
+   "said": "quiet",
+   "score": {
+    "now": 32.5,
+    "usual": 36.4,
+    "last": 26.1,
+    "fair": 39.3,
+    "fair_usual": 36.6,
+    "answers": 1100,
+    "se": 2.1
+   },
+   "ok": true,
+   "reason": "mix"
+  },
+  {
+   "week": 7,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 29.2,
+    "usual": 35.0,
+    "last": 32.5,
+    "fair": 29.1,
+    "fair_usual": 38.4,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "The chat helper doesn't understand Arabic",
+   "change": "New chat helper switched on for Arabic",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "السلام عليكم. أكتب بالعربي والشات يرد علي بكلام ثاني.",
+   "named_change": "New chat helper switched on for Arabic",
+   "size": {
+    "points": 7.5,
+    "without": 36.7
+   },
+   "ok": true
+  },
+  {
+   "week": 8,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 29.9,
+    "usual": 30.9,
+    "last": 29.2,
+    "fair": 29.7,
+    "fair_usual": 33.4,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Payment alerts stopped coming",
+   "change": "Payment alerts for Network A numbers moved to a new message route",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. The payment alerts stopped, I saw a charge by accident.",
+   "named_change": "Payment alerts for Network A numbers moved to a new message route",
+   "size": {
+    "points": 14.4,
+    "without": 44.3
+   },
+   "ok": true
+  },
+  {
+   "week": 9,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.3,
+    "usual": 29.5,
+    "last": 29.9,
+    "fair": 28.0,
+    "fair_usual": 29.4,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "The app refuses the right password",
+   "change": "New password rules in the iPhone app, version 6.9",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. I am locked out of the app since the update, it refuses my password.",
+   "named_change": "New password rules in the iPhone app, version 6.9",
+   "size": {
+    "points": 9.9,
+    "without": 38.2
+   },
+   "ok": true
+  },
+  {
+   "week": 10,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 34.5,
+    "usual": 28.7,
+    "last": 28.3,
+    "fair": 34.5,
+    "fair_usual": 28.6,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "hidden": "Chequebook orders get lost",
+   "change": "Chequebook printing for Ajman moved to a new print shop",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "I ordered a chequebook 8 days ago and it never came.",
+   "named_change": "Chequebook printing for Ajman moved to a new print shop",
+   "size": {
+    "points": 6.5,
+    "without": 41.0
+   },
+   "ok": true
+  },
+  {
+   "week": 11,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 26.7,
+    "usual": 29.5,
+    "last": 34.5,
+    "fair": 26.7,
+    "fair_usual": 29.4,
+    "answers": 1100,
+    "se": 2.4
+   },
+   "hidden": "Phone payments fail at the till",
+   "change": "Tap-to-pay on Android switched to a new wallet service",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. Tap to pay fails in every shop since this week.",
+   "named_change": "Tap-to-pay on Android switched to a new wallet service",
+   "size": {
+    "points": 16.3,
+    "without": 43.0
+   },
+   "ok": true
+  },
+  {
+   "week": 12,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 25.1,
+    "usual": 29.5,
+    "last": 26.7,
+    "fair": 25.6,
+    "fair_usual": 29.4,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Loan instalment taken twice",
+   "change": "Loan collection for salary accounts moved to a new nightly run",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. You took my loan instalment twice this month.",
+   "named_change": "Loan collection for salary accounts moved to a new nightly run",
+   "size": {
+    "points": 12.2,
+    "without": 37.3
+   },
+   "ok": true
+  },
+  {
+   "week": 13,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 38.7,
+    "usual": 28.7,
+    "last": 25.1,
+    "fair": 38.8,
+    "fair_usual": 28.6,
+    "answers": 1100,
+    "se": 2.1
+   },
+   "hidden": "Branch appointments cancelled at the door",
+   "change": "Branch appointments in Fujairah moved to a new booking page",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. They cancelled my branch appointment when I was already there.",
+   "named_change": "Branch appointments in Fujairah moved to a new booking page",
+   "size": {
+    "points": 3.7,
+    "without": 42.4
+   },
+   "ok": true
+  },
+  {
+   "week": 14,
+   "kind": "mix",
+   "said": "quiet",
+   "score": {
+    "now": 30.2,
+    "usual": 29.1,
+    "last": 38.7,
+    "fair": 37.8,
+    "fair_usual": 28.9,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "ok": true,
+   "reason": "mix"
+  },
+  {
+   "week": 15,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 31.1,
+    "usual": 29.2,
+    "last": 30.2,
+    "fair": 31.7,
+    "fair_usual": 31.3,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Online payments switched off",
+   "change": "Online payments are now off by default on student cards",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Every website refuses my card since this week.",
+   "named_change": "Online payments are now off by default on student cards",
+   "size": {
+    "points": 8.8,
+    "without": 39.9
+   },
+   "ok": true
+  },
+  {
+   "week": 16,
+   "kind": "noise",
+   "said": "quiet",
+   "score": {
+    "now": 34.5,
+    "usual": 30.6,
+    "last": 31.1,
+    "fair": 34.8,
+    "fair_usual": 33.1,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "ok": true,
+   "reason": "noise"
+  },
+  {
+   "week": 17,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 32.0,
+    "usual": 30.6,
+    "last": 34.5,
+    "fair": 31.6,
+    "fair_usual": 33.3,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Cash put in the machine doesn't show up",
+   "change": "Cash deposit machines in Al Ain got a new counting unit",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. I put 8 dirhams in the deposit machine and it is not in my account.",
+   "named_change": "Cash deposit machines in Al Ain got a new counting unit",
+   "size": {
+    "points": 7.7,
+    "without": 39.7
+   },
+   "ok": true
+  },
+  {
+   "week": 18,
+   "kind": "noise",
+   "said": "quiet",
+   "score": {
+    "now": 34.6,
+    "usual": 31.5,
+    "last": 32.0,
+    "fair": 35.6,
+    "fair_usual": 33.3,
+    "answers": 1100,
+    "se": 2.1
+   },
+   "ok": true,
+   "reason": "noise"
+  },
+  {
+   "week": 19,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 27.5,
+    "usual": 33.3,
+    "last": 34.6,
+    "fair": 28.3,
+    "fair_usual": 35.2,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Personal banker never answers",
+   "change": "Personal bankers for premium clients were regrouped into new teams",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 1.0,
+   "named": "Hello. I had a relationship manager and now nobody picks up.",
+   "named_change": "Personal bankers for premium clients were regrouped into new teams",
+   "size": {
+    "points": 12.0,
+    "without": 39.5
+   },
+   "ok": true
+  }
+ ]
+}

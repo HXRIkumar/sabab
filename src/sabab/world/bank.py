@@ -9,6 +9,7 @@ import datetime as dt
 import gzip
 import json
 import random
+import re
 from pathlib import Path
 
 LEAD = 4  # weeks without any hidden cause, so the system can learn what normal looks like
@@ -55,8 +56,10 @@ def nps(scores) -> float:
     return 100 * (sum(x >= 9 for x in s) - sum(x <= 6 for x in s)) / max(1, len(s))
 
 
-def build(words, seed: int, calls_total: int = CALLS):
+def build(words, seed: int, calls_total: int = CALLS, hard: bool = False):
+    """hard: smaller hits, fewer answers, speech errors, split lines, changes nobody wrote down, a trap in quiet weeks."""
     rng = random.Random(seed)
+    extra_rng = random.Random(seed + 1)  # only used when hard, so the normal bank stays the same
     people = []
     for i in range(24000):
         lang = pick(rng, LANGS)
@@ -101,11 +104,18 @@ def build(words, seed: int, calls_total: int = CALLS):
         in_slice = [c for c in people if cause and all(c[k] == v for k, v in cause["who"].items())]
         share = len(in_slice) / len(people)
         rate = min(0.62, 0.085 / share) if cause else 0  # about 8% of all customers are hit
+        force = 5.2
+        if hard and cause:
+            rate *= extra_rng.uniform(0.5, 1.0)
+            force = extra_rng.uniform(3.4, 5.2)
+            p["unlisted"] = extra_rng.random() < 0.25
         hit = {c["id"] for c in in_slice if rng.random() < rate}
 
         # the list of changes: the guilty one, one for the trail, and ordinary ones, some in the same place
         if cause:
-            changes.append(dict(id=f"X{len(changes):03d}", day=str(start + dt.timedelta(days=p["day0"] - rng.choice([0, 1, 2]))), text=cause["change"], _guilty=w))
+            guilty_change = dict(id=f"X{len(changes):03d}", day=str(start + dt.timedelta(days=p["day0"] - rng.choice([0, 1, 2]))), text=cause["change"], _guilty=w)
+            if not p.get("unlisted"):
+                changes.append(guilty_change)
         if p.get("trail"):
             changes.append(dict(id=f"X{len(changes):03d}", day=str(start + dt.timedelta(days=rng.choice([-1, 0, 1]))), text=p["trail"]["change"]))
         for _ in range(rng.choice([3, 4, 5])):
@@ -116,7 +126,7 @@ def build(words, seed: int, calls_total: int = CALLS):
         def score(c, day, extra=0.0):
             mu = MU[c["segment"]] + extra
             if c["id"] in hit and day >= p["day0"]:
-                mu -= 5.2
+                mu -= force
             return max(0, min(10, round(rng.gauss(mu, 1.75))))
 
         # the weekly survey
@@ -145,11 +155,14 @@ def build(words, seed: int, calls_total: int = CALLS):
         n = per_week[w]
         jobs = []
         if cause:
-            jobs += [("cause", cause)] * round(n * rng.uniform(0.15, 0.24))
+            part = rng.uniform(0.15, 0.24)
+            jobs += [("cause", cause)] * round(n * (part * extra_rng.uniform(0.45, 1.0) if hard else part))
         if p.get("trail"):
             jobs += [("trail", p["trail"])] * round(n * rng.uniform(0.24, 0.32))
         if prev and prev.get("cause"):
             jobs += [("tail", prev["cause"])] * round(n * 0.02)
+        if hard and p["kind"] in ("noise", "mix"):  # a sore everyday topic happens to be louder this week
+            jobs += [("sore", next(e for e in every if e["id"] == "hold"))] * round(n * 0.12)
         while len(jobs) < n:
             e = rng.choices(every, [weight[x["id"]] for x in every])[0]
             jobs.append((e["kind"], e))
@@ -168,11 +181,13 @@ def build(words, seed: int, calls_total: int = CALLS):
             call, tr = talk(words, rng, cid, c, w, start + dt.timedelta(days=day), day, team, kind, topic)
             calls.append(call)
             truth_calls[cid] = tr
-            if rng.random() < 0.34:  # a third answers the question after the call
+            if hard:
+                roughen(call, tr, extra_rng, words, every)
+            if rng.random() < (0.2 if hard else 0.34):  # a third answers the question after the call
                 extra = {"sore": -3.6, "calm": 0.25, "trail": 0.25, "tail": -3.0, "cause": 0.0}[kind]
                 surveys.append(dict(customer=c["id"], week=w, day=day, score=score(c, day, extra), via="call", call=cid))
         truth_weeks.append(dict(week=w, kind=p["kind"], cause=cause and cause["id"], label=cause and cause["label"], who=cause and cause["who"],
-                                change=cause and cause["change"], trail=p["trail"]["id"] if p.get("trail") else None, team=p.get("team"), hit=len(hit)))
+                                change=cause and cause["change"], trail=p["trail"]["id"] if p.get("trail") else None, team=p.get("team"), hit=len(hit), **({"unlisted": p.get("unlisted", False)} if hard else {})))
         prev = p
     guilty = {}
     for x in changes:
@@ -258,6 +273,55 @@ def talk(words, rng, cid, c, week, date, day, team, kind, topic):
     return call, truth
 
 
+FILLER = dict(en=["uh", "you know", "I mean", "so", "like"], ar=["يعني", "اه", "شوف", "بصراحة"], hi=["मतलब", "वो", "देखिए", "तो"])
+
+
+def roughen(call, tr, rng, words, every):
+    """What a speech service does to a call: lost words, wrong letters, no punctuation, one sentence cut in two."""
+    lang = tr["lang"]
+
+    def rough(text):
+        out = []
+        for word in text.split():
+            r = rng.random()
+            if r < 0.035 and not any(ch.isdigit() for ch in word):
+                continue
+            if r < 0.075 and len(word) > 4 and not any(ch.isdigit() for ch in word):
+                k = rng.randrange(1, len(word) - 1)
+                word = word[:k] + word[k + 1 :] if rng.random() < 0.5 else word[:k] + word[k + 1] + word[k] + word[k + 2 :]
+            if r > 0.975:
+                out.append(rng.choice(FILLER[lang]))
+            out.append(word)
+        t = " ".join(out) or text
+        return re.sub(r"[.,؟?!،।]", "", t) if rng.random() < 0.5 else t
+
+    new, at = [], {}
+    problem = tr["problem"]
+    for t in call["turns"]:
+        text = t["text"]
+        if t["i"] == problem and rng.random() < 0.18:  # they also mention something else, later in the same breath
+            other = rng.choice([e for e in every if e["kind"] == "calm"])
+            text += " " + re.sub(r"\{\w+\}", "5", rng.choice(other[lang]))
+        text = rough(text)
+        words_ = text.split()
+        at[t["i"]] = len(new)
+        if len(words_) > 9 and rng.random() < 0.15:  # the pause detector cuts the line
+            k = rng.randrange(3, len(words_) - 3)
+            mid = round(t["t0"] + (t["t1"] - t["t0"]) * k / len(words_), 2)
+            new.append(dict(who=t["who"], text=" ".join(words_[:k]), t0=t["t0"], t1=mid))
+            new.append(dict(who=t["who"], text=" ".join(words_[k:]), t0=mid, t1=t["t1"], cut=1))
+        else:
+            new.append(dict(who=t["who"], text=text, t0=t["t0"], t1=t["t1"]))
+    cut = {i for i, t in enumerate(new) if t.pop("cut", 0)}
+    call["turns"] = [dict(i=i, **t) for i, t in enumerate(new)]
+    span = lambda i: [at[i]] + ([at[i] + 1] if at[i] + 1 in cut else [])  # either half is a right answer
+    tr["problem_any"], tr["problem"] = span(tr["problem"]), at[tr["problem"]]
+    if tr["mood"] is not None:
+        tr["mood_any"], tr["mood"] = span(tr["mood"]), at[tr["mood"]]
+    for p in tr["promises"]:
+        p["turn_any"], p["turn"] = span(p["turn"]), at[p["turn"]]
+
+
 def write(folder: Path, world, truth):
     folder.mkdir(parents=True, exist_ok=True)
     for name in ("people", "surveys", "changes", "calls"):
@@ -281,13 +345,7 @@ if __name__ == "__main__":
     from sabab.world import words_dev, words_sealed
 
     root = Path(__file__).resolve().parents[3] / "data"
-    for name, words, seed in (("dev", words_dev, 11), ("sealed", words_sealed, 2026)):
-        world, truth = build(words, seed)
+    for name, words, seed, hard in (("dev", words_dev, 11, False), ("sealed", words_sealed, 2026, False), ("dev-hard", words_dev, 12, True), ("sealed-hard", words_sealed, 2027, True)):
+        world, truth = build(words, seed, hard=hard)
         write(root / name, world, truth)
-        print(name, {k: len(v) for k, v in world.items()})
-        if name == "dev":  # never print the sealed one while tuning
-            for t in truth["weeks"]:
-                s = nps(x["score"] for x in world["surveys"] if x["week"] == t["week"] and x["via"] == "survey")
-                print(t["week"], t["kind"], round(s, 1), t["cause"], t["who"], "trail", t["trail"], "team", t["team"], "hit", t["hit"])
-            for c in world["calls"][2000:2003]:
-                print(c["id"], truth["calls"][c["id"]], *[f"\n   {t['t0']:6} {t['who']:8} {t['text']}" for t in c["turns"]])
+        print(name, {k: len(v) for k, v in world.items()})  # the sealed ones are never printed
