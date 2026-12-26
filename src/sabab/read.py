@@ -5,7 +5,7 @@
     promises  lines where the agent promised something, and by when
 
 The model's output is a line number. The quote is copied from the stored call by code, so there is nothing to make up.
-Lines the small model is unsure about go to a bigger model on the same machine (llm.py), one line at a time.
+What it is unsure about is not listed.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,19 @@ from sabab.due import due
 
 ROLES = ["other", "problem", "mood", "promise"]
 WEIGHTS = Path(__file__).with_name("reader.npz")
-SURE = 0.80  # below this the bigger model is asked
+
+
+# Small signals of language that meaning alone blurs. "I'll send it by Friday" and "it can come by Friday" mean nearly the same.
+_WILL = re.compile(r"\b(?:i|we)(?:'ll| will| shall|'m going to| am going to|'re going to| are going to)\b|\b(?:you(?:'ll| will) (?:get|have|receive|hear))|\b(?:my|our) \w+(?: \w+)? (?:will|is going to|are going to)\b|\b(?:will|going to) (?:call|contact|ring|phone|reach|message|email|send|get back)\b"
+                   r"|(?<!\S)(?:راح|سوف|رح)(?!\S)|(?<!\S)(?:ب[نيأ]?|س[نيأ])\w{3,}|[ूु][ँं]ग[ीा]|ेंगे|ेग[ीा]|ूंग[ीा]", re.I)
+_HEDGE = re.compile(r"\b(?:if|may|might|could|can|usually|normally|often|most|maybe|perhaps|depends?|should|try|already|opens?|unfortunately|afraid|wish)\b|(?<!\S)(?:إذا|لو|عادة|ممكن|يمكن|تقدر|جرب|حاول|أغلب|يعتمد|للأسف|لازم)(?!\S)|अगर|शायद|आम तौर|सकत[ेा]|normally|ज़्यादातर|कोशिश|चाहें|try|depend|काश", re.I)
+_CANT = re.compile(r"\b(?:can't|cannot|can not|don't have|nothing i can|not sure|unable)\b|(?<!\S)(?:ما أقدر|ما عندي|ما بيدي|مب أكيد|ما أدري)|नहीं (?:बता|कर|बोल|दे)|पक्का नहीं|पता नहीं|मेरे पास नहीं", re.I)
+
+_DONE = re.compile(r"\b(?:done|all set|finished|just (?:did|changed|sent|fixed|closed|taken)|have (?:just |now )?(?:changed|updated|closed|sent|fixed|taken care)|from now on)\b|(?<!\S)(?:تم|خلاص|خلص\w*|انتهينا|توني|غيرته|عدلته)(?!\S)|हो गया|कर दिया|हो गई|अभी से", re.I)
+
+
+def signals(text: str) -> list[float]:
+    return [2.0 * bool(p.search(text)) for p in (_WILL, _HEDGE, _CANT, _DONE)]
 
 
 def features(vecs: np.ndarray, call) -> np.ndarray:
@@ -31,15 +44,15 @@ def features(vecs: np.ndarray, call) -> np.ndarray:
     seen_customer = 0
     for t, v in zip(call["turns"], vecs):
         cust = t["who"] == "customer"
-        rows.append(np.concatenate([v * 4, [cust, not cust, t["i"] / max(1, n - 1), cust and seen_customer == 0, cust and seen_customer == 1, min(len(t["text"]), 160) / 160]]))
+        rows.append(np.concatenate([v * 4, [cust, not cust, t["i"] / max(1, n - 1), cust and seen_customer == 0, cust and seen_customer == 1, min(len(t["text"]), 160) / 160, *(signals(t["text"]) if not cust else [0, 0, 0, 0])]]))
         seen_customer += cust
     return np.array(rows, dtype=np.float32)
 
 
 class Reader:
-    def __init__(self, embed, ask=None):
+    def __init__(self, embed):
         z = np.load(WEIGHTS)
-        self.W, self.b, self.embed, self.ask = z["W"], z["b"], embed, ask
+        self.W, self.b, self.embed = z["W"], z["b"], embed
         self.version = hashlib.sha256(z["W"].tobytes()).hexdigest()[:8]
 
     def roles(self, call) -> np.ndarray:
@@ -53,7 +66,7 @@ class Reader:
     def read(self, call) -> dict:
         """The reading of one call: line numbers, and how sure. No text is written here."""
         p, turns = self.roles(call), call["turns"]
-        date, asked = dt.date.fromisoformat(call["date"]), 0
+        date = dt.date.fromisoformat(call["date"])
         cust = [t["i"] for t in turns if t["who"] == "customer"]
         problem = max(cust, key=lambda i: p[i, 1]) if cust else None
         promises, mood = [], None
@@ -61,29 +74,18 @@ class Reader:
             i = t["i"]
             if t["who"] == "agent":
                 sure = float(p[i, 3])
-                if 1 - SURE < sure < SURE and self.ask:
-                    asked += 1
-                    a = self.ask("promise", t["text"])
-                    sure = {True: 0.9, False: 0.1}.get(a, sure)
                 if sure >= 0.5:
                     d = due(t["text"], date)
                     if d is None:  # the pause detector may have cut the line: look at the other half
                         halves = [turns[j]["text"] for j in (i - 1, i + 1) if 0 <= j < len(turns) and turns[j]["who"] == "agent"]
                         d = next((x for h in (*[f"{t['text']} {h}" for h in halves[-1:]], *halves) if (x := due(h, date)) is not None), None)
-                    if d is None and self.ask:
-                        asked += 1
-                        d = self.ask("due", t["text"])
                     promises.append(dict(turn=i, sure=round(sure, 2), due=str(date + dt.timedelta(days=d)) if isinstance(d, int) else None))
             elif i != problem:
-                sure = float(p[i, 2])
-                if 1 - SURE < sure < SURE and self.ask:
-                    asked += 1
-                    a = self.ask("mood", t["text"])
-                    sure = {True: 0.9, False: 0.1}.get(a, sure)
+                sure = float(p[i, 2] / (p[i, 2] + p[i, 0] + 1e-9))  # the problem line is taken; the question left is: turn of mood, or nothing?
                 if sure >= 0.5 and (mood is None or sure > mood["sure"]):
                     mood = dict(turn=i, sure=round(sure, 2))
         promises = [p for k, p in enumerate(promises) if not (k and p["turn"] == promises[k - 1]["turn"] + 1)]  # two halves of one line are one promise
-        return dict(call=call["id"], problem=dict(turn=problem, sure=round(float(p[problem, 1]), 2)) if problem is not None else None, mood=mood, promises=promises, asked=asked)
+        return dict(call=call["id"], problem=dict(turn=problem, sure=round(float(p[problem, 1]), 2)) if problem is not None else None, mood=mood, promises=promises)
 
 
 def claim(call, turn: int, kind: str) -> dict | None:

@@ -22,7 +22,7 @@ WORDS = {  # how a group is called in the bank's list of changes
     "ar": "arabic", "hi": "hindi", "en": "english", "salary": "salary", "business": "business", "student": "student", "premium": "premium",
     "debit": "debit", "credit": "credit", "none": "no card",
 }
-MIN_CALLS = 12  # fewer calls than this are never a cause
+MIN_CALLS = 8  # fewer calls than this are never a cause
 ROSE_P, HURT_P, PLACE_Z = 1e-4, 0.01, 2.6
 HURT_POINTS = 1.8  # on the 0 to 10 scale
 FITS_NAMED, FITS = 0.05, 0.22  # how much closer a change must be to this problem than to other problems. The first if it names the group.
@@ -144,7 +144,10 @@ class Bank:
         a = [x - np.mean(other[g]) for g, s in mine.items() if len(other[g]) >= 3 for x in s]
         b = [x - np.mean(s) for g, s in other.items() if len(s) >= 3 for x in s]
         hurt, hurt_p = welch(a, b)
-        angry = np.mean([c["angry"] for c in cur]) if cur else 0.0
+        # Few people answer the question after a call. But everybody who called can be heard.
+        angry = float(np.mean([c["angry"] for c in cur])) if cur else 0.0
+        usual_angry = float(np.mean([c["angry"] for w in before for c in self.calls[w]] or [0.2]))
+        angry_z = (angry - usual_angry) / math.sqrt(max(usual_angry * (1 - usual_angry), 0.02) / max(1, len(cur)))
         # place: which group is over-represented among these callers, against who is a customer at all
         best = None
         for f in FACETS:
@@ -160,7 +163,7 @@ class Bank:
         place = {**best, **self.group_fall(week, best["facet"], best["value"])} if best and best["llr"] > 4 else None
         days = sorted(c["day"] for c in cur)
         first = days[max(0, int(len(days) * 0.08))] if days else 0
-        return dict(topic=topic, calls=len(cur), usual=round(usual, 1), rose_p=rose_p, hurt=round(hurt, 2), hurt_p=hurt_p, scored=len(a), angry=round(float(angry), 2),
+        return dict(topic=topic, calls=len(cur), usual=round(usual, 1), rose_p=rose_p, hurt=round(hurt, 2), hurt_p=hurt_p, scored=len(a), angry=round(angry, 2), usual_angry=round(usual_angry, 2), angry_z=round(angry_z, 1),
                     place=place, first_day=first)
 
     def match_change(self, week: int, s, similar, others=()):
@@ -199,6 +202,9 @@ class Bank:
             # a clear fall in the survey, or a smaller one that the callers point at strongly
             strong = bool(p) and p["z"] >= 4 and p["llr"] >= 20
             s["hurts"] = s["hurts"] or (strong and s["hurt"] <= -HURT_POINTS and s["hurt_p"] < 0.05)  # few people answered, but the survey of the whole group says the same
+            # nobody answered, but their voices turned, and the survey of their whole group fell: that is enough
+            s["heard"] = bool(p) and s["angry_z"] >= 3 and p["llr"] >= 10 and p["z"] >= PLACE_Z and (s["scored"] < 3 or s["hurt"] <= -0.5)
+            s["hurts"] = s["hurts"] or s["heard"]
             s["placed"] = bool(p) and (p["z"] >= PLACE_Z or (p["z"] >= 1.2 and p["llr"] >= 10))
             if s["rose"] and s["hurts"]:
                 s["verdict"] = "cause" if s["placed"] else "unsure"

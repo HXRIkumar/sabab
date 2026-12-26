@@ -20,7 +20,7 @@ def one(seed, misread, calls=5000, hard=True, drop_answers=0.0):
     w, t = bank.build(words_dev, seed, calls_total=calls, hard=hard)
     r = random.Random(seed)
     names = sorted({x["topic"] for x in t["calls"].values()})
-    rows = [dict(id=c["id"], week=c["week"], day=c["day"], customer=c["customer"], team=c["team"], angry=False, topic=t["calls"][c["id"]]["topic"] if r.random() > misread else r.choice(names)) for c in w["calls"]]
+    rows = [dict(id=c["id"], week=c["week"], day=c["day"], customer=c["customer"], team=c["team"], angry=(t["calls"][c["id"]]["mood"] is not None) != (r.random() < misread / 2), topic=t["calls"][c["id"]]["topic"] if r.random() > misread else r.choice(names)) for c in w["calls"]]
     b = Bank(w["people"], [s for s in w["surveys"] if r.random() >= drop_answers], w["changes"], rows, bank.START)
     out = dict(found=0, unsure=0, missed=0, wrong=0, false_alarms=0, quiet=0, causes=0)
     bad = []
