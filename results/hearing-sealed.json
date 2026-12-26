@@ -1,39 +1,39 @@
 {
- "calls": 4,
- "minutes": 1.8,
+ "calls": 136,
+ "minutes": 71.5,
  "languages": {
-  "en": 2,
-  "ar": 1,
-  "hi": 1
+  "en": 46,
+  "ar": 45,
+  "hi": 45
  },
- "claims": 12,
+ "claims": 268,
  "quotes_made_up": 0,
  "seconds_off_middle": 0.0,
- "seconds_off_95": 0.04,
- "within_1s": 1.0,
- "within_3s": 1.0,
+ "seconds_off_95": 0.07,
+ "within_1s": 0.985,
+ "within_3s": 0.996,
  "by_kind": {
   "problem": {
-   "n": 4,
+   "n": 136,
    "middle": 0.0,
-   "p95": 0.01
+   "p95": 0.03
   },
   "mood": {
-   "n": 4,
-   "middle": 0.0,
-   "p95": 0.0
+   "n": 86,
+   "middle": 0.01,
+   "p95": 0.1
   },
   "promise": {
-   "n": 4,
-   "middle": 0.0,
-   "p95": 0.07
+   "n": 46,
+   "middle": 0.01,
+   "p95": 1.47
   }
  },
- "promises": 4,
- "promises_right_day": 4,
+ "promises": 62,
+ "promises_right_day": 46,
  "words_wrong": {
-  "hi": 0.298,
-  "en": 0.025,
-  "ar": 0.288
+  "hi": 0.317,
+  "en": 0.043,
+  "ar": 0.347
  }
 }

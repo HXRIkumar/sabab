@@ -63,7 +63,7 @@ I kept the failures, because they shaped the design. Every round is in [results/
 
 - It has only met a made-up bank. Real calls are messier, and real banks have more than one problem a week.
 - I wrote both the banks and the system. New wording was sealed before each exam, but it is still my wording.
-- The voices are computer voices. Real Gulf Arabic on a bad line will be harder to hear.
+- **The ears are the weakest part.** The free model mishears about a third of Arabic and Hinglish words, and from sound alone it finds 46 of 62 promises. The voices are computer voices, so a real bad line will be harder still.
 - Encryption at rest, user roles and deleting by age are not built.
 - The paid services in `make live` are connected but have not been run yet.
 
