@@ -33,7 +33,11 @@ export function wire(root, v, from = v.at) {
     if (current && current !== me) current.idle();
     current = me;
     const src = new URL(`audio/${v.call}.m4a`, location.href).href;
-    const go = () => { audio.currentTime = Math.max(0, sec); audio.play().catch(() => {}); $(".btn", btn).innerHTML = STOP; };
+    const go = () => {
+      $(".btn", btn).innerHTML = STOP;
+      audio.addEventListener("seeked", () => audio.play().catch(() => {}), { once: true });
+      audio.currentTime = Math.max(0, sec);
+    };
     if (audio.src !== src) { audio.src = src; audio.addEventListener("loadedmetadata", go, { once: true }); audio.load(); } else go();
   };
   btn.onclick = () => (current === me && !audio.paused ? stopSound() : start(from));
