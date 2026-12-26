@@ -241,3 +241,260 @@
 {"key": "0ad84fa4e7b44b92e201", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking my account balance\"}"}
 {"key": "a77b14c287b02638a5d3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Reward Points\"}"}
 {"key": "9901ca6472e75f5df608", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"steps\": [\n    \"Stop the delay by pausing the business transfer immediately.\",\n    \"Help the customer by providing the extra invoice check they need.\",\n    \"Make sure the fix stays in place by confirming the new check is received.\"\n  ]\n}\n```"}
+{"key": "bb663903a530112857c1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Ramadan opening hours\"}\n```"}
+{"key": "d25268e1de3b3eeb1257", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "9d899a22cd0ccefa8ae1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "d66c5cf19f7287606a65", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Replace mobile number\"}\n```"}
+{"key": "43349d5082deed83f37d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Set up monthly payment\"\n}\n```"}
+{"key": "d3787789e0621ea801f1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is long\"\n}\n```"}
+{"key": "d5a1f83b101af4b899aa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need new PIN\"}\n```"}
+{"key": "0694bb1cfa6e0e47fc53", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "0060cddbcd066016ab56", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "89ed1bd62a51dd11e01d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "4f909b7b397d14c75d93", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "fe9e99ef643d8066f5b3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't find card\"}\n```"}
+{"key": "edad2fc2eabbbd492b4d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"600 dirhams from brother\"}\n```"}
+{"key": "0c28fcbd5e021b1cec7b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"600 dirhams from brother\"}\n```"}
+{"key": "fdea7b9f8ff939c06558", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Check my account balance\"}\n```"}
+{"key": "2ec46f846d378afce6f2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Gym keeps charging me\"\n}\n```"}
+{"key": "0a35220806f541063c45", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Set up monthly payment\"}\n```"}
+{"key": "bcaac87f2465c1bf1607", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "62c94875f63299af1d6d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can share account\"}\n```"}
+{"key": "9a1aed24020271a38ea9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "7ffa1d2e1921adf8cf94", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "53d7b2f03f4dc79d5691", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue time is long\"}\n```"}
+{"key": "7a7a2d645c0e74771a4c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need new PIN\"}\n```"}
+{"key": "8f25801346de4ae7ea2b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "60a9abb872033c3b982a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 250 dirhams\"\n}\n```"}
+{"key": "0661d8303f68c874573f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 250 dirhams\"\n}\n```"}
+{"key": "3a8201f6fe77c9f88d63", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing password, need new key\"\n}\n```"}
+{"key": "f2d0fe4a687de81d41bb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Card not found, please stop it\"\n}\n```"}
+{"key": "01ad0e1e07def0a7f659", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rude counter staff\"}\n```"}
+{"key": "88ca138269313c1f7fef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging me\"}\n```"}
+{"key": "f25d3aa1967eed323ceb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Check my account balance\"}\n```"}
+{"key": "e72b0cdbe5baa265ee66", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Can you hear me\"}"}
+{"key": "83c3d605e532b854bb3b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Salary not received\"}\n```"}
+{"key": "fd5968913baebc536231", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Club Lin pays and I am cancelling\"}\n```"}
+{"key": "744a2838a7911723d42b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Old mobile number removal\"\n}\n```"}
+{"key": "f74b5de7676388df4a56", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "794031e91ff37327d9c5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Ramadan opening hours\"}\n```"}
+{"key": "4f276fdc8828bf402fa4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is long\"\n}\n```"}
+{"key": "3feaf3ac8eec60027087", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Set up monthly payment to landlord\"\n}\n```"}
+{"key": "1b3fdd255e1e6b2d1b12", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Home loan explanation\"}\n```"}
+{"key": "7b3817fc78c0459fe334", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "20e1f5d4e9e3ff2aea0c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "907df7576df4a2b30c12", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "7b060caaa5f6996bffef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "efb5dd2a1f0b7fbd1af1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Rude service at counter\"\n}\n```"}
+{"key": "956cbe78333fed30c69c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't hear me\"}\n```"}
+{"key": "8653f6a9e9a5520ae8e8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "0a08c3f31c028447b6c9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing money from brother\"}\n```"}
+{"key": "5ecd6d202c92fe34b2b8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "0dc7ed4c6cff0383e503", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Smallest gold amount\"}\n```"}
+{"key": "cc1f1b3325f49adabcd0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Set up monthly payment\"}\n```"}
+{"key": "16d7c1fbc56bc9f8d646", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is too long\"\n}\n```"}
+{"key": "59c5516dd752fed1669d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "43945f974c545decf6ec", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "16a00dba2a26c973f842", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "fbd939d106cfe488f775", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "3ab5dc42adfcdbba8ecf", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "29a3c99a9104c7647790", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "242acfe8765c20b72bb7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "09b76bfb19760b3a6cfa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing 40 dirhams\"}\n```"}
+{"key": "dc205a6dcf2e5e46bfa6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing 40 dirhams\"}\n```"}
+{"key": "07d04a3d3e1f9d90c472", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "dd788e068c6989a35a5f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging me\"}\n```"}
+{"key": "0c9784d6364bb85966a7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Penalty for low account balance\"}\n```"}
+{"key": "b8adae5e7f86deb4ac82", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue wait time\"\n}\n```"}
+{"key": "f11ce55c01d0aedea789", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "84da795b334f6927f54f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "eb05d10dd1de5e16026f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Set up monthly payment\"\n}\n```"}
+{"key": "abee756614e479462c56", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "6e1de454f614082e57be", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "dee9c3a9c1ba8b8d7d51", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "c8adbff4c46e6dc1bdd9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 40 dirhams\"\n}\n```"}
+{"key": "66b92f915b9bb5a47d94", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 40 dirhams\"\n}\n```"}
+{"key": "f4b85356afe6eeed43cb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"New account number\"}\n```"}
+{"key": "b9a8cec04269e13abb16", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging me\"}\n```"}
+{"key": "d5a7495b4a6472b3ecad", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "12eed3a19530b1caa624", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Colleague made a joke\"\n}\n```"}
+{"key": "cd4174080798b2aa031f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't find card\"}\n```"}
+{"key": "417f2ea97a3b87de6b5f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost wallet, card missing\"}\n```"}
+{"key": "ef132fb76a60beb612ba", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Rent payment setup\"\n}\n```"}
+{"key": "f322de53f14926b88a91", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "07ff6a0f7c48988722ab", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "1937a56c0e16bb3170c1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is too long\"\n}\n```"}
+{"key": "258efe567a9802a1e378", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "2b10aaa7237b613b459d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Replace mobile number\"}\n```"}
+{"key": "f340dde8293c37d3414c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "6ddb548d2c94de79ed2c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 600 dirhams\"\n}\n```"}
+{"key": "e34db5e9a2611e20b7f0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 600 dirhams\"\n}\n```"}
+{"key": "d630e468c3861c64ffb9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "ec971bec6251fe8fde57", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Check account balance\"}\n```"}
+{"key": "65e63b04d8579530cb0a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"New account number, please\"\n}\n```"}
+{"key": "6eafa490fcf52e4cf4a8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "a3eee44d3e8e4e6bacdd", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Money not arriving\"}\n```"}
+{"key": "4ab170389be947634c97", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Set up automatic rent payment\"}\n```"}
+{"key": "c711853fa29758cf7bdf", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue time is long\"}\n```"}
+{"key": "8830f4ec786f48751e1d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Home loan explanation\"}\n```"}
+{"key": "2901879ce49d9e16ae08", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Replace mobile number\"}\n```"}
+{"key": "888b8627467e6e670ec9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "27b086377f643456e013", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing money from brother\"\n}\n```"}
+{"key": "e2467f9f8cff75f86a05", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "57f3052db9307054904a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't find card\"}\n```"}
+{"key": "fd861d2bd8f73e4c6eec", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "1bc8c1b1f2ed3fbd7488", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Gym keeps charging me\"\n}\n```"}
+{"key": "beb58e8583e75228a4c1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "282b2d9e22aad3ad21ef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "4b67c3b611bacb41cc07", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"India transfer slow\"\n}\n```"}
+{"key": "f10ebf1875c86360242f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rude service at counter\"}\n```"}
+{"key": "8220e70ce72efad575e8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Check my account balance\"}\n```"}
+{"key": "c4b80c9a5a2db8c32f2b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Voice menu stuck\"}\n```"}
+{"key": "49e4b6c1d31da7b9a34f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Ramadan opening hours\"\n}\n```"}
+{"key": "c1b7c08da79e5afebb90", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is too long\"\n}\n```"}
+{"key": "816b8b4918de57a65a1c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rent payment setup\"}\n```"}
+{"key": "1be67020c88ab4b18363", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "779ced92e8cced2aa9da", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "36f25fe7468eee68d1e3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "e9a606b065714cac6716", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "ee5834cd8eb1c39a380f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Forgot new account number\"}\n```"}
+{"key": "8f9222ca4924662f33f0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need new PIN\"}\n```"}
+{"key": "eaa075494a5ca2e66c4c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing 25 dirhams\"}\n```"}
+{"key": "0ab8d8c7001366fb8cad", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing 25 dirhams\"}\n```"}
+{"key": "fddce3ec9c2281cc5cd9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't find card\"}\n```"}
+{"key": "e1e773dcfa2fce7c4191", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "03514e15dde602632d2d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "cfc8c2829781a19c6d03", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can you hear me?\"}\n```"}
+{"key": "cb6683a8a352fe57851f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can you hear me?\"}\n```"}
+{"key": "ae492b4d82197f3b4ff3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Transfer button gone\"}\n```"}
+{"key": "e427d02ec4fdc2d2f4d9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue wait time\"}\n```"}
+{"key": "7c6615956bc12fc503de", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Rent payment automatic\"\n}\n```"}
+{"key": "ffebe7d332c5723703ef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Can my wife and I share one account?\"\n}\n```"}
+{"key": "17a878f3c6cfc961d3ca", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Can my wife and I share one account?\"\n}\n```"}
+{"key": "25f9ad1b976f1fe047c8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Broken card and screen\"\n}\n```"}
+{"key": "e8afa86a6ad5e8d6e556", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "404a96848af1d2569457", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "fa7aadf669c674930a03", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "0f66a00a57f02fc7df37", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "04b159d0698a8e391a8c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "5cf1fc11b1890ecd92f6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"New account number\"}\n```"}
+{"key": "800248e6b6ce90b39e2f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found, please stop it\"}\n```"}
+{"key": "15fb85f0b786b6a3faae", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Home loan explanation\"}\n```"}
+{"key": "2e28e3f2d539424b27bb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing 120 dirhams\"}\n```"}
+{"key": "f0b392fd23cfe359dbe3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing 120 dirhams\"}\n```"}
+{"key": "1b899db439a939e7a7e9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "cc8d4c28491b24cb2ddd", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging\"}\n```"}
+{"key": "217c3aa7dfa38b62a823", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Ramadan opening hours\"}\n```"}
+{"key": "d482960045fda9af7365", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Set up monthly payment\"\n}\n```"}
+{"key": "b88f2a2c4e97bd63f00c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can share account\"}\n```"}
+{"key": "019c6136e19a38795f42", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue wait time\"}\n```"}
+{"key": "57caa35e15fdb6bed945", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "28d8245cf4af49dc2508", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "d9cee45f4db83efd1642", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Did 40 dirhams from my brother come in?\"}\n```"}
+{"key": "62ced94c6e0968621564", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Did 40 dirhams from my brother come in?\"}\n```"}
+{"key": "bd97ca9d9a402f27173e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "09bac0774b4d68bd9327", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "a75eddce7bfeca7e9897", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need\"}\n```"}
+{"key": "5d71e96b8f67af613c25", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Home loan explanation\"}\n```"}
+{"key": "93d76ad8a8112e7e8923", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "b344dec32786cb73110f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "09ac74b4573db2cf6d08", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging\"}\n```"}
+{"key": "650965b5b25a722165cc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost card and broken screen\"}\n```"}
+{"key": "973a96d592f09fbb4c69", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance missing\"}\n```"}
+{"key": "a47d6a5b96debb4ec86a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Set up monthly rent payment\"}\n```"}
+{"key": "8db1a2b9aa7b55840d63", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Replace mobile number\"}\n```"}
+{"key": "b8a164fb460dfeeaf065", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost wallet, card damaged\"}\n```"}
+{"key": "3eab95c6e3fb636ef6a9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue time is 4 minutes\"}\n```"}
+{"key": "3b4379a68ffbefa4d7eb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue time is 4 minutes\"}\n```"}
+{"key": "c5cbd9a02a2872ec497d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can share account\"}\n```"}
+{"key": "5db4a47372bd38c041b6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "716c74b5dd33664386d2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't find card\"}\n```"}
+{"key": "854f45191e1638fd8066", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Home loan explanation\"}\n```"}
+{"key": "e2bc2a7fc013962bee76", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "6cd36ce7bfa5f21d29d7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "1ac84cdc6103fcad1365", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "d91680ec40833ba9b828", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 40 dirhams from brother\"\n}\n```"}
+{"key": "37b070cced7c545c2e13", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing 40 dirhams from brother\"\n}\n```"}
+{"key": "5f1213bbdf9f965965d1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What is left on my account\"}\n```"}
+{"key": "3bde5b1369ba8cc28cb6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "80cd73a88fdb6c5b7ca2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "6ae7371ab89e90675487", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging me\"}\n```"}
+{"key": "b11017f0a0173264019f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Rude service at counter\"\n}\n```"}
+{"key": "2fa3a77980740ea591bd", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Transfer button gone\"}\n```"}
+{"key": "c2d7e5b9546b199e3a01", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Monthly payment setup\"}\n```"}
+{"key": "dd821c73e5927cde2b38", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"What down payment do I need for a house?\"\n}\n```"}
+{"key": "62de833ab9637166e553", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"What down payment do I need for a house?\"\n}\n```"}
+{"key": "8c7dc4af998d3fdacd51", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can share account\"}\n```"}
+{"key": "55b0c41c17bb90e8b04f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is too long\"\n}\n```"}
+{"key": "920763fa45657eadf8e6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "686ab74627b1e346347a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Lost wallet, card damaged\"\n}\n```"}
+{"key": "55c006cf1bc240469af0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Forgot PIN, need new one\"}\n```"}
+{"key": "5d8c216af498bf944de9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"New phone number\"}\n```"}
+{"key": "2610b7b9b3184613d7a7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing money from brother\"\n}\n```"}
+{"key": "ad5902d27355d316a57f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging\"}\n```"}
+{"key": "80ff097a903b5c734b8d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "e5270270c97a4b110843", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "97d6ad15b482c26b0468", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "5f20a08de034b6ba5ac4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What is left on my account\"}\n```"}
+{"key": "20b264ed62bbf49923f6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue time is too long\"}\n```"}
+{"key": "ad2eb763d1e8373d7427", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Set up monthly rent payment\"\n}\n```"}
+{"key": "677980ec2a0bc649684a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need new PIN\"}\n```"}
+{"key": "7526b6df6dfe755f84e8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "947e38d0544beba660d5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "083052a9d97eb75b5290", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "5752947438430863af4a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "bb74e07f147b9deeb1e2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can't find card\"}\n```"}
+{"key": "2ebb7a2a76015f338359", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "7b4250a83ae905505146", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging me\"}\n```"}
+{"key": "63bba72626534b6ad3da", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Incoming money from brother\"\n}\n```"}
+{"key": "497eca743e3822324802", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Forgot password, need new key\"}\n```"}
+{"key": "6a1e8a310218f5f5be83", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Home loan explanation\"\n}\n```"}
+{"key": "5b2e8e5dfcf2fc87a12b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance missing\"}\n```"}
+{"key": "f7d4cee38260f83944ff", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Set up monthly payment\"}\n```"}
+{"key": "de46c24095686b7613e8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Queue time is too long\"}\n```"}
+{"key": "c9e112791df9d390ed7b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "8a976f4c69988507b348", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new PIN\"}\n```"}
+{"key": "896ec60988bcfb004d2b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "9b6c5c33794cbe30bbac", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "6dec1dd66f20f56ebf99", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Checking balance\"}\n```"}
+{"key": "739cec95875b2ba8a03b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can share account\"}\n```"}
+{"key": "71cbb934e294612af22b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "a85512b5ca620b9a0e55", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Someone took my purse\"\n}\n```"}
+{"key": "f17c1dd8d6bbb67d2a93", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rude man at counter\"}\n```"}
+{"key": "529b63b9ef03ed216599", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "56e7acbf19c43c02252c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Missing money from brother\"}\n```"}
+{"key": "5b0adf326f54ed9215c4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym charging after cancellation\"}\n```"}
+{"key": "bd97aa343b33476a6c6b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Lost wallet, card stolen\"\n}\n```"}
+{"key": "972f09ce3eb6fdb113c1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Face scan app stops\"}\n```"}
+{"key": "6571cf205a15b20e4e9c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Set up monthly payment\"\n}\n```"}
+{"key": "1a385c3da24f8231f8eb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Can share account\"}\n```"}
+{"key": "82ce0f5ccd9f39dcfc81", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is too long\"\n}\n```"}
+{"key": "44a3a2062ccd092755e8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need a new key\"}\n```"}
+{"key": "49121a7edc04ee5b6ee0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"New phone number\"}\n```"}
+{"key": "51ca2cd9760cd516c5b8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Forgot PIN, need new one\"}\n```"}
+{"key": "eb123cdcbfd92ce81620", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "9abf47d1036a04f2891c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Missing money from brother\"\n}\n```"}
+{"key": "2a8cacecce11e5969db9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "3d9a0cf01a20daca6d68", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "a35a41933c833965d305", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost wallet, card stolen\"}\n```"}
+{"key": "3601d54de4cc3f98cac4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging me\"}\n```"}
+{"key": "bb996c50c43f8490946d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Someone took my purse\"}\n```"}
+{"key": "26dee7fd890cdcf05b8a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rude service\"}\n```"}
+{"key": "edb4b17a4738991d121c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Set up monthly rent payment\"}\n```"}
+{"key": "20688d097f99b4cbc08e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Queue time is too long\"\n}\n```"}
+{"key": "e443452a80703f36feaa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "cc7a4a91751f9e96db1f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"What down payment do I need for a house?\"}\n```"}
+{"key": "7ca487419ae1f41e1263", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Add husband to account\"}\n```"}
+{"key": "037e752a53ad729f9efa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Change phone number\"}\n```"}
+{"key": "be6bbc613866bde2dcec", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Checking incoming payments\"}\n```"}
+{"key": "1a986a6a14efaef2880f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Account balance low\"}\n```"}
+{"key": "4d85137f17d05a0a5a1e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Need new PIN\"}\n```"}
+{"key": "1f554ba275fce4ea057f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Card not found\"}\n```"}
+{"key": "0bd2a24487b4e55ebb1c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost wallet, card stolen\"}\n```"}
+{"key": "7ce50d40071edf95cb80", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Gym keeps charging\"}\n```"}
+{"key": "da8bfb081674c8180688", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague laughed at my question\"}\n```"}
+{"key": "17a463398d1601e87528", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"title\": \"Someone took my purse\"\n}\n```"}
+{"key": "76ad0f6e7c369e5c8b95", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rude counter service\"}\n```"}
+{"key": "60e35c05f3520c6cacd2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Check my account balance\"}\n```"}
+{"key": "f615b91b2f0fca57bb27", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"steps\": [\n    \"Stop the harm by asking the customer to wait while the invoice check is processed.\",\n    \"Help the customers by explaining that the invoice check will be sent to the supplier once the transfer is complete.\",\n    \"Make sure it can't come back by confirming the customer will receive the invoice check and the supplier will be notified.\"\n  ]\n}\n```"}
+{"key": "518fdb1e41ec4250d2ae", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"steps\": [\n    \"Stop the harm by asking the customer to wait while the invoice check is processed.\",\n    \"Help the customers by explaining that the invoice check will be sent to the supplier once the transfer is complete.\",\n    \"Make sure it can't come back by confirming the customer will receive the invoice check and the supplier will be notified.\"\n  ]\n}\n```"}
