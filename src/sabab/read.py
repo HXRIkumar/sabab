@@ -5,7 +5,7 @@
     promises  lines where the agent promised something, and by when
 
 The model's output is a line number. The quote is copied from the stored call by code, so there is nothing to make up.
-What it is unsure about is not listed.
+Each line it takes for a promise gets a second look by a bigger model on the same machine, which can only say yes or no.
 """
 
 from __future__ import annotations
@@ -50,9 +50,10 @@ def features(vecs: np.ndarray, call) -> np.ndarray:
 
 
 class Reader:
-    def __init__(self, embed):
+    def __init__(self, embed, second=None):
+        """second(line) -> True, False or None: a bigger model looks again at each line the small one took for a promise."""
         z = np.load(WEIGHTS)
-        self.W, self.b, self.embed = z["W"], z["b"], embed
+        self.W, self.b, self.embed, self.second = z["W"], z["b"], embed, second
         self.version = hashlib.sha256(z["W"].tobytes()).hexdigest()[:8]
 
     def roles(self, call) -> np.ndarray:
@@ -80,6 +81,8 @@ class Reader:
                         halves = [turns[j]["text"] for j in (i - 1, i + 1) if 0 <= j < len(turns) and turns[j]["who"] == "agent" and abs(max(t["t0"], turns[j]["t0"]) - min(t["t1"], turns[j]["t1"])) < 0.2]
                         d = next((x for h in (*[f"{t['text']} {h}" for h in halves[-1:]], *halves) if (x := due(h, date)) is not None), None)
                     if d is None:  # a promise without a day can't be watched, so it is not on the list
+                        continue
+                    if self.second and self.second(t["text"]) is False:
                         continue
                     promises.append(dict(turn=i, sure=round(sure, 2), due=str(date + dt.timedelta(days=d))))
             elif i != problem:

@@ -31,6 +31,14 @@ def owner(change):
     return next(o for k, o in OWNERS if re.search(k, change.lower()))
 
 
+def said(line):
+    """The part of a customer's line that carries the matter, without the hello. Still the customer's own words."""
+    import re
+
+    parts = [x.strip() for x in re.split(r"(?<=[.?!।؟])\s+", line) if x.strip()]
+    return max(parts, key=len) if len(parts) > 1 else line
+
+
 def day(d):
     return f"{dt.date.fromisoformat(str(d)):%-d %B}"
 
@@ -58,7 +66,7 @@ def main():
     def title(f, s, w):
         key = (w, s["topic"])
         if key not in titles:
-            titles[key] = llm.title(ask, lines_of(f, s["topic"], w)) or f"“{s['name']}”"
+            titles[key] = llm.title(ask, lines_of(f, s["topic"], w)) or f"“{said(s['name'])}”"
         return titles[key]
 
     def why(s, f, w):
@@ -91,9 +99,10 @@ def main():
         row = dict(week=w, n=w - bank.LEAD + 1, date=str(bank.START + dt.timedelta(weeks=w)), score=sc["now"], usual=sc["usual"], verdict=f["verdict"], calls=len(cs), free=free)
         if f["verdict"] == "cause":
             s, p, ch = f["cause"], f["cause"]["place"], f["change"]
-            who = group(p["value"])
+            who, n = group(p["value"]), len(f["proof"])  # all calls about it, also those that say it in other words
+            told = [after[c] for c in f["proof"] if c in after]
             row.update(title=title(f, s, w), text=(f"{ch['text']}, {day(ch['day'])}. " if ch else "The bank's own list of changes shows nothing that fits. Somebody has to ask. ") + f"{who[0].upper() + who[1:]} feel it.",
-                       tests=[dict(big=f"{s['calls']}", text=f"calls about it. Usually {round(s['usual'])}."), dict(big=f"{s['avg'] if s['avg'] is not None else '?'} of 10", text="is what these callers gave afterwards."),
+                       tests=[dict(big=f"{n} calls", text=f"about it. Usually {round(s['usual']) or 'none'}."), dict(big=f"{sum(told) / max(1, len(told)):.1f} of 10", text="is what these callers gave afterwards."),
                               dict(big=f"{round(-p['fall'])} points", text=f"is how far {who} fell. Everyone else stayed about the same."), dict(big=f"{round(f['size']['without'])}", text=f"would be the score without it, not {round(sc['now'])}."),
                               dict(big=day(ch["day"]) if ch else "Unknown", text="is when the bank changed something there." if ch else "is what changed. It is not on the list.")],
                        change=ch and ch["text"], callers=len(f["callers"]), place=p["value"])
@@ -138,14 +147,14 @@ def story(conf, f, weeks, data, voiced, readings, people, out, why, ask, after):
     for x in f["suspects"]:
         key = next((k for k, words in conf["match"].items() if any(m in (x["name"]).lower() for m in words)), None)
         if x is s:
-            sus.append(dict(id="cause", name=names["cause"], verdict="cause", hint=conf["hints"]["cause"], count=f"{x['calls']} calls", free="", why=conf["guilty"].format(calls=x["calls"], usual=round(x["usual"]))))
+            sus.append(dict(id="cause", name=names["cause"], verdict="cause", hint=conf["hints"]["cause"], count=f"{len(f['proof'])} calls", free="", why=conf["guilty"].format(calls=len(f["proof"]), usual=round(x["usual"]) or "none")))
         elif key and key not in [y["id"] for y in sus]:
             sus.append(dict(id=key, name=names[key], verdict="innocent", hint=conf["hints"][key], count=f"{x['calls']} calls", free=conf["free"][key], why=why(x)))
     t = f["teams"][0]
     if t["other"] is not None:
         usual_team = max(x["other"] for x in f["teams"])
         sus.append(dict(id="team", name=f"The {t['team'].lower()}", verdict="innocent", hint=f"Their callers gave the lowest marks, {t['all']} of 10", count="", free=f"It wasn't the {t['team'].lower()}.",
-                        why=f"They got most of the calls about it. On all other calls they get {t['other']} of 10, like everybody else ({usual_team} at best)."))
+                        why=f"They got most of the calls about it. On all other calls they get {t['other']} of 10. The best team gets {usual_team}."))
     order = {"innocent": 0, "cause": 1}
     sus = sorted([x for x in sus if x["count"]], key=lambda x: -int(x["count"].split()[0]))[:4] + [x for x in sus if not x["count"]]
     if not any(x["verdict"] == "cause" for x in sus):
@@ -163,7 +172,7 @@ def story(conf, f, weeks, data, voiced, readings, people, out, why, ask, after):
     steps = llm.draft(ask, dict(problem=w["title"], change=ch["text"], group=group(p["value"]))) or conf["steps"]
     ctx = dict(now=round(sc["now"]), usual=round(sc["usual"]), callers=len(f["callers"]), first=who["first"], change=ch["text"], day=day(ch["day"]), without=round(f["size"]["without"]), calls=w["calls"])
     (out / "story.json").write_text(json.dumps(dict(
-        person=who, week=dict(n=w["week"], calls=w["calls"], usual=sc["usual"], now=sc["now"]), series=[dict(week=x["week"], score=x["score"]) for x in weeks],
+        person=who, week=dict(n=w["week"], calls=w["calls"], usual=sc["usual"], now=sc["now"]), series=[dict(week=k, score=round(nps(q["score"] for q in data.surveys if q["week"] == k and q["via"] == "survey"), 1)) for k in range(conf["week"] + 1)],
         words={k: v.format(**ctx) for k, v in conf["words"].items()}, suspects=sus, tests=w["tests"], voices=voices,
         fix=dict(owner=owner(ch["text"]), steps=steps, waiting=f"{len(f['callers'])} customers who called about it, {who['first']} is one of them."), callback=conf["callback"]), ensure_ascii=False))
     print("story", who["first"], [x["name"] for x in sus], "steps", steps)

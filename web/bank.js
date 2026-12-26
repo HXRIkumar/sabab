@@ -2,7 +2,7 @@ import { $, bars, esc, load, mmss, player, wire } from "./lib.js";
 const B = await load("bank");
 $("#intro").textContent = `${B.calls.toLocaleString("en")} calls at Nakhla Bank, a made-up bank. Tap a week.`;
 const top = Math.max(...B.weeks.map((w) => w.score));
-$("#weeks").innerHTML = B.weeks.map((w) => `<button class="${w.verdict}" data-w="${w.week}" aria-label="Week ${w.n}, score ${Math.round(w.score)}, ${w.verdict === "cause" ? "something broke" : "quiet"}"><span>${Math.round(w.score)}</span><i style="height:${30 + (w.score / top) * 130}px"></i><span>${w.n}</span></button>`).join("");
+$("#weeks").innerHTML = B.weeks.map((w) => `<button class="${w.verdict === "cause" ? "cause" : "calm"}" data-w="${w.week}" aria-label="Week ${w.n}, score ${Math.round(w.score)}, ${w.verdict === "cause" ? "something broke" : "quiet"}"><span>${Math.round(w.score)}</span><i style="height:${30 + (w.score / top) * 130}px"></i><span>${w.n}</span></button>`).join("");
 const box = $("#week");
 function show(n) {
   const w = B.weeks.find((w) => w.week === n);

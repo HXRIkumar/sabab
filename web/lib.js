@@ -43,16 +43,15 @@ audio.ontimeupdate = () => current?.paint?.();
 audio.onended = () => stopSound();
 export const say = (src) => new Promise((done) => { stopSound(); audio.src = src; audio.onended = () => { audio.onended = () => stopSound(); done(); }; audio.play().catch(() => done()); });
 
-export function line(rows, mark, usual, w = 1060, h = 330) {
-  // the score, week by week. One yellow point: the week we look at.
-  const lo = Math.min(...rows.map((r) => r.score)) - 4, hi = Math.max(...rows.map((r) => r.score)) + 5, L = 6, R = 74;
-  const x = (i) => L + (i * (w - L - R)) / (rows.length - 1), y = (v) => h - 34 - ((v - lo) * (h - 70)) / (hi - lo);
-  const at = rows.findIndex((r) => r.week === mark), pts = rows.slice(0, at + 1).map((r, i) => `${x(i)},${y(r.score)}`);
-  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="The weekly score. It usually is ${Math.round(usual)}, and fell to ${Math.round(rows[at].score)} this week.">
-  <line x1="${L}" x2="${w - R + 20}" y1="${y(usual)}" y2="${y(usual)}" stroke="#fff" stroke-opacity=".3" stroke-dasharray="2 7"/>
-  <polyline points="${pts.slice(0, -1).join(" ")}" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-  <polyline points="${pts.slice(-2).join(" ")}" fill="none" stroke="#ffd02e" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="${x(at)}" cy="${y(rows[at].score)}" r="10" fill="#ffd02e"/>
-  <text x="${x(at) + 22}" y="${y(rows[at].score) + 14}" fill="#ffd02e" font-size="42" font-weight="600" letter-spacing="-1.5">${Math.round(rows[at].score)}</text>
-  <text x="${L}" y="${y(usual) - 14}" fill="#b9d3c8" font-size="19">usually ${Math.round(usual)}</text></svg>`;
+export function line(rows, usual) {
+  // the score, week by week, up to the week we look at. Drawn for the width it gets, so it stays readable on a phone.
+  const w = Math.min(1180, innerWidth - 44), h = Math.max(210, Math.min(330, innerHeight * 0.34)), R = w < 600 ? 62 : 100, big = w < 600 ? 40 : 64;
+  const lo = Math.min(...rows.map((r) => r.score)) - 3, hi = Math.max(...rows.map((r) => r.score), usual) + 3;
+  const x = (i) => 4 + (i * (w - 4 - R)) / (rows.length - 1), y = (v) => h - 12 - ((v - lo) * (h - 40)) / (hi - lo), n = rows.length - 1, pts = rows.map((r, i) => `${x(i)},${y(r.score)}`);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="The weekly score. It is usually ${Math.round(usual)}, and fell to ${Math.round(rows[n].score)} this week.">
+  <polyline points="${pts.slice(0, -1).join(" ")}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polyline points="${pts.slice(-2).join(" ")}" fill="none" stroke="#ffd02e" stroke-width="6" stroke-linecap="round"/>
+  ${rows.slice(0, -1).map((r, i) => `<circle cx="${x(i)}" cy="${y(r.score)}" r="5" fill="#fff"/><text x="${x(i)}" y="${y(r.score) - 16}" fill="#b9d3c8" font-size="${w < 600 ? 15 : 20}" text-anchor="${i ? "middle" : "start"}">${Math.round(r.score)}</text>`).join("")}
+  <circle cx="${x(n)}" cy="${y(rows[n].score)}" r="11" fill="#ffd02e"/>
+  <text x="${x(n) + 20}" y="${y(rows[n].score) + big / 3}" fill="#ffd02e" font-size="${big}" font-weight="600" letter-spacing="-2">${Math.round(rows[n].score)}</text></svg>`;
 }

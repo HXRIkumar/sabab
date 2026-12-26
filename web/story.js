@@ -14,7 +14,7 @@ const screens = [
     <div class="acts">${next("Why did nobody notice?")}</div>`,
 
   () => `<h2>${esc(S.words.fell)}</h2>
-    <div class="chart">${line(S.series, S.week.n, S.week.usual)}</div>
+    <div class="chart">${line(S.series, S.week.usual)}</div>
     <p class="lead">${S.week.calls} people called that week. Nobody can listen to all of them. So the meeting starts to guess.</p>
     <div class="acts">${next("Join the meeting")}</div>`,
 
@@ -25,8 +25,8 @@ const screens = [
   () => {
     const b = S.suspects.find((s) => s.id === blamed) ?? S.suspects[0], right = b.verdict === "cause";
     return `<h2>${right ? "You found it. Now prove it." : esc(b.free)}</h2>
-    <p class="lead">${right ? "Sabab gave every suspect a trial. The others had a reason to go free." : esc(b.why)}</p>
-    <div class="sus">${S.suspects.filter((s) => s !== cause).map((s) => `<div class="row free"><strong>${esc(s.name)}</strong><span>${esc(s.why)}</span></div>`).join("")}
+    <p class="lead">${right ? "Sabab gives every suspect a trial. The others go free, each for a reason." : esc(b.why)}</p>
+    <div class="sus">${S.suspects.filter((s) => s !== cause && s !== b).map((s) => `<div class="row free"><strong>${esc(s.name)}</strong><span>${esc(s.why)}</span></div>`).join("")}
       <div class="row guilty"><strong>${esc(cause.name)}</strong><span>${esc(cause.why)}</span></div></div>
     <div class="acts">${next("Show me the proof")}</div>`;
   },

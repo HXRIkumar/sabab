@@ -219,7 +219,7 @@ class Bank:
         guilty = sorted((s for s in suspects if s["verdict"] == "cause"), key=lambda s: -(s["place"]["llr"] * min(1, s["place"]["z"] / 4)))
         maybe = sorted((s for s in suspects if s["verdict"] == "unsure"), key=lambda s: s["rose_p"])
         lead = guilty[0] if guilty else None
-        out = dict(week=week, score=score, suspects=sorted(suspects, key=lambda s: -s["calls"]), teams=self.teams(week, lead))
+        out = dict(week=week, score=score, suspects=sorted(suspects, key=lambda s: -s["calls"]))
         if lead:
             p = lead["place"]
             weight = self.share[p["facet"], p["value"]]
@@ -241,15 +241,16 @@ class Bank:
         else:
             out["verdict"] = "quiet"
             out["reason"] = "mix" if score["fair"] - score["now"] >= 2.5 or (score["usual"] - score["now"]) - (score["fair_usual"] - score["fair"]) >= 2.5 else "noise"
+        out["teams"] = self.teams(week, {lead["topic"], *lead["also"]} if lead else set())
         return out
 
-    def teams(self, week: int, lead):
+    def teams(self, week: int, about):
         """Was it the people on the phone? Compare teams on all other calls."""
         rows = defaultdict(lambda: dict(all=[], other=[]))
         for c in self.calls[week]:
             if c["id"] in self.after:
                 rows[c["team"]]["all"].append(self.after[c["id"]])
-                if not lead or c["topic"] != lead["topic"]:
+                if c["topic"] not in about:
                     rows[c["team"]]["other"].append(self.after[c["id"]])
         out = [dict(team=t, all=round(float(np.mean(r["all"])), 1), other=round(float(np.mean(r["other"])), 1) if r["other"] else None, n=len(r["all"])) for t, r in rows.items()]
         return sorted(out, key=lambda r: r["all"])
