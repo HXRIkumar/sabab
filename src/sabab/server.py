@@ -8,8 +8,11 @@ import os
 import signal
 import subprocess
 import sys
+import threading
 import time
 import uuid
+import webbrowser
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -25,7 +28,15 @@ ROOT = Path(__file__).resolve().parents[2]
 WEB, RUN = ROOT / "web", ROOT / "run"
 PORT = int(os.environ.get("SABAB_PORT", "4100"))
 BANK_PORT = PORT + 1
-app = FastAPI(title="Sabab", docs_url="/api/docs", openapi_url="/api/openapi.json")
+
+
+@asynccontextmanager
+async def life(_app):
+    yield
+    engine.stop()
+
+
+app = FastAPI(title="Sabab", docs_url="/api/docs", openapi_url="/api/openapi.json", lifespan=life)
 
 
 class Engine:
@@ -106,11 +117,6 @@ class Engine:
 
 
 engine = Engine()
-
-
-@app.on_event("shutdown")
-def _off():
-    engine.stop()
 
 
 @app.get("/api/health")
@@ -211,6 +217,8 @@ def main():
     import uvicorn
 
     print(f"\n  Sabab is open:  http://localhost:{PORT}\n", flush=True)
+    if sys.stdout.isatty():
+        threading.Timer(1.2, webbrowser.open, [f"http://localhost:{PORT}"]).start()
     uvicorn.run(app, host="127.0.0.1", port=PORT, log_level="warning")
 
 
