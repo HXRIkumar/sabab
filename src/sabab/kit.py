@@ -38,13 +38,11 @@ def tools(mode: str, data):
 
     if mode == "recorded":
         return RecordedReader(data.folder / "readings.jsonl.gz"), Topics(RecordedEmbedder(data.folder / "meanings.npz"))
-    from sabab import llm
-    from sabab.embed import MODELS, Embedder
+    from sabab.embed import Embedder
     from sabab.read import Reader
 
     e = Embedder()
-    ask = llm.Saved(data.folder / "second_look.jsonl", llm.Local() if (MODELS / llm.LOCAL).exists() else None)
-    return Reader(e, lambda line: llm.is_promise(ask, line)), Topics(e)
+    return Reader(e), Topics(e)
 
 
 def record(folder: Path, readings: list[dict], embedder):

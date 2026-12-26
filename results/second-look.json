@@ -1,0 +1,280 @@
+{
+ "sentences": 181,
+ "precision": 1.0,
+ "recall": 0.19,
+ "seconds_each": 2.06,
+ "wrong": [
+  [
+   true,
+   "Expect our message this afternoon."
+  ],
+  [
+   true,
+   "I'm sending someone to you on Thursday."
+  ],
+  [
+   true,
+   "The specialist will contact you before the end of the day."
+  ],
+  [
+   true,
+   "I shall email you the document today."
+  ],
+  [
+   true,
+   "My supervisor will reach out to you in 24 hours."
+  ],
+  [
+   true,
+   "بتصل فيك باجر الصبح."
+  ],
+  [
+   true,
+   "المدير بيتواصل معاك يوم الأحد."
+  ],
+  [
+   true,
+   "بنرجع المبلغ خلال يومين."
+  ],
+  [
+   true,
+   "أنا بتابع الموضوع وبخبرك يوم الثلاثاء."
+  ],
+  [
+   true,
+   "بيوصلك إيميل منا اليوم."
+  ],
+  [
+   true,
+   "راح تستلمها قبل الخميس، أنا بطلبها الحين."
+  ],
+  [
+   true,
+   "الموضوع عندي، وبكون خالص خلال 24 ساعة."
+  ],
+  [
+   true,
+   "بيزورك المندوب يوم الأربعاء."
+  ],
+  [
+   true,
+   "برد لك خبر بكرة العصر."
+  ],
+  [
+   true,
+   "نوعدك ينحل قبل نهاية الأسبوع."
+  ],
+  [
+   true,
+   "سوف نعالج الأمر خلال ثلاثة أيام عمل."
+  ],
+  [
+   true,
+   "سيتصل بك المختص غداً."
+  ],
+  [
+   true,
+   "मैं आपको Monday को update दूँगी।"
+  ],
+  [
+   true,
+   "Manager कल आपसे बात करेंगे।"
+  ],
+  [
+   true,
+   "दो दिन में refund हो जाएगा, मैं करवा रही हूँ।"
+  ],
+  [
+   true,
+   "शाम तक आपको email भेज दूँगी।"
+  ],
+  [
+   true,
+   "हमारा आदमी Thursday को आपके पास आएगा।"
+  ],
+  [
+   true,
+   "मैं follow up करके Friday तक बता दूँगी।"
+  ],
+  [
+   true,
+   "24 घंटे में supervisor आपको call करेंगे।"
+  ],
+  [
+   true,
+   "हफ्ते के अंदर नया card पहुँचा देंगे।"
+  ],
+  [
+   true,
+   "कल सुबह तक ये सही करवा दूँगी।"
+  ],
+  [
+   true,
+   "Wednesday तक काम हो जाएगा, मेरी ज़िम्मेदारी है।"
+  ],
+  [
+   true,
+   "मैं आज ही document भेज रही हूँ आपको।"
+  ],
+  [
+   true,
+   "I'm arranging the pickup for Tuesday."
+  ],
+  [
+   true,
+   "I am taking care that you have it on Friday."
+  ],
+  [
+   true,
+   "I'm sending it off now, so it's with you in two days."
+  ],
+  [
+   true,
+   "I'm getting this fixed today."
+  ],
+  [
+   true,
+   "أنا أرتب الاستلام ليوم الثلاثاء."
+  ],
+  [
+   true,
+   "متكفل فيها، بكرة تكون عندك."
+  ],
+  [
+   true,
+   "أنا أتأكد إنها توصلك الجمعة."
+  ],
+  [
+   true,
+   "أرسلها الحين وخلال يومين عندك."
+  ],
+  [
+   true,
+   "أضمن لك تنحل اليوم."
+  ],
+  [
+   true,
+   "मैं Tuesday के लिए pickup arrange कर रही हूँ।"
+  ],
+  [
+   true,
+   "Book कर रही हूँ, कल आपके पास पहुँच जाएगा।"
+  ],
+  [
+   true,
+   "मैं पक्का करती हूँ कि Friday तक मिल जाए।"
+  ],
+  [
+   true,
+   "अभी भेज रही हूँ, दो दिन में आपके पास होगा।"
+  ],
+  [
+   true,
+   "आज ही ये ठीक करवाती हूँ।"
+  ],
+  [
+   true,
+   "I will send you the form today."
+  ],
+  [
+   true,
+   "You will get your money back within five days, I'm starting it now."
+  ],
+  [
+   true,
+   "I'm going to check with the team and write to you tomorrow."
+  ],
+  [
+   true,
+   "My colleague will finish it before noon tomorrow."
+  ],
+  [
+   true,
+   "Let me take care of it, you'll have a message from me tonight."
+  ],
+  [
+   true,
+   "I'll put it right in 24 hours."
+  ],
+  [
+   true,
+   "برسل لك النموذج اليوم."
+  ],
+  [
+   true,
+   "بنبدلها لك قبل الاثنين، علي أنا."
+  ],
+  [
+   true,
+   "مدير الفرع بيتصل عليك الثلاثاء."
+  ],
+  [
+   true,
+   "بترجع لك فلوسك خلال خمس أيام، الحين أبدأ فيها."
+  ],
+  [
+   true,
+   "بشيك مع الفريق وبكتب لك بكرة."
+  ],
+  [
+   true,
+   "الفني بيزورك الجمعة."
+  ],
+  [
+   true,
+   "راح أفتح الموضوع من جديد وأعطيك رد خلال يومين."
+  ],
+  [
+   true,
+   "سنلغي الرسوم قبل الأربعاء."
+  ],
+  [
+   true,
+   "زميلي بيخلصها بكرة قبل الظهر."
+  ],
+  [
+   true,
+   "خلها علي، بتوصلك رسالة مني الليلة."
+  ],
+  [
+   true,
+   "मैं आज form भेज दूँगी।"
+  ],
+  [
+   true,
+   "Monday तक बदल देंगे, ये मेरी ज़िम्मेदारी।"
+  ],
+  [
+   true,
+   "Branch manager Tuesday को phone करेंगे आपको।"
+  ],
+  [
+   true,
+   "पाँच दिन में पैसे वापस आ जाएँगे, मैं अभी शुरू करती हूँ।"
+  ],
+  [
+   true,
+   "Team से पूछकर कल आपको लिखूँगी।"
+  ],
+  [
+   true,
+   "Technician Friday को आपके यहाँ आएगा।"
+  ],
+  [
+   true,
+   "मैं इसे फिर से खोलकर दो दिन में जवाब दूँगी।"
+  ],
+  [
+   true,
+   "Wednesday तक वो charge हटा देंगे।"
+  ],
+  [
+   true,
+   "मेरे colleague कल दोपहर से पहले इसे पूरा करेंगे।"
+  ],
+  [
+   true,
+   "आज रात तक मेरा message आपको मिलेगा।"
+  ]
+ ]
+}

@@ -5,7 +5,7 @@
     promises  lines where the agent promised something, and by when
 
 The model's output is a line number. The quote is copied from the stored call by code, so there is nothing to make up.
-Each line it takes for a promise gets a second look by a bigger model on the same machine, which can only say yes or no.
+I tried a bigger model as a second look at promises. It was worse (results/second-look.json), so it is not here.
 """
 
 from __future__ import annotations
@@ -32,9 +32,12 @@ _CANT = re.compile(r"\b(?:can't|cannot|can not|don't have|nothing i can|not sure
 
 _DONE = re.compile(r"\b(?:done|all set|finished|just (?:did|changed|sent|fixed|closed|taken)|have (?:just |now )?(?:changed|updated|closed|sent|fixed|taken care)|from now on)\b|(?<!\S)(?:تم|خلاص|خلص\w*|انتهينا|توني|غيرته|عدلته)(?!\S)|हो गया|कर दिया|हो गई|अभी से", re.IGNORECASE)
 
+_ASK = re.compile(r"[?؟]\s*$|^(?:would|do|did|have|has|is|are|was|were|can|could|shall) (?:you|it|that|somebody|anyone)\b|(?<!\S)(?:هل|تحب|تبي|جربت|متى)(?!\S)|^क्या |(?<!\S)क्या आप", re.I)
+_PAST = re.compile(r"\b(?:was|were|had|supposed|last (?:week|month|time|year)|ago|used to|took|came|got|yesterday)\b|(?<!\S)(?:كان|كانت|كنا|المفروض|الماضي|الماضية|اللي فات|انحلت|وصلت|أمس)(?!\S)|चाहिए था|(?<!\S)(?:था|थे|थी|हुआ|हुई|पिछले|पिछली|चुका|चुकी)(?!\S)", re.I)
+
 
 def signals(text: str) -> list[float]:
-    return [2.0 * bool(p.search(text)) for p in (_WILL, _HEDGE, _CANT, _DONE)]
+    return [2.0 * bool(p.search(text)) for p in (_WILL, _HEDGE, _CANT, _DONE, _ASK, _PAST)]
 
 
 def features(vecs: np.ndarray, call) -> np.ndarray:
@@ -44,16 +47,15 @@ def features(vecs: np.ndarray, call) -> np.ndarray:
     seen_customer = 0
     for t, v in zip(call["turns"], vecs):
         cust = t["who"] == "customer"
-        rows.append(np.concatenate([v * 4, [cust, not cust, t["i"] / max(1, n - 1), cust and seen_customer == 0, cust and seen_customer == 1, min(len(t["text"]), 160) / 160, *(signals(t["text"]) if not cust else [0, 0, 0, 0])]]))
+        rows.append(np.concatenate([v * 4, [cust, not cust, t["i"] / max(1, n - 1), cust and seen_customer == 0, cust and seen_customer == 1, min(len(t["text"]), 160) / 160, *(signals(t["text"]) if not cust else [0] * 6)]]))
         seen_customer += cust
     return np.array(rows, dtype=np.float32)
 
 
 class Reader:
-    def __init__(self, embed, second=None):
-        """second(line) -> True, False or None: a bigger model looks again at each line the small one took for a promise."""
+    def __init__(self, embed):
         z = np.load(WEIGHTS)
-        self.W, self.b, self.embed, self.second = z["W"], z["b"], embed, second
+        self.W, self.b, self.embed = z["W"], z["b"], embed
         self.version = hashlib.sha256(z["W"].tobytes()).hexdigest()[:8]
 
     def roles(self, call) -> np.ndarray:
@@ -75,14 +77,12 @@ class Reader:
             i = t["i"]
             if t["who"] == "agent":
                 sure = float(p[i, 3])
-                if sure >= 0.5:
+                if sure >= 0.7:  # chosen on sentences it was never taught (results/round-12-unseen.json)
                     d = due(t["text"], date)
                     if d is None:  # the pause detector may have cut the line: look at the other half
                         halves = [turns[j]["text"] for j in (i - 1, i + 1) if 0 <= j < len(turns) and turns[j]["who"] == "agent" and abs(max(t["t0"], turns[j]["t0"]) - min(t["t1"], turns[j]["t1"])) < 0.2]
                         d = next((x for h in (*[f"{t['text']} {h}" for h in halves[-1:]], *halves) if (x := due(h, date)) is not None), None)
                     if d is None:  # a promise without a day can't be watched, so it is not on the list
-                        continue
-                    if self.second and self.second(t["text"]) is False:
                         continue
                     promises.append(dict(turn=i, sure=round(sure, 2), due=str(date + dt.timedelta(days=d))))
             elif i != problem:

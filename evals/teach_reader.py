@@ -59,7 +59,7 @@ def lessons(embed, seed=0, copies=6):
                 second = who == "customer" and not first and rng.random() < 0.4
                 pos = rng.uniform(0.1, 0.3) if first else rng.uniform(0.35, 0.95)
                 c = who == "customer"
-                X.append(np.concatenate([v * 4, [c, not c, pos, first, second, min(len(s), 160) / 160, *([0, 0, 0, 0] if c else signals(s))]]))
+                X.append(np.concatenate([v * 4, [c, not c, pos, first, second, min(len(s), 160) / 160, *([0] * 6 if c else signals(s))]]))
                 y.append(label)
     return np.array(X, dtype=np.float32), np.array(y)
 
