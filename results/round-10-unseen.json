@@ -1,0 +1,106 @@
+{
+ "0.05": {
+  "problem bank": {
+   "precision": 0.984,
+   "recall": 0.981
+  },
+  "problem school": {
+   "precision": 0.712,
+   "recall": 0.907
+  },
+  "mood bank": {
+   "precision": 0.954,
+   "recall": 0.994
+  },
+  "mood school": {
+   "precision": 0.773,
+   "recall": 0.933
+  },
+  "promise bank": {
+   "precision": 0.997,
+   "recall": 0.986
+  },
+  "promise school": {
+   "precision": 0.689,
+   "recall": 0.964
+  }
+ },
+ "0.2": {
+  "problem bank": {
+   "precision": 0.985,
+   "recall": 0.986
+  },
+  "problem school": {
+   "precision": 0.722,
+   "recall": 0.933
+  },
+  "mood bank": {
+   "precision": 0.972,
+   "recall": 0.994
+  },
+  "mood school": {
+   "precision": 0.815,
+   "recall": 0.93
+  },
+  "promise bank": {
+   "precision": 0.997,
+   "recall": 0.993
+  },
+  "promise school": {
+   "precision": 0.776,
+   "recall": 0.968
+  }
+ },
+ "0.5": {
+  "problem bank": {
+   "precision": 0.993,
+   "recall": 0.988
+  },
+  "problem school": {
+   "precision": 0.746,
+   "recall": 0.94
+  },
+  "mood bank": {
+   "precision": 0.977,
+   "recall": 0.996
+  },
+  "mood school": {
+   "precision": 0.836,
+   "recall": 0.907
+  },
+  "promise bank": {
+   "precision": 0.997,
+   "recall": 0.993
+  },
+  "promise school": {
+   "precision": 0.833,
+   "recall": 0.96
+  }
+ },
+ "2.0": {
+  "problem bank": {
+   "precision": 0.993,
+   "recall": 0.992
+  },
+  "problem school": {
+   "precision": 0.75,
+   "recall": 0.94
+  },
+  "mood bank": {
+   "precision": 0.988,
+   "recall": 0.996
+  },
+  "mood school": {
+   "precision": 0.854,
+   "recall": 0.889
+  },
+  "promise bank": {
+   "precision": 0.995,
+   "recall": 0.992
+  },
+  "promise school": {
+   "precision": 0.861,
+   "recall": 0.96
+  }
+ }
+}
