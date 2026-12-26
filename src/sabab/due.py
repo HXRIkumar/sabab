@@ -22,8 +22,7 @@ def _n(s: str) -> int:
     return int(s) if s.isdigit() else _NUM[s]
 
 
-_KNOWN = ("monday tuesday wednesday thursday friday saturday sunday tomorrow today within hours three before week days "
-          "الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت الأحد بكرة باجر اليوم خلال ساعة ثلاث أيام أسبوع قبل घंटे तीन हफ्ते").split()
+_KNOWN = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday", "tomorrow", "today", "within", "hours", "three", "before", "week", "days", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت", "الأحد", "بكرة", "باجر", "اليوم", "خلال", "ساعة", "ثلاث", "أيام", "أسبوع", "قبل", "घंटे", "तीन", "हफ्ते"]
 
 
 def _near(a: str, b: str) -> bool:

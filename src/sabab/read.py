@@ -26,11 +26,11 @@ WEIGHTS = Path(__file__).with_name("reader.npz")
 
 # Small signals of language that meaning alone blurs. "I'll send it by Friday" and "it can come by Friday" mean nearly the same.
 _WILL = re.compile(r"\b(?:i|we)(?:'ll| will| shall|'m going to| am going to|'re going to| are going to)\b|\b(?:you(?:'ll| will) (?:get|have|receive|hear))|\b(?:my|our) \w+(?: \w+)? (?:will|is going to|are going to)\b|\bI(?:'m| am) (?:making sure|arranging|taking care|sending|ordering|fixing|starting|putting|getting|booking)\b|\b(?:will|going to) (?:call|contact|ring|phone|reach|message|email|send|get back)\b"
-                   r"|(?<!\S)(?:راح|سوف|رح)(?!\S)|(?<!\S)(?!بنك|بيت|بيان|سنة|سنوات|سنين|سيار|سياس)(?:بن|بي|بأ|سن|سي|سأ)\w{3,}|(?<!\S)ب(?:تصل|رسل|رد|خلص|كلم|تابع|شيك|خبر|كتب|حل|سوي|رجع|جهز|أكد)\w*|[ूु][ँं]ग[ीा]|ेंगे|ेग[ीा]|ूंग[ीा]|(?:कर|भेज|करवा|मँगवा) ?(?:रही|रहा|ती|ता) हूँ", re.I)
-_HEDGE = re.compile(r"\b(?:if|may|might|could|can|usually|normally|often|most|maybe|perhaps|depends?|should|try|already|opens?|unfortunately|afraid|wish)\b|(?<!\S)(?:إذا|لو|عادة|ممكن|يمكن|تقدر|جرب|حاول|أغلب|يعتمد|للأسف|لازم)(?!\S)|अगर|शायद|आम तौर|सकत[ेा]|normally|ज़्यादातर|कोशिश|चाहें|try|depend|काश", re.I)
-_CANT = re.compile(r"\b(?:can't|cannot|can not|don't have|nothing i can|not sure|unable)\b|(?<!\S)(?:ما أقدر|ما عندي|ما بيدي|مب أكيد|ما أدري)|नहीं (?:बता|कर|बोल|दे)|पक्का नहीं|पता नहीं|मेरे पास नहीं", re.I)
+                   r"|(?<!\S)(?:راح|سوف|رح)(?!\S)|(?<!\S)(?!بنك|بيت|بيان|سنة|سنوات|سنين|سيار|سياس)(?:بن|بي|بأ|سن|سي|سأ)\w{3,}|(?<!\S)ب(?:تصل|رسل|رد|خلص|كلم|تابع|شيك|خبر|كتب|حل|سوي|رجع|جهز|أكد)\w*|[ूु][ँं]ग[ीा]|ेंगे|ेग[ीा]|ूंग[ीा]|(?:कर|भेज|करवा|मँगवा) ?(?:रही|रहा|ती|ता) हूँ", re.IGNORECASE)
+_HEDGE = re.compile(r"\b(?:if|may|might|could|can|usually|normally|often|most|maybe|perhaps|depends?|should|try|already|opens?|unfortunately|afraid|wish)\b|(?<!\S)(?:إذا|لو|عادة|ممكن|يمكن|تقدر|جرب|حاول|أغلب|يعتمد|للأسف|لازم)(?!\S)|अगर|शायद|आम तौर|सकत[ेा]|normally|ज़्यादातर|कोशिश|चाहें|try|depend|काश", re.IGNORECASE)
+_CANT = re.compile(r"\b(?:can't|cannot|can not|don't have|nothing i can|not sure|unable)\b|(?<!\S)(?:ما أقدر|ما عندي|ما بيدي|مب أكيد|ما أدري)|नहीं (?:बता|कर|बोल|दे)|पक्का नहीं|पता नहीं|मेरे पास नहीं", re.IGNORECASE)
 
-_DONE = re.compile(r"\b(?:done|all set|finished|just (?:did|changed|sent|fixed|closed|taken)|have (?:just |now )?(?:changed|updated|closed|sent|fixed|taken care)|from now on)\b|(?<!\S)(?:تم|خلاص|خلص\w*|انتهينا|توني|غيرته|عدلته)(?!\S)|हो गया|कर दिया|हो गई|अभी से", re.I)
+_DONE = re.compile(r"\b(?:done|all set|finished|just (?:did|changed|sent|fixed|closed|taken)|have (?:just |now )?(?:changed|updated|closed|sent|fixed|taken care)|from now on)\b|(?<!\S)(?:تم|خلاص|خلص\w*|انتهينا|توني|غيرته|عدلته)(?!\S)|हो गया|कर दिया|हो गई|अभी से", re.IGNORECASE)
 
 
 def signals(text: str) -> list[float]:

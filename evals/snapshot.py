@@ -51,8 +51,8 @@ def main():
     readings = {c: reader.read(x) for c, x in data.calls.items()}
     heard = {}  # calls with real audio use the seconds the system heard, not the estimate
     if (folder / "heard.json").exists():
-        heard = json.loads((folder / "heard.json").read_text())
-    ask = llm.Saved(folder / "said.jsonl", llm.Local() if "--model" in sys.argv else None)
+        heard = json.loads((folder / ("heard-live.json" if "--live" in sys.argv else "heard.json")).read_text())
+    ask = llm.Saved(folder / "said.jsonl", llm.OpenAI(0.05) if "--live" in sys.argv else llm.Local() if "--model" in sys.argv else None)
     conf = json.loads((folder / "story.json").read_text()) if (folder / "story.json").exists() else {}
     people, truth = data.by_id, bank.read_truth(folder)["calls"]
     after = {s["call"]: s["score"] for s in data.surveys if s["via"] == "call"}
@@ -172,7 +172,7 @@ def story(conf, f, weeks, data, voiced, readings, people, out, why, ask, after):
     steps = llm.draft(ask, dict(problem=w["title"], change=ch["text"], group=group(p["value"]))) or conf["steps"]
     ctx = dict(now=round(sc["now"]), usual=round(sc["usual"]), callers=len(f["callers"]), first=who["first"], change=ch["text"], day=day(ch["day"]), without=round(f["size"]["without"]), calls=w["calls"])
     (out / "story.json").write_text(json.dumps(dict(
-        person=who, week=dict(n=w["week"], calls=w["calls"], usual=sc["usual"], now=sc["now"]), series=[dict(week=k, score=round(nps(q["score"] for q in data.surveys if q["week"] == k and q["via"] == "survey"), 1)) for k in range(conf["week"] + 1)],
+        person=who, week=dict(n=w["week"], calls=w["calls"], usual=sc["usual"], now=sc["now"]), series=[dict(week=k, score=round(nps([q["score"] for q in data.surveys if q["week"] == k and q["via"] == "survey"]), 1)) for k in range(conf["week"] + 1)],
         words={k: v.format(**ctx) for k, v in conf["words"].items()}, suspects=sus, tests=w["tests"], voices=voices,
         fix=dict(owner=owner(ch["text"]), steps=steps, waiting=f"{len(f['callers'])} customers who called about it, {who['first']} is one of them."), callback=conf["callback"]), ensure_ascii=False))
     print("story", who["first"], [x["name"] for x in sus], "steps", steps)

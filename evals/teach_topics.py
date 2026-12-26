@@ -1,11 +1,10 @@
 """Learn the shape for grouping on the DEV bank. Checked fairly: learn on half of the problems, test on the other half."""
 
-import sys
 
 import numpy as np
 
 from sabab.embed import Embedder
-from sabab.topics import SHAPE, join_groups, plain, script
+from sabab.topics import SHAPE, join_groups, plain
 from sabab.world import words_dev as W
 
 EXTRA = dict(en=["Hello, can you hear me?", "Good morning.", "Please help me with it."], ar=["ألو، صباح الخير.", "ممكن تساعدني لو سمحت؟"], hi=["Hello, नमस्ते।", "Please मेरी मदद कीजिए।"])

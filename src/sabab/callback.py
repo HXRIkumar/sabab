@@ -15,14 +15,14 @@ OPENS, CLOSES = 9, 18  # the UAE allows marketing calls from 9 to 18. A service 
 
 _NO = re.compile(
     r"\b(no|nope|not|isn'?t|doesn'?t|didn'?t|hasn'?t|haven'?t|still (?:waiting|broken|nothing|the same)|never|nothing)\b"
-    r"|(?:^|\s)(لا|لأ|مب|مو|ليس|ما (?!شاء)\S+|لين الحين|بعده|للحين)(?=\s|$|[.,،!؟])|नहीं|अभी तक|वैसा ही|\b(nahi|nahin|abhi tak)\b", re.I)
+    r"|(?:^|\s)(لا|لأ|مب|مو|ليس|ما (?!شاء)\S+|لين الحين|بعده|للحين)(?=\s|$|[.,،!؟])|नहीं|अभी तक|वैसा ही|\b(nahi|nahin|abhi tak)\b", re.IGNORECASE)
 _YES = re.compile(
     r"\b(yes|yeah|yep|works?|working|fixed|solved|arrived|received|got it|came|all good|it is fine|it's fine)\b"
-    r"|(?:^|\s)(نعم|إي|اي|أيوه|ايوا|وصلت\S*|وصل\S*|انحلت|انحل|تمام|زين|خلاص|اشتغل\S*|يشتغل)(?=\s|$|[.,،!؟])|हाँ|हां|जी|ठीक (?:है|हो)|मिल गया|मिल गई|आ गया|आ गई|\b(haan|ho gaya|mil gaya|theek)\b", re.I)
-_DOUBT = re.compile(r"\b(maybe|i think|not sure|don'?t know|haven'?t (?:checked|tried|looked)|perhaps|let me check)\b|يمكن|ما أدري|مدري|ما جربت|शायद|पता नहीं|देखा नहीं|\b(shayad|pata nahi)\b", re.I)
-_LATER = re.compile(r"\b(later|busy|driving|meeting|not now|tomorrow|call back)\b|بعدين|مشغول|أسوق|اجتماع|مب الحين|बाद में|busy|अभी नहीं|meeting|गाड़ी चला", re.I)
-_PERSON = re.compile(r"\b(human|real person|speak to (?:a|some)|manager|agent)\b|موظف|إنسان|المدير|इंसान|manager|आदमी से", re.I)
-_WRONG = re.compile(r"\b(wrong number|no such|who is that|not (?:her|him))\b|رقم غلط|الرقم غلط|मैं वो नहीं|गलत number|wrong number", re.I)
+    r"|(?:^|\s)(نعم|إي|اي|أيوه|ايوا|وصلت\S*|وصل\S*|انحلت|انحل|تمام|زين|خلاص|اشتغل\S*|يشتغل)(?=\s|$|[.,،!؟])|हाँ|हां|जी|ठीक (?:है|हो)|मिल गया|मिल गई|आ गया|आ गई|\b(haan|ho gaya|mil gaya|theek)\b", re.IGNORECASE)
+_DOUBT = re.compile(r"\b(maybe|i think|not sure|don'?t know|haven'?t (?:checked|tried|looked)|perhaps|let me check)\b|يمكن|ما أدري|مدري|ما جربت|शायद|पता नहीं|देखा नहीं|\b(shayad|pata nahi)\b", re.IGNORECASE)
+_LATER = re.compile(r"\b(later|busy|driving|meeting|not now|tomorrow|call back)\b|بعدين|مشغول|أسوق|اجتماع|مب الحين|बाद में|busy|अभी नहीं|meeting|गाड़ी चला", re.IGNORECASE)
+_PERSON = re.compile(r"\b(human|real person|speak to (?:a|some)|manager|agent)\b|موظف|إنسان|المدير|इंसान|manager|आदमी से", re.IGNORECASE)
+_WRONG = re.compile(r"\b(wrong number|no such|who is that|not (?:her|him))\b|رقم غلط|الرقم غلط|मैं वो नहीं|गलत number|wrong number", re.IGNORECASE)
 
 
 def understand(text: str) -> str:
@@ -35,7 +35,7 @@ def understand(text: str) -> str:
     if _DOUBT.search(t):
         return "doubt"
     no, yes = _NO.search(t), _YES.search(t)
-    if no and re.search(r"\bno (?:more )?(?:problem|issue|trouble)s?\b|لا مشكلة|ما في مشكلة|कोई problem नहीं", t, re.I):
+    if no and re.search(r"\bno (?:more )?(?:problem|issue|trouble)s?\b|لا مشكلة|ما في مشكلة|कोई problem नहीं", t, re.IGNORECASE):
         no, yes = None, True
     return "no" if no else "yes" if yes else "unclear"
 
