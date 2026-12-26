@@ -232,7 +232,8 @@ def main():
     data = Data(folder)
     reader, topics = kit.tools(os.environ.get("SABAB_MODE", "recorded"), data)
     w = Worker(Store(db), data, reader, topics, url, float(os.environ.get("SABAB_SPEED", "0")))
-    while True:
+    parent = os.getppid()
+    while os.getppid() == parent:  # if whoever started this worker is gone, it goes too. Its job goes back to the queue.
         if not w.step():
             time.sleep(0.05)
 

@@ -160,3 +160,24 @@ def test_a_promise_wakes_up_the_day_before(store):
 
 def test_calling_hours():
     assert may_call(dt.datetime(2026, 6, 5, 9)) and not may_call(dt.datetime(2026, 6, 5, 18)) and not may_call(dt.datetime(2026, 6, 5, 7, 59))
+
+
+def test_no_process_stays_behind_when_the_server_is_killed(tmp_path):
+    import os
+    import subprocess
+    import sys
+
+    code = "import subprocess, sys, time; p = subprocess.Popen([sys.executable, '-m', 'sabab.bankside', sys.argv[1], '4107']); print(p.pid, flush=True); time.sleep(60)"
+    parent = subprocess.Popen([sys.executable, "-c", code, str(tmp_path / "b.db")], stdout=subprocess.PIPE, text=True)
+    child = int(parent.stdout.readline())
+    time.sleep(1.5)
+    os.kill(child, 0)  # it is there
+    parent.kill()
+    parent.wait()
+    for _ in range(40):
+        time.sleep(0.1)
+        try:
+            os.kill(child, 0)
+        except ProcessLookupError:
+            return
+    pytest.fail("the child is still running")

@@ -8,9 +8,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -100,7 +102,15 @@ def serve(path, port: int, bad=()):
         def log_message(self, *a):
             pass
 
-    ThreadingHTTPServer(("127.0.0.1", port), H).serve_forever()
+    server, parent = ThreadingHTTPServer(("127.0.0.1", port), H), os.getppid()
+
+    def watch():
+        while os.getppid() == parent:
+            time.sleep(0.5)
+        os._exit(0)  # nobody is left to talk to
+
+    threading.Thread(target=watch, daemon=True).start()
+    server.serve_forever()
 
 
 if __name__ == "__main__":
