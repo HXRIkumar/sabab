@@ -82,7 +82,7 @@ class Reader:
                     promises.append(dict(turn=i, sure=round(sure, 2), due=str(date + dt.timedelta(days=d)) if isinstance(d, int) else None))
             elif i != problem:
                 sure = float(p[i, 2] / (p[i, 2] + p[i, 0] + 1e-9))  # the problem line is taken; the question left is: turn of mood, or nothing?
-                if sure >= 0.5 and (mood is None or sure > mood["sure"]):
+                if sure >= 0.7 and (mood is None or sure > mood["sure"]):
                     mood = dict(turn=i, sure=round(sure, 2))
         promises = [p for k, p in enumerate(promises) if not (k and p["turn"] == promises[k - 1]["turn"] + 1)]  # two halves of one line are one promise
         return dict(call=call["id"], problem=dict(turn=problem, sure=round(float(p[problem, 1]), 2)) if problem is not None else None, mood=mood, promises=promises)
