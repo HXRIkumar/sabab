@@ -81,13 +81,18 @@ def main():
     reader, topics = kit.tools("recorded" if "--recorded" in sys.argv else "models", data)
     t0 = time.time()
     if hasattr(reader, "embed"):
+        keep = ROOT / "run" / f"meanings-{name}.npz"
+        reader.embed.keep(keep, load=True)
+        known = len(reader.embed.seen)
         reader.embed([t["text"] for c in data.calls.values() for t in c["turns"]])
     readings = {c: reader.read(x) for c, x in data.calls.items()}
     t1 = time.time()
+    if hasattr(reader, "embed") and len(reader.embed.seen) > known:
+        reader.embed.keep(keep)
     findings = {w: judge_week(data, readings, w, topics) for w in data.weeks if w >= bank.LEAD}
     t2 = time.time()
     total, rows = measure(data, bank.read_truth(ROOT / "data" / name), readings, findings)
-    total.update(read_seconds=round(t1 - t0, 1), judge_seconds=round(t2 - t1, 1), bank=name, label=label)
+    total.update(read_seconds=round(t1 - t0, 1), meanings_from_disk=bool(hasattr(reader, "embed") and known), judge_seconds=round(t2 - t1, 1), bank=name, label=label)
     out = ROOT / "results" / f"{label}.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(dict(total=total, weeks=rows), ensure_ascii=False, indent=1))

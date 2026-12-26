@@ -20,10 +20,19 @@ class Embedder:
         self.tok.enable_truncation(96)
         self.tok.enable_padding(pad_id=1, pad_token="<pad>")
         opt = ort.SessionOptions()
-        opt.intra_op_num_threads = 4
+        opt.intra_op_num_threads = int(os.environ.get("SABAB_THREADS", "4"))
         self.net = ort.InferenceSession(str(d / "onnx/model_qint8_avx512_vnni.onnx"), opt, providers=["CPUExecutionProvider"])
         self.names = {i.name for i in self.net.get_inputs()}
         self.seen: dict[str, np.ndarray] = {}
+
+    def keep(self, path: Path, load: bool = False):
+        """Between test rounds the calls stay the same, so their meanings are kept on disk."""
+        if load and path.exists():
+            z = np.load(path)
+            self.seen.update(zip(z["text"].tolist(), z["vec"].astype(np.float32)))
+        elif not load:
+            path.parent.mkdir(exist_ok=True)
+            np.savez(path, text=np.array(list(self.seen)), vec=np.stack(list(self.seen.values())).astype(np.float16))
 
     def __call__(self, texts: list[str]) -> np.ndarray:
         new = sorted({t for t in texts if t not in self.seen}, key=len)

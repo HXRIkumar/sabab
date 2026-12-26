@@ -36,17 +36,40 @@ def voice_of(call, person, who):
 MAC = {"en": {"F": ["Samantha", "Karen", "Moira", "Tessa"], "M": ["Daniel", "Rishi", "Fred", "Ralph"]}, "ar": {"F": ["Majed"], "M": ["Majed"]}, "hi": {"F": ["Lekha"], "M": ["Lekha"]}}
 
 
-def mac_voice(text, v, lang):
-    """One line with a voice of the Mac. Arabic and Hindi have one voice each here, so pitch makes the people."""
-    names = MAC[lang][v[0]]
-    k = int(v[1])
-    shift = {"en": 0, "ar": {"F": 3.2, "M": -1.6}[v[0]], "hi": {"F": 0.4, "M": -4.6}[v[0]]}[lang] + (k - 3) * 0.6
-    with tempfile.NamedTemporaryFile(suffix=".aiff") as a, tempfile.NamedTemporaryFile(suffix=".wav") as b:
-        subprocess.run(["say", "-v", names[k % len(names)], "-r", str(178 + 5 * k), "-o", a.name, text], check=True)
+def mac_lines(need):
+    """All lines of one voice in one go, cut apart at the silences. {(voice, lang): [texts]} -> {(voice, lang, text): sound}
+    Arabic and Hindi have one voice each on this Mac, so pitch makes the people."""
+    out = {}
+    for (v, lang), texts in need.items():
+        names, k = MAC[lang][v[0]], int(v[1])
+        shift = {"en": 0, "ar": {"F": 3.2, "M": -1.6}[v[0]], "hi": {"F": 0.4, "M": -4.6}[v[0]]}[lang] + (k - 3) * 0.6
         r = 2 ** (shift / 12)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.name, "-af", f"aresample={SR},asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f}", "-ac", "1", b.name], check=True)
-        with wave.open(b.name) as w:
-            return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+
+        def speak(part):
+            with tempfile.TemporaryDirectory() as d:
+                (Path(d) / "t.txt").write_text(" [[slnc 1800]] ".join(part))
+                subprocess.run(["say", "-v", names[k % len(names)], "-r", str(178 + 5 * k), "-o", f"{d}/a.aiff", "-f", f"{d}/t.txt"], check=True)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"{d}/a.aiff", "-af", f"aresample={SR},asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f}", "-ac", "1", f"{d}/b.wav"], check=True)
+                with wave.open(f"{d}/b.wav") as w:
+                    x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+            loud = np.where(np.abs(x) > 0.004)[0]
+            cuts = np.where(np.diff(loud) > 1.3 * SR)[0]
+            starts, ends = np.r_[loud[0], loud[cuts + 1]], np.r_[loud[cuts], loud[-1]]
+            return [x[max(0, i - 200) : j + 1200] for i, j in zip(starts, ends)]
+
+        def cover(part):
+            got = speak(part)
+            if len(got) == len(part):
+                out.update({(v, lang, t): x for t, x in zip(part, got)})
+            elif len(part) > 1:  # a cut went wrong: halve it and try again
+                cover(part[: len(part) // 2]), cover(part[len(part) // 2 :])
+            else:
+                out[v, lang, part[0]] = np.concatenate(got)
+
+        for i in range(0, len(texts), 40):
+            cover(texts[i : i + 40])
+        print(v, lang, len(texts), flush=True)
+    return out
 
 
 def phone(x, rng):
@@ -84,10 +107,18 @@ def main():
 
         tts = TTS(model="supertonic-3", model_dir=str(MODELS / "supertonic-3"), auto_download=False, intra_op_num_threads=3)
         styles = {v: tts.get_voice_style(voice_name=v) for v in [a + str(i) for a in "MF" for i in range(1, 6)]}
-    out, wavs = ROOT / "web/audio", ROOT.parent / ".cache/wav" / name
-    out.mkdir(parents=True, exist_ok=True), wavs.mkdir(parents=True, exist_ok=True)
+    out, two_dir = ROOT / "web/audio", folder / "two"
+    out.mkdir(parents=True, exist_ok=True), two_dir.mkdir(parents=True, exist_ok=True)
     book_path = folder / "audio_truth.json"
     book = json.loads(book_path.read_text()) if book_path.exists() else {}
+    todo = [c for c in choose(calls, truth) if not (c["id"] in book and (out / f"{c['id']}.m4a").exists())]
+    need = {}
+    for c in todo if not best else []:
+        for t in c["turns"]:
+            texts = need.setdefault((voice_of(c, people[c["customer"]], t["who"]), truth[c["id"]]["lang"]), [])
+            if t["text"] not in texts:
+                texts.append(t["text"])
+    spoken = mac_lines(need)
     for k, c in enumerate(choose(calls, truth) + [c for c in calls if c["id"] in best]):
         if best and c["id"] not in best:
             continue
@@ -97,7 +128,7 @@ def main():
         lang, at, parts, turns = truth[c["id"]]["lang"], 0.5, [], []
         for t in c["turns"]:
             v = voice_of(c, people[c["customer"]], t["who"])
-            x = np.asarray(tts.synthesize(t["text"], voice_style=styles[v], lang=lang, speed=1.05)[0], np.float32).reshape(-1) if best else mac_voice(t["text"], v, lang)
+            x = np.asarray(tts.synthesize(t["text"], voice_style=styles[v], lang=lang, speed=1.05)[0], np.float32).reshape(-1) if best else spoken[v, lang, t["text"]]
             loud = np.where(np.abs(x) > 0.02)[0]
             x = x[max(0, loud[0] - 400) : loud[-1] + 2000] if len(loud) else x
             parts.append((t["who"], int(at * SR), x))
@@ -114,7 +145,7 @@ def main():
             with wave.open(f.name, "wb") as w:
                 w.setnchannels(2), w.setsampwidth(2), w.setframerate(SR)
                 w.writeframes((np.clip(two, -1, 1) * 32767).astype("<i2").tobytes())
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-ar", "16000", str(wavs / f"{c['id']}.wav")], check=True)
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-ar", "16000", "-c:a", "aac", "-b:a", "40k", str(two_dir / f"{c['id']}.m4a")], check=True)
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", str(out / f"{c['id']}.m4a")], check=True)
         mono = np.abs(two).max(1)
         bars = [round(float(b.max()), 2) for b in np.array_split(mono, 150)]

@@ -43,7 +43,7 @@ def repair(text: str) -> str:
     out = []
     for w in text.split():
         core = w.strip(".,،।؟?!").lower()
-        fix = next((k for k in _KNOWN if core != k and len(core) >= 4 and _near(core, k)), None) if core not in _KNOWN else None
+        fix = next((k for k in _KNOWN if core != k and (len(core) >= 4 or k == "days" and len(core) == 3) and _near(core, k)), None) if core not in _KNOWN else None
         out.append(fix or w)
     return " ".join(out)
 

@@ -1,0 +1,667 @@
+[
+ {
+  "case": "hard bank",
+  "banks": 8,
+  "found": 80,
+  "unsure": 14,
+  "missed": 2,
+  "wrong": 0,
+  "false_alarms": 0,
+  "quiet": 32,
+  "causes": 96,
+  "examples": [
+   [
+    "500",
+    "5",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 37, 'rose': True, 'hurt': -3.82, 'hurt_p': 8.610597010239484e-08, 'scored': 9, 'placed': False}",
+    "Network A",
+    "0.56"
+   ],
+   [
+    "500",
+    "9",
+    "appointment",
+    "unsure",
+    "appointment",
+    "{'calls': 31, 'rose': True, 'hurt': -1.74, 'hurt_p': 0.054922589298308205, 'scored': 6, 'placed': True}",
+    "Fujairah",
+    "4.67"
+   ],
+   [
+    "500",
+    "16",
+    "instalment",
+    "unsure",
+    "instalment",
+    "{'calls': 47, 'rose': True, 'hurt': -1.78, 'hurt_p': 0.020470990594186247, 'scored': 8, 'placed': True}",
+    "salary",
+    "3.08"
+   ],
+   [
+    "502",
+    "6",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 59, 'rose': True, 'hurt': -3.94, 'hurt_p': 1.3719421898600825e-06, 'scored': 7, 'placed': False}",
+    "Network A",
+    "0.73"
+   ],
+   [
+    "503",
+    "9",
+    "manager",
+    "unsure",
+    "manager",
+    "{'calls': 50, 'rose': True, 'hurt': -1.72, 'hurt_p': 0.02289172145351446, 'scored': 9, 'placed': True}",
+    "premium",
+    "3.37"
+   ],
+   [
+    "503",
+    "12",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 39, 'rose': True, 'hurt': -2.26, 'hurt_p': 5.446313385051975e-05, 'scored': 7, 'placed': False}",
+    "Network A",
+    "0.94"
+   ],
+   [
+    "504",
+    "7",
+    "chatbot",
+    "missed",
+    "None",
+    "{'calls': 29, 'rose': True, 'hurt': -3.46, 'hurt_p': 1.0, 'scored': 1, 'placed': True}",
+    "ar",
+    "1.81"
+   ],
+   [
+    "504",
+    "13",
+    "chequebook",
+    "unsure",
+    "chequebook",
+    "{'calls': 32, 'rose': True, 'hurt': -1.32, 'hurt_p': 0.040047312060031204, 'scored': 6, 'placed': True}",
+    "Ajman",
+    "4.5"
+   ],
+   [
+    "504",
+    "14",
+    "settlement",
+    "unsure",
+    "settlement",
+    "{'calls': 28, 'rose': True, 'hurt': -1.9, 'hurt_p': 0.02307185044906368, 'scored': 4, 'placed': True}",
+    "Android",
+    "2.44"
+   ],
+   [
+    "504",
+    "15",
+    "frozen",
+    "unsure",
+    "frozen",
+    "{'calls': 29, 'rose': True, 'hurt': -1.68, 'hurt_p': 0.0008965715464516901, 'scored': 8, 'placed': True}",
+    "business",
+    "6.79"
+   ],
+   [
+    "504",
+    "19",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 29, 'rose': True, 'hurt': -3.08, 'hurt_p': 4.2472371525033975e-08, 'scored': 7, 'placed': False}",
+    "Network A",
+    "0.45"
+   ],
+   [
+    "505",
+    "8",
+    "frozen",
+    "unsure",
+    "frozen",
+    "{'calls': 42, 'rose': True, 'hurt': -1.97, 'hurt_p': 0.029164135218283732, 'scored': 6, 'placed': True}",
+    "business",
+    "3.81"
+   ]
+  ]
+ },
+ {
+  "case": "one call in five misread",
+  "banks": 8,
+  "found": 70,
+  "unsure": 16,
+  "missed": 10,
+  "wrong": 0,
+  "false_alarms": 0,
+  "quiet": 32,
+  "causes": 96,
+  "examples": [
+   [
+    "500",
+    "5",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 34, 'rose': True, 'hurt': -3.42, 'hurt_p': 1.1645272740083753e-06, 'scored': 10, 'placed': False}",
+    "Network A",
+    "0.56"
+   ],
+   [
+    "500",
+    "9",
+    "appointment",
+    "unsure",
+    "appointment",
+    "{'calls': 30, 'rose': True, 'hurt': -1.79, 'hurt_p': 0.08720311270520767, 'scored': 5, 'placed': True}",
+    "Fujairah",
+    "4.67"
+   ],
+   [
+    "500",
+    "16",
+    "instalment",
+    "missed",
+    "None",
+    "{'calls': 42, 'rose': True, 'hurt': -1.26, 'hurt_p': 0.1405122357810789, 'scored': 7, 'placed': True}",
+    "salary",
+    "3.08"
+   ],
+   [
+    "500",
+    "19",
+    "chequebook",
+    "unsure",
+    "chequebook",
+    "{'calls': 39, 'rose': True, 'hurt': -1.74, 'hurt_p': 0.0034200009625354466, 'scored': 9, 'placed': True}",
+    "Ajman",
+    "4.78"
+   ],
+   [
+    "501",
+    "4",
+    "manager",
+    "unsure",
+    "manager",
+    "{'calls': 27, 'rose': True, 'hurt': -1.27, 'hurt_p': 0.09905266216538948, 'scored': 5, 'placed': True}",
+    "premium",
+    "10.9"
+   ],
+   [
+    "501",
+    "8",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 34, 'rose': True, 'hurt': -3.15, 'hurt_p': 5.6327077246374124e-05, 'scored': 8, 'placed': False}",
+    "Network A",
+    "1.89"
+   ],
+   [
+    "501",
+    "19",
+    "frozen",
+    "missed",
+    "None",
+    "{'calls': 47, 'rose': True, 'hurt': -0.94, 'hurt_p': 0.15797089124706246, 'scored': 7, 'placed': True}",
+    "business",
+    "5.37"
+   ],
+   [
+    "502",
+    "6",
+    "alerts",
+    "missed",
+    "None",
+    "{'calls': 49, 'rose': True, 'hurt': -2.35, 'hurt_p': 0.013787294481697762, 'scored': 8, 'placed': False}",
+    "Network A",
+    "0.73"
+   ],
+   [
+    "503",
+    "12",
+    "alerts",
+    "missed",
+    "None",
+    "{'calls': 37, 'rose': True, 'hurt': -2.07, 'hurt_p': 0.025065513562974723, 'scored': 4, 'placed': False}",
+    "Network A",
+    "0.94"
+   ],
+   [
+    "504",
+    "7",
+    "chatbot",
+    "missed",
+    "None",
+    "{'calls': 24, 'rose': True, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "ar",
+    "1.81"
+   ],
+   [
+    "504",
+    "9",
+    "appointment",
+    "missed",
+    "None",
+    "{'calls': 31, 'rose': True, 'hurt': -0.74, 'hurt_p': 0.2077762014459427, 'scored': 6, 'placed': True}",
+    "Fujairah",
+    "2.44"
+   ],
+   [
+    "504",
+    "13",
+    "chequebook",
+    "missed",
+    "None",
+    "{'calls': 25, 'rose': True, 'hurt': -1.05, 'hurt_p': 0.12210073002719987, 'scored': 4, 'placed': True}",
+    "Ajman",
+    "4.5"
+   ]
+  ]
+ },
+ {
+  "case": "half of the answers lost",
+  "banks": 8,
+  "found": 48,
+  "unsure": 19,
+  "missed": 29,
+  "wrong": 0,
+  "false_alarms": 0,
+  "quiet": 32,
+  "causes": 96,
+  "examples": [
+   [
+    "500",
+    "9",
+    "appointment",
+    "missed",
+    "None",
+    "{'calls': 31, 'rose': True, 'hurt': -2.07, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "Fujairah",
+    "3.75"
+   ],
+   [
+    "500",
+    "10",
+    "manager",
+    "unsure",
+    "atm",
+    "{'calls': 35, 'rose': True, 'hurt': -4.52, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "premium",
+    "4.64"
+   ],
+   [
+    "500",
+    "14",
+    "online_off",
+    "missed",
+    "None",
+    "{'calls': 28, 'rose': True, 'hurt': -2.41, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "student",
+    "5.85"
+   ],
+   [
+    "500",
+    "16",
+    "instalment",
+    "missed",
+    "None",
+    "{'calls': 47, 'rose': True, 'hurt': -1.82, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "salary",
+    "2.04"
+   ],
+   [
+    "500",
+    "17",
+    "settlement",
+    "missed",
+    "None",
+    "{'calls': 33, 'rose': True, 'hurt': -3.3, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "Android",
+    "3.62"
+   ],
+   [
+    "500",
+    "19",
+    "chequebook",
+    "missed",
+    "None",
+    "{'calls': 44, 'rose': True, 'hurt': -1.0, 'hurt_p': 0.1529333019131294, 'scored': 3, 'placed': True}",
+    "Ajman",
+    "2.12"
+   ],
+   [
+    "501",
+    "4",
+    "manager",
+    "missed",
+    "None",
+    "{'calls': 27, 'rose': True, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "premium",
+    "6.15"
+   ],
+   [
+    "501",
+    "8",
+    "alerts",
+    "unsure",
+    "alerts",
+    "{'calls': 39, 'rose': True, 'hurt': -3.65, 'hurt_p': 0.0009694074845470394, 'scored': 3, 'placed': False}",
+    "Network A",
+    "1.14"
+   ],
+   [
+    "501",
+    "15",
+    "instalment",
+    "missed",
+    "None",
+    "{'calls': 37, 'rose': True, 'hurt': -3.55, 'hurt_p': 1.0, 'scored': 2, 'placed': False}",
+    "salary",
+    "0.29"
+   ],
+   [
+    "501",
+    "19",
+    "frozen",
+    "unsure",
+    "frozen",
+    "{'calls': 55, 'rose': True, 'hurt': -2.54, 'hurt_p': 0.02701698290577032, 'scored': 5, 'placed': True}",
+    "business",
+    "2.94"
+   ],
+   [
+    "502",
+    "6",
+    "alerts",
+    "missed",
+    "None",
+    "{'calls': 59, 'rose': True, 'hurt': -3.65, 'hurt_p': 1.0, 'scored': 2, 'placed': False}",
+    "Network A",
+    "-0.62"
+   ],
+   [
+    "502",
+    "7",
+    "frozen",
+    "missed",
+    "None",
+    "{'calls': 37, 'rose': True, 'hurt': -4.52, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "business",
+    "5.35"
+   ]
+  ]
+ },
+ {
+  "case": "a quarter of the calls",
+  "banks": 8,
+  "found": 11,
+  "unsure": 8,
+  "missed": 77,
+  "wrong": 0,
+  "false_alarms": 0,
+  "quiet": 32,
+  "causes": 96,
+  "examples": [
+   [
+    "500",
+    "4",
+    "deposit",
+    "missed",
+    "None",
+    "{'calls': 9, 'rose': False, 'hurt': -2.62, 'hurt_p': 1.0, 'scored': 1, 'placed': True}",
+    "Al Ain",
+    "4.18"
+   ],
+   [
+    "500",
+    "5",
+    "alerts",
+    "missed",
+    "None",
+    "{'calls': 10, 'rose': False, 'hurt': -1.76, 'hurt_p': 1.0, 'scored': 2, 'placed': False}",
+    "None",
+    "None"
+   ],
+   [
+    "500",
+    "7",
+    "abroad",
+    "missed",
+    "None",
+    "{'calls': 9, 'rose': False, 'hurt': -3.37, 'hurt_p': 1.0, 'scored': 1, 'placed': True}",
+    "credit",
+    "3.25"
+   ],
+   [
+    "500",
+    "8",
+    "frozen",
+    "missed",
+    "None",
+    "{'calls': 9, 'rose': False, 'hurt': -1.64, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "business",
+    "5.81"
+   ],
+   [
+    "500",
+    "9",
+    "appointment",
+    "missed",
+    "None",
+    "{'calls': 11, 'rose': False, 'hurt': -1.91, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "Fujairah",
+    "5.45"
+   ],
+   [
+    "500",
+    "10",
+    "manager",
+    "missed",
+    "None",
+    "{'calls': 10, 'rose': False, 'hurt': -2.08, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "premium",
+    "8.66"
+   ],
+   [
+    "500",
+    "11",
+    "password",
+    "missed",
+    "None",
+    "{'calls': 8, 'rose': False, 'hurt': -5.56, 'hurt_p': 1.0, 'scored': 1, 'placed': False}",
+    "iPhone",
+    "1.92"
+   ],
+   [
+    "500",
+    "13",
+    "chatbot",
+    "unsure",
+    "chatbot",
+    "{'calls': 15, 'rose': True, 'hurt': -3.15, 'hurt_p': 0.023474272293732775, 'scored': 3, 'placed': True}",
+    "ar",
+    "3.13"
+   ],
+   [
+    "500",
+    "14",
+    "online_off",
+    "missed",
+    "None",
+    "{'calls': 11, 'rose': False, 'hurt': -4.93, 'hurt_p': 3.843286408889987e-40, 'scored': 3, 'placed': True}",
+    "student",
+    "6.74"
+   ],
+   [
+    "500",
+    "16",
+    "instalment",
+    "missed",
+    "None",
+    "{'calls': 10, 'rose': False, 'hurt': -3.65, 'hurt_p': 1.0, 'scored': 1, 'placed': True}",
+    "salary",
+    "4.9"
+   ],
+   [
+    "500",
+    "19",
+    "chequebook",
+    "missed",
+    "None",
+    "{'calls': 6, 'rose': False, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "Ajman",
+    "4.92"
+   ],
+   [
+    "501",
+    "4",
+    "manager",
+    "missed",
+    "None",
+    "{'calls': 11, 'rose': False, 'hurt': -4.62, 'hurt_p': 1.0, 'scored': 1, 'placed': True}",
+    "premium",
+    "4.26"
+   ]
+  ]
+ },
+ {
+  "case": "everything at once",
+  "banks": 8,
+  "found": 2,
+  "unsure": 1,
+  "missed": 93,
+  "wrong": 0,
+  "false_alarms": 0,
+  "quiet": 32,
+  "causes": 96,
+  "examples": [
+   [
+    "500",
+    "4",
+    "deposit",
+    "missed",
+    "None",
+    "{'calls': 8, 'rose': False, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "Al Ain",
+    "4.1"
+   ],
+   [
+    "500",
+    "5",
+    "alerts",
+    "missed",
+    "None",
+    "{'calls': 11, 'rose': False, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': False}",
+    "None",
+    "None"
+   ],
+   [
+    "500",
+    "7",
+    "abroad",
+    "missed",
+    "None",
+    "{'calls': 6, 'rose': False, 'hurt': -3.67, 'hurt_p': 1.0, 'scored': 1, 'placed': False}",
+    "credit",
+    "0.73"
+   ],
+   [
+    "500",
+    "8",
+    "frozen",
+    "missed",
+    "None",
+    "{'calls': 8, 'rose': False, 'hurt': -0.2, 'hurt_p': 1.0, 'scored': 1, 'placed': True}",
+    "business",
+    "4.63"
+   ],
+   [
+    "500",
+    "9",
+    "appointment",
+    "missed",
+    "None",
+    "{'calls': 7, 'rose': False, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "Fujairah",
+    "2.88"
+   ],
+   [
+    "500",
+    "10",
+    "manager",
+    "missed",
+    "None",
+    "{'calls': 12, 'rose': True, 'hurt': 0.39, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "premium",
+    "5.61"
+   ],
+   [
+    "500",
+    "11",
+    "password",
+    "missed",
+    "None",
+    "{'calls': 8, 'rose': False, 'hurt': -5.57, 'hurt_p': 1.0, 'scored': 1, 'placed': False}",
+    "iPhone",
+    "1.68"
+   ],
+   [
+    "500",
+    "13",
+    "chatbot",
+    "missed",
+    "None",
+    "{'calls': 13, 'rose': True, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "ar",
+    "2.62"
+   ],
+   [
+    "500",
+    "14",
+    "online_off",
+    "missed",
+    "None",
+    "{'calls': 10, 'rose': False, 'hurt': -5.43, 'hurt_p': 1.0, 'scored': 2, 'placed': True}",
+    "student",
+    "4.02"
+   ],
+   [
+    "500",
+    "16",
+    "instalment",
+    "missed",
+    "None",
+    "{'calls': 9, 'rose': False, 'hurt': -3.61, 'hurt_p': 1.0, 'scored': 1, 'placed': False}",
+    "None",
+    "None"
+   ],
+   [
+    "500",
+    "17",
+    "settlement",
+    "missed",
+    "None",
+    "{'calls': 10, 'rose': False, 'hurt': -4.39, 'hurt_p': 1.0, 'scored': 1, 'placed': False}",
+    "Android",
+    "1.5"
+   ],
+   [
+    "500",
+    "19",
+    "chequebook",
+    "missed",
+    "None",
+    "{'calls': 6, 'rose': False, 'hurt': 0.0, 'hurt_p': 1.0, 'scored': 0, 'placed': True}",
+    "Ajman",
+    "3.25"
+   ]
+  ]
+ }
+]

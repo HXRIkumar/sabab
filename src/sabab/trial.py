@@ -25,6 +25,7 @@ WORDS = {  # how a group is called in the bank's list of changes
 MIN_CALLS = 12  # fewer calls than this are never a cause
 ROSE_P, HURT_P, PLACE_Z = 1e-4, 0.01, 2.6
 HURT_POINTS = 1.8  # on the 0 to 10 scale
+FITS_NAMED, FITS = 0.05, 0.22  # how much closer a change must be to this problem than to other problems. The first if it names the group.
 
 
 def nps(s) -> float:
@@ -162,7 +163,7 @@ class Bank:
         return dict(topic=topic, calls=len(cur), usual=round(usual, 1), rose_p=rose_p, hurt=round(hurt, 2), hurt_p=hurt_p, scored=len(a), angry=round(float(angry), 2),
                     place=place, first_day=first)
 
-    def match_change(self, week: int, s, similar):
+    def match_change(self, week: int, s, similar, others=()):
         """The change that fits in place, time and meaning. `similar(topic, text)` gives 0 to 1."""
         started = self.start + dt.timedelta(weeks=week, days=s["first_day"])
         ranked = []
@@ -175,8 +176,10 @@ class Bank:
             named = WORDS.get(v, v.lower())
             here = bool(v) and named in text
             elsewhere = not here and any(WORDS.get(x, x.lower()) in text for f, x in self.share if f == "city")
-            ranked.append(dict(id=c["id"], day=c["day"], text=c["text"], gap=gap, here=here, meaning=round(similar(s["topic"], c["text"]), 3),
-                               points=round(similar(s["topic"], c["text"]) + (0.25 if here else 0) - (0.3 if elsewhere else 0) - 0.01 * abs(gap - 1), 3)))
+            # closer to this problem than to the bank's other problems? "Newsletter sent" is a little close to everything.
+            fit = similar(s["topic"], c["text"]) - (float(np.mean([similar(t, c["text"]) for t in others])) if others else 0.0)
+            ranked.append(dict(id=c["id"], day=c["day"], text=c["text"], gap=gap, here=here, fit=round(fit, 3), fits=not elsewhere and fit >= (FITS_NAMED if here else FITS),
+                               points=round(fit + (0.25 if here else 0) - (0.3 if elsewhere else 0) - 0.01 * abs(gap - 1), 3)))
         ranked.sort(key=lambda r: -r["points"])
         return ranked
 
@@ -217,10 +220,10 @@ class Bank:
             back = -p["fall"] * weight  # points the whole score gets back when this group is normal again
             out["verdict"] = "cause"
             out["size"] = dict(points=round(back, 1), without=round(score["now"] + back, 1))
-            out["changes"] = self.match_change(week, lead, similar)
-            top = out["changes"][:2]
+            out["changes"] = self.match_change(week, lead, similar, [s["topic"] for s in suspects if s["topic"] != lead["topic"] and s["calls"] >= 8])
+            top = [c for c in out["changes"] if c["fits"]][:2]
             clear = top and (len(top) == 1 or top[0]["points"] - top[1]["points"] >= 0.02)
-            out["change"] = top[0] if clear else None
+            out["change"] = top[0] if clear else None  # None: nothing on the bank's list explains it, and we say so
             out["cause"] = lead
             for s in guilty[1:]:
                 s["verdict"], s["why"] = "same", "same"
