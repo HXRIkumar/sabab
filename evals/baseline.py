@@ -75,7 +75,7 @@ def main():
     n, rows = Counter(), []
     for w, ids in pick.items():
         for c in ids:
-            a, tr, date = got[c]["answer"] or {}, truth["calls"][c], calls[c]["date"]
+            a, tr, _date = got[c]["answer"] or {}, truth["calls"][c], calls[c]["date"]
             q = a.get("quote")
             if isinstance(q, str) and q.strip():
                 n["quotes"] += 1

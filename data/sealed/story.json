@@ -18,9 +18,9 @@
   "open": "Nadia’s supplier is still not paid.",
   "lead": "She runs a small business. She left work to call her bank. They said somebody would ring her <b>within a week</b>. Nobody did.",
   "hear": "Hear her call",
-  "fell": "That week, the score fell from {usual} to {now}.",
+  "fell": "That week, the score fell to {now}.",
   "cause": "The bank wanted one more invoice.",
-  "change": "{change}, {day}. Nobody told the people who call. Nobody linked it to the score.",
+  "change": "{change}, {day}. Nobody linked it to the score.",
   "end": "{callers} customers called about this. Each one gets a call back, and only their own yes closes it."
  },
  "names": {

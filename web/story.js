@@ -15,7 +15,7 @@ const screens = [
 
   () => `<h2>${esc(S.words.fell)}</h2>
     <div class="chart">${line(S.series, S.week.usual)}</div>
-    <p class="lead">${S.week.calls} people called that week. Nobody can listen to all of them. So the meeting starts to guess.</p>
+    <p class="lead">Usually it is around ${Math.round(S.week.usual)}. ${S.week.calls} people called that week. Nobody can listen to all of them. So the meeting starts to guess.</p>
     <div class="acts">${next("Join the meeting")}</div>`,
 
   () => `<h2>Who would you blame?</h2>
@@ -36,7 +36,7 @@ const screens = [
     <div class="tests">${S.tests.map((t) => `<div><b>${esc(t.big)}</b><span>${esc(t.text)}</span></div>`).join("")}</div>
     <div class="acts">${next("Let me hear it")}</div>`,
 
-  () => `<h2>Three people. Three languages. One reason.</h2>
+  () => `<h2>Three people.<br>Three languages. One reason.</h2>
     <div class="voices">${S.voices.map((v) => `<div class="voice" data-voice="${v.call}"><p class="said" lang="${v.lang}">${esc(v.quote)}</p>${v.en ? `<p class="en">${esc(v.en)}</p>` : ""}${bars(v)}${player(v, "Hear this second", `${esc(v.label)}, ${mmss(v.at)}`)}</div>`).join("")}</div>
     <p class="foot">Sabab never writes a quote. It points at a second in the call, and code copies the words.</p>
     <div class="acts">${next("How do we fix it?")}</div>`,

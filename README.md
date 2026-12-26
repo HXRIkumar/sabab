@@ -11,7 +11,7 @@
 </div>
 
 Nadia runs a small business. Her supplier isn't paid. She leaves work to call her bank. They promise to ring her, and nobody does.
-That week the bank's score falls from 37 to 27. The meeting blames the loudest topic. It's innocent.
+That week the bank's score falls to 27. Usually it is 37. The meeting blames the loudest topic. It's innocent.
 
 *Sabab* (سبب) is Arabic for "the reason". People know the word in Hindi and Urdu too.
 
