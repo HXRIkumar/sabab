@@ -67,6 +67,9 @@ class Reader:
                     sure = {True: 0.9, False: 0.1}.get(a, sure)
                 if sure >= 0.5:
                     d = due(t["text"], date)
+                    if d is None:  # the pause detector may have cut the line: look at the other half
+                        halves = [turns[j]["text"] for j in (i - 1, i + 1) if 0 <= j < len(turns) and turns[j]["who"] == "agent"]
+                        d = next((x for h in (*[f"{t['text']} {h}" for h in halves[-1:]], *halves) if (x := due(h, date)) is not None), None)
                     if d is None and self.ask:
                         asked += 1
                         d = self.ask("due", t["text"])
@@ -79,6 +82,7 @@ class Reader:
                     sure = {True: 0.9, False: 0.1}.get(a, sure)
                 if sure >= 0.5 and (mood is None or sure > mood["sure"]):
                     mood = dict(turn=i, sure=round(sure, 2))
+        promises = [p for k, p in enumerate(promises) if not (k and p["turn"] == promises[k - 1]["turn"] + 1)]  # two halves of one line are one promise
         return dict(call=call["id"], problem=dict(turn=problem, sure=round(float(p[problem, 1]), 2)) if problem is not None else None, mood=mood, promises=promises, asked=asked)
 
 

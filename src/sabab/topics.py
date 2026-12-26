@@ -27,23 +27,39 @@ def plain(text: str) -> str:
 
 
 def join_groups(S: np.ndarray, n: np.ndarray, stop: float) -> np.ndarray:
-    """Average-link grouping on a similarity matrix, each line weighted by the number of calls (its square root)."""
+    """Average-link grouping, each line weighted by the square root of its calls. Follows chains of nearest
+    neighbours, so 2,000 lines take a moment and not half a minute. Same groups as joining the best pair each time."""
     k = len(S)
     S, w = S.astype(np.float64).copy(), np.sqrt(n.astype(np.float64))
-    np.fill_diagonal(S, -9)
-    of, alive = np.arange(k), np.ones(k, bool)
+    np.fill_diagonal(S, -np.inf)
+    of, alive, chain = np.arange(k), np.ones(k, bool), []
     while True:
-        i, j = divmod(int(S.argmax()), k)
-        if S[i, j] < stop:
-            return of
-        i, j = min(i, j), max(i, j)
-        S[i] = (S[i] * w[i] + S[j] * w[j]) / (w[i] + w[j])
-        S[:, i] = S[i]
-        S[i, i] = -9
-        S[j], S[:, j] = -9, -9
-        w[i] += w[j]
-        alive[j] = False
-        of[of == j] = i
+        if not chain:
+            left = np.flatnonzero(alive)
+            if len(left) < 2:
+                return of
+            chain = [int(left[0])]
+        i = chain[-1]
+        j = int(S[i].argmax())
+        if len(chain) > 1 and S[i, chain[-2]] >= S[i, j]:
+            j = chain[-2]
+        if S[i, j] < stop:  # nothing close enough is left for this group, and joining others can't bring it closer
+            alive[i] = False
+            S[i], S[:, i] = -np.inf, -np.inf
+            chain.pop()
+            continue
+        if len(chain) > 1 and j == chain[-2]:
+            chain = chain[:-2]
+            a, b = min(i, j), max(i, j)
+            row = (S[a] * w[a] + S[b] * w[b]) / (w[a] + w[b])
+            row[[a, b]] = -np.inf
+            S[a], S[:, a] = row, row
+            S[b], S[:, b] = -np.inf, -np.inf
+            w[a] += w[b]
+            alive[b] = False
+            of[of == b] = a
+        else:
+            chain.append(j)
 
 
 class Groups:

@@ -1,6 +1,7 @@
-"""Give some calls a real voice: 132 calls, ten voices, two channels, phone sound. Everything on this machine.
+"""Give some calls a real voice: 132 calls, many voices, two channels, phone sound. Everything on this machine.
 
-    python -m evals.voice sealed
+    python -m evals.voice sealed                    the Mac's own voices, shifted in pitch so people differ
+    python -m evals.voice sealed --best K1 K2 ...   these calls again with Supertonic 3, slower and nicer
 
 Writes the recordings, and the true second of each line into audio_truth.json, which the system never reads.
 """
@@ -32,6 +33,22 @@ def voice_of(call, person, who):
     return ("M" if man else "F") + str(1 + int(hashlib.md5(call["customer"].encode()).hexdigest(), 16) % 5)
 
 
+MAC = {"en": {"F": ["Samantha", "Karen", "Moira", "Tessa"], "M": ["Daniel", "Rishi", "Fred", "Ralph"]}, "ar": {"F": ["Majed"], "M": ["Majed"]}, "hi": {"F": ["Lekha"], "M": ["Lekha"]}}
+
+
+def mac_voice(text, v, lang):
+    """One line with a voice of the Mac. Arabic and Hindi have one voice each here, so pitch makes the people."""
+    names = MAC[lang][v[0]]
+    k = int(v[1])
+    shift = {"en": 0, "ar": {"F": 3.2, "M": -1.6}[v[0]], "hi": {"F": 0.4, "M": -4.6}[v[0]]}[lang] + (k - 3) * 0.6
+    with tempfile.NamedTemporaryFile(suffix=".aiff") as a, tempfile.NamedTemporaryFile(suffix=".wav") as b:
+        subprocess.run(["say", "-v", names[k % len(names)], "-r", str(178 + 5 * k), "-o", a.name, text], check=True)
+        r = 2 ** (shift / 12)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", a.name, "-af", f"aresample={SR},asetrate={int(SR * r)},aresample={SR},atempo={1 / r:.4f}", "-ac", "1", b.name], check=True)
+        with wave.open(b.name) as w:
+            return np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
+
+
 def phone(x, rng):
     """The sound of a phone line: 250 to 3600 Hz, a little hiss."""
     f = np.fft.rfft(x)
@@ -57,27 +74,30 @@ def choose(calls, truth, n=132):
 
 
 def main():
-    from supertonic import TTS
-
     name = sys.argv[1]
+    best = set(sys.argv[sys.argv.index("--best") + 1 :]) if "--best" in sys.argv else set()
     folder = ROOT / "data" / name
     calls, truth = bank.read(folder, "calls"), bank.read_truth(folder)["calls"]
     people = {p["id"]: p for p in bank.read(folder, "people")}
-    tts = TTS(model="supertonic-3", model_dir=str(MODELS / "supertonic-3"), auto_download=False)
-    styles = {v: tts.get_voice_style(voice_name=v) for v in [a + str(i) for a in "MF" for i in range(1, 6)]}
+    if best:
+        from supertonic import TTS
+
+        tts = TTS(model="supertonic-3", model_dir=str(MODELS / "supertonic-3"), auto_download=False, intra_op_num_threads=3)
+        styles = {v: tts.get_voice_style(voice_name=v) for v in [a + str(i) for a in "MF" for i in range(1, 6)]}
     out, wavs = ROOT / "web/audio", ROOT.parent / ".cache/wav" / name
     out.mkdir(parents=True, exist_ok=True), wavs.mkdir(parents=True, exist_ok=True)
     book_path = folder / "audio_truth.json"
     book = json.loads(book_path.read_text()) if book_path.exists() else {}
-    for k, c in enumerate(choose(calls, truth)):
-        if c["id"] in book and (out / f"{c['id']}.m4a").exists():
+    for k, c in enumerate(choose(calls, truth) + [c for c in calls if c["id"] in best]):
+        if best and c["id"] not in best:
+            continue
+        if book.get(c["id"], {}).get("voices") == "supertonic-3" or not best and c["id"] in book and (out / f"{c['id']}.m4a").exists():
             continue
         rng = np.random.default_rng(int(c["id"][1:]))
         lang, at, parts, turns = truth[c["id"]]["lang"], 0.5, [], []
         for t in c["turns"]:
             v = voice_of(c, people[c["customer"]], t["who"])
-            x, _ = tts.synthesize(t["text"], voice_style=styles[v], lang=lang, speed=1.05)
-            x = np.asarray(x, np.float32).reshape(-1)
+            x = np.asarray(tts.synthesize(t["text"], voice_style=styles[v], lang=lang, speed=1.05)[0], np.float32).reshape(-1) if best else mac_voice(t["text"], v, lang)
             loud = np.where(np.abs(x) > 0.02)[0]
             x = x[max(0, loud[0] - 400) : loud[-1] + 2000] if len(loud) else x
             parts.append((t["who"], int(at * SR), x))
@@ -98,7 +118,7 @@ def main():
             subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f.name, "-ac", "1", "-ar", "24000", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", str(out / f"{c['id']}.m4a")], check=True)
         mono = np.abs(two).max(1)
         bars = [round(float(b.max()), 2) for b in np.array_split(mono, 150)]
-        book[c["id"]] = dict(lang=lang, seconds=round(n / SR, 2), turns=turns, bars=bars)
+        book[c["id"]] = dict(lang=lang, seconds=round(n / SR, 2), turns=turns, bars=bars, voices="supertonic-3" if best else "mac")
         book_path.write_text(json.dumps(book))
         if k % 20 == 0:
             print(k, flush=True)

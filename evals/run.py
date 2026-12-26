@@ -92,6 +92,7 @@ def main():
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(dict(total=total, weeks=rows), ensure_ascii=False, indent=1))
     if "--recorded" not in sys.argv:
+        topics.embed([x["text"] for x in data.changes])
         need = {t for c in data.calls.values() for t in [__import__("sabab.topics", fromlist=["plain"]).plain(c["turns"][readings[c["id"]]["problem"]["turn"]]["text"])]} | {x["text"] for x in data.changes}
         kit.record(data.folder, list(readings.values()), {t: topics.embed.seen[t] for t in need if t in topics.embed.seen})
     print(json.dumps(total, indent=1))

@@ -22,7 +22,38 @@ def _n(s: str) -> int:
     return int(s) if s.isdigit() else _NUM[s]
 
 
+_KNOWN = ("monday tuesday wednesday thursday friday saturday sunday tomorrow today within hours three before week days "
+          "الاثنين الثلاثاء الأربعاء الخميس الجمعة السبت الأحد بكرة باجر اليوم خلال ساعة ثلاث أيام أسبوع قبل घंटे तीन हफ्ते").split()
+
+
+def _near(a: str, b: str) -> bool:
+    """One letter lost, added, wrong or swapped with its neighbour."""
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        d = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(d) == 1 or len(d) == 2 and d[1] == d[0] + 1 and a[d[0]] == b[d[1]] and a[d[1]] == b[d[0]]
+    a, b = sorted((a, b), key=len)
+    i = next((i for i in range(len(a)) if a[i] != b[i]), len(a))
+    return a[i:] == b[i + 1 :]
+
+
+def repair(text: str) -> str:
+    """Speech to text gets letters wrong. A word that is one letter away from a time word is that time word."""
+    out = []
+    for w in text.split():
+        core = w.strip(".,،।؟?!").lower()
+        fix = next((k for k in _KNOWN if core != k and len(core) >= 4 and _near(core, k)), None) if core not in _KNOWN else None
+        out.append(fix or w)
+    return " ".join(out)
+
+
 def due(text: str, date: dt.date) -> int | None:
+    d = _due(text, date)
+    return d if d is not None else _due(repair(text), date)
+
+
+def _due(text: str, date: dt.date) -> int | None:
     t = " " + text.lower().translate(_DIG) + " "
     if m := re.search(_N + r"\s*(?:hours?|hrs|ساع\w*|घंट\w*|घण्ट\w*)", t):
         h = _n(m[1])
@@ -40,6 +71,8 @@ def due(text: str, date: dt.date) -> int | None:
     if re.search(r"tomorrow|بكر[ةه]|باجر|غد[اًا]?|بكرا|(?<!\S)कल(?!\S)", t):
         return 1
     if re.search(r"today|tonight|this afternoon|end of the day|اليوم|الليلة|आज|शाम तक", t):
+        return 0
+    if re.search(r"before (?:six|five|noon)|قبل الساعة|(?:छह|छः) बजे", t):  # "before six" with no day means today
         return 0
     if re.search(r"(?:a|one|the|this|within a|in a) week|[أا]سبوع|हफ़?्त", t):
         return 7

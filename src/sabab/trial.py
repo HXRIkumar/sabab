@@ -194,6 +194,8 @@ class Bank:
             s["rose"] = s["rose_p"] < ROSE_P and s["calls"] >= MIN_CALLS
             s["hurts"] = s["hurt"] <= -HURT_POINTS and s["hurt_p"] < HURT_P
             # a clear fall in the survey, or a smaller one that the callers point at strongly
+            strong = bool(p) and p["z"] >= 4 and p["llr"] >= 20
+            s["hurts"] = s["hurts"] or (strong and s["hurt"] <= -HURT_POINTS and s["hurt_p"] < 0.05)  # few people answered, but the survey of the whole group says the same
             s["placed"] = bool(p) and (p["z"] >= PLACE_Z or (p["z"] >= 1.2 and p["llr"] >= 10))
             if s["rose"] and s["hurts"]:
                 s["verdict"] = "cause" if s["placed"] else "unsure"
