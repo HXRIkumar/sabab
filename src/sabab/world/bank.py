@@ -342,10 +342,10 @@ def read_truth(folder: Path):
 
 
 if __name__ == "__main__":
-    from sabab.world import words_dev, words_sealed
+    from sabab.world import words_dev, words_sealed, words_second
 
     root = Path(__file__).resolve().parents[3] / "data"
-    for name, words, seed, hard in (("dev", words_dev, 11, False), ("sealed", words_sealed, 2026, False), ("dev-hard", words_dev, 12, True), ("sealed-hard", words_sealed, 2027, True)):
+    for name, words, seed, hard in (("dev", words_dev, 11, False), ("sealed", words_sealed, 2026, False), ("dev-hard", words_dev, 12, True), ("sealed-hard", words_sealed, 2027, True), ("second", words_second, 2028, False)):
         world, truth = build(words, seed, hard=hard)
         write(root / name, world, truth)
         print(name, {k: len(v) for k, v in world.items()})  # the sealed ones are never printed
