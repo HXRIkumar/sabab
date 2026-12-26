@@ -74,7 +74,7 @@ def measure(book, heard, calls, truth):
     q = lambda x, p: round(float(np.percentile(x, p)), 2)
     return dict(calls=len(heard), minutes=round(speech / 60, 1), languages={k: sum(t["lang"] == k for t in (truth[c] for c in heard)) for k in ("en", "ar", "hi")}, claims=claims, quotes_made_up=made_up,
                 seconds_off_middle=q(off, 50), seconds_off_95=q(off, 95), within_1s=round(float(np.mean(np.array(off) <= 1)), 3), within_3s=round(float(np.mean(np.array(off) <= 3)), 3),
-                by_kind={k: dict(n=len(v), middle=q(v, 50), p95=q(v, 95)) for k, v in kinds.items()}, promises=found[0], promises_right_day=found[1], words_wrong={k: round(e / n, 3) for k, (e, n) in wer.items()})
+                by_kind={k: dict(n=len(v), middle=q(v, 50), p95=q(v, 95)) for k, v in kinds.items()}, promises=found[0], promises_right_day=found[1], hours_to_hear_one_hour=round(float(np.median([h['took'] / h['seconds'] for h in heard.values() if h.get('took')] or [0])), 2), words_wrong={k: round(e / n, 3) for k, (e, n) in wer.items()})
 
 
 def main():

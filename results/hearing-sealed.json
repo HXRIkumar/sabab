@@ -31,6 +31,7 @@
  },
  "promises": 62,
  "promises_right_day": 46,
+ "hours_to_hear_one_hour": 1.22,
  "words_wrong": {
   "hi": 0.317,
   "en": 0.043,
