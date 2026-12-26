@@ -97,7 +97,7 @@ def main():
             ears, wav = Ears(), ROOT / "run/hear.wav"
             wav.parent.mkdir(exist_ok=True)
             for i, (cid, b) in enumerate(book.items()):
-                if cid in heard and heard[cid].get("voices") == b["voices"]:
+                if "--only" in sys.argv and cid not in sys.argv or cid in heard and heard[cid].get("voices") == b["voices"]:
                     continue
                 t0 = time.time()
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(folder / f"two/{cid}.m4a"), "-ar", "16000", "-ac", "2", "-c:a", "pcm_s16le", str(wav)], check=True)

@@ -231,8 +231,11 @@ class Bank:
             clear = top and (len(top) == 1 or top[0]["points"] - top[1]["points"] >= 0.02)
             out["change"] = top[0] if clear else None  # None: nothing on the bank's list explains it, and we say so
             out["cause"] = lead
+            lead["also"] = []
             for s in guilty[1:]:
                 s["verdict"], s["why"] = "same", "same"
+                if (s["place"]["facet"], s["place"]["value"]) == (p["facet"], p["value"]):  # the same people, the same week: the same problem in other words
+                    lead["also"].append(s["topic"])
         elif maybe:
             out["verdict"], out["cause"] = "unsure", maybe[0]
         else:

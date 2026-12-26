@@ -92,6 +92,9 @@ class Topics:
     def assign(self, lines: dict[str, str]) -> Groups:
         count = Counter(plain(t) for t in lines.values())
         uniq = sorted(count)
+        real = {}  # grouping hides digits, but a line shown to anyone is always a line somebody said
+        for t in lines.values():
+            real.setdefault(plain(t), t)
         V = self.turn(uniq)
         g = join_groups(V @ V.T, np.array([count[u] for u in uniq]), self.join)
         at = {u: int(k) for u, k in zip(uniq, g)}
@@ -103,5 +106,5 @@ class Topics:
             m = (V[idx] * np.sqrt([count[uniq[i]] for i in idx])[:, None]).sum(0)
             vec[k] = m / np.linalg.norm(m)
             en = [i for i in idx if script(uniq[i]) == "en"] or idx
-            say[k] = uniq[max(en, key=lambda i: (V[i] @ vec[k]) - 0.002 * abs(len(uniq[i]) - 60))]
+            say[k] = real[uniq[max(en, key=lambda i: (V[i] @ vec[k]) - 0.002 * abs(len(uniq[i]) - 60))]]
         return Groups({c: at[plain(t)] for c, t in lines.items()}, lines, vec, say, lambda t: self.turn([t])[0])

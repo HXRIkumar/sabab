@@ -1,0 +1,174 @@
+{
+ "week": 6,
+ "person": "K02040",
+ "voices": [
+  {
+   "call": "K01954",
+   "en": "For every transfer you ask our company for an invoice, and the supplier got nothing."
+  },
+  {
+   "call": "K01909",
+   "en": "You ask for an invoice on every transfer, and the supplier didn't get the money."
+  },
+  {
+   "call": "K02045"
+  }
+ ],
+ "words": {
+  "open": "Nadia’s supplier is still not paid.",
+  "lead": "She runs a small business. She left work to call her bank. They said somebody would ring her <b>within a week</b>. Nobody did.",
+  "hear": "Hear her call",
+  "fell": "That week, the score fell from {usual} to {now}.",
+  "cause": "The bank wanted one more invoice.",
+  "change": "{change}, {day}. Nobody told the people who call. Nobody linked it to the score.",
+  "end": "{callers} customers called about this. Each one gets a call back, and only their own yes closes it."
+ },
+ "names": {
+  "cause": "Supplier payments held for papers",
+  "ramadan": "Ramadan opening hours",
+  "hold": "Long waiting time on the phone"
+ },
+ "match": {
+  "ramadan": [
+   "ramadan"
+  ],
+  "hold": [
+   "minutes to reach",
+   "in the queue"
+  ]
+ },
+ "hints": {
+  "cause": "Payments to suppliers are on hold",
+  "ramadan": "The topic everybody has heard about",
+  "hold": "People hate to wait"
+ },
+ "free": {
+  "ramadan": "It wasn't Ramadan.",
+  "hold": "It wasn't the waiting."
+ },
+ "guilty": "{calls} calls. Usually {usual}. All from business customers, and only their score fell.",
+ "steps": [
+  "Let payments to known suppliers through while the check is repaired.",
+  "Call the customers whose payments are stuck, before they call again.",
+  "Tell the phone team one day before a rule like this changes."
+ ],
+ "callback": {
+  "en": {
+   "calling": "is calling you",
+   "pick": "Answer",
+   "own": "Or say it your way",
+   "send": "Send",
+   "hello": [
+    [
+     "yes",
+     "Yes, go ahead"
+    ],
+    [
+     "later",
+     "Not now"
+    ]
+   ],
+   "asked": [
+    [
+     "yes",
+     "Yes, he has the money"
+    ],
+    [
+     "no",
+     "No, still nothing"
+    ],
+    [
+     "doubt",
+     "I haven't checked"
+    ]
+   ],
+   "lines": {
+    "HELLO": "Hello Nadia. This is the assistant of Nakhla Bank. I'm a computer voice, and this call is recorded. Is now a good moment?",
+    "ASK": "You called us because your payment to a supplier was stuck. We found the reason, and we changed it. Is it working for you now?",
+    "CLOSE": "Thank you. Then I'll close this now. Sorry that it took a call to find it.",
+    "REOPEN": "Thank you for telling me. I'm opening it again right now, and a person will call you today. You don't have to explain it again.",
+    "LATER": "Of course. I'll try again tomorrow. Goodbye.",
+    "AGAIN": "Sorry, I want to be sure. Is the problem gone? Please say yes or no.",
+    "PERSON": "I'll pass you to a person. They already have your case in front of them."
+   }
+  },
+  "ar": {
+   "calling": "يتصل بك",
+   "pick": "رد",
+   "own": "أو قلها بطريقتك",
+   "send": "إرسال",
+   "hello": [
+    [
+     "yes",
+     "نعم، تفضلي"
+    ],
+    [
+     "later",
+     "مب الحين"
+    ]
+   ],
+   "asked": [
+    [
+     "yes",
+     "إي، وصله المبلغ"
+    ],
+    [
+     "no",
+     "لا، لين الحين ما وصل"
+    ],
+    [
+     "doubt",
+     "ما أدري، ما شيكت"
+    ]
+   ],
+   "lines": {
+    "HELLO": "مرحباً نادية. معك المساعد الآلي من بنك نخلة، والمكالمة مسجلة. هل الوقت مناسب؟",
+    "ASK": "اتصلت بنا لأن دفعة المورد كانت معلقة. عرفنا السبب وغيرناه. هل انحلت المشكلة عندك؟",
+    "CLOSE": "شكراً لك. سأغلق الموضوع الآن. نعتذر عن الإزعاج.",
+    "REOPEN": "شكراً لأنك أخبرتني. سأفتح الموضوع من جديد الآن، وسيتصل بك موظف اليوم. لا تحتاج أن تشرح مرة ثانية.",
+    "LATER": "أكيد. سأتصل غداً. مع السلامة.",
+    "AGAIN": "عذراً، أريد أن أتأكد. هل انتهت المشكلة؟ نعم أو لا.",
+    "PERSON": "سأحولك إلى موظف، وملفك أمامه."
+   }
+  },
+  "hi": {
+   "calling": "का call आ रहा है",
+   "pick": "उठाइए",
+   "own": "या अपने शब्दों में कहिए",
+   "send": "भेजें",
+   "hello": [
+    [
+     "yes",
+     "हाँ, बोलिए"
+    ],
+    [
+     "later",
+     "अभी नहीं"
+    ]
+   ],
+   "asked": [
+    [
+     "yes",
+     "हाँ, पैसे मिल गए"
+    ],
+    [
+     "no",
+     "नहीं, अभी तक नहीं"
+    ],
+    [
+     "doubt",
+     "पता नहीं, देखा नहीं"
+    ]
+   ],
+   "lines": {
+    "HELLO": "नमस्ते Nadia। मैं Nakhla Bank की computer आवाज़ हूँ, और ये call record हो रही है। क्या अभी बात कर सकते हैं?",
+    "ASK": "आपने हमें call किया था क्योंकि supplier की payment अटकी हुई थी। हमने वजह ढूँढ ली और ठीक कर दी। क्या अब सब सही है?",
+    "CLOSE": "धन्यवाद। मैं इसे अब बंद कर देती हूँ। तकलीफ़ के लिए माफ़ी।",
+    "REOPEN": "बताने के लिए धन्यवाद। मैं इसे अभी फिर से खोल रही हूँ, और आज एक इंसान आपको call करेगा। आपको दोबारा समझाना नहीं पड़ेगा।",
+    "LATER": "ज़रूर। मैं कल फिर call करूँगी। नमस्ते।",
+    "AGAIN": "माफ़ कीजिए, मैं पक्का करना चाहती हूँ। क्या problem खत्म हो गई? हाँ या नहीं।",
+    "PERSON": "मैं आपको एक इंसान से जोड़ती हूँ। आपकी file उनके सामने है।"
+   }
+  }
+ }
+}

@@ -46,23 +46,41 @@ class Ears:
     def __init__(self, model: Path | None = None):
         self.path = str(model or MODELS / "whisper-large-v3-turbo-q4")
 
-    def _write(self, x: np.ndarray, lang: str | None):
+    def _write(self, x: np.ndarray, lang: str | None, words: bool = True):
         import mlx_whisper
 
-        r = mlx_whisper.transcribe(np.pad(x, (3200, 3200)), path_or_hf_repo=self.path, language=lang, condition_on_previous_text=False, temperature=0.0, no_speech_threshold=0.5, verbose=None)
-        return r["text"].strip(), r["language"]
+        return mlx_whisper.transcribe(x, path_or_hf_repo=self.path, language=lang, condition_on_previous_text=False, temperature=0.0, no_speech_threshold=0.6, word_timestamps=words, verbose=None)
 
     def hear(self, path: Path, known=("en", "ar", "hi")) -> dict:
+        """The pieces of one speaker are laid out with a second of silence between them and heard in one go, up to 28 seconds.
+        Each word goes back to the piece it falls into. The piece already knows its second."""
         two = load(path)
-        spans = sorted([(a, b, who) for ch, who in ((0, "agent"), (1, "customer")) for a, b in pieces(two[:, ch])])
-        cut = lambda a, b, who: two[int(a * SR) : int(b * SR) + 1, 0 if who == "agent" else 1]
-        longest = max((s for s in spans if s[2] == "customer"), key=lambda s: s[1] - s[0])
-        _, lang = self._write(cut(*longest), None)
-        lang = {"ur": "hi", "fa": "ar"}.get(lang, lang)
-        lang = lang if lang in known else "en"
-        turns = []
-        for a, b, who in spans:
-            text, _ = self._write(cut(a, b, who), lang)
-            if text:
-                turns.append(dict(i=len(turns), who=who, text=text, t0=round(a, 2), t1=round(b, 2)))
-        return dict(lang=lang, turns=turns, seconds=round(len(two) / SR, 2))
+        lang, turns = None, []
+        for ch, who in ((1, "customer"), (0, "agent")):  # the customer first: their language is the language of the call
+            packs, room = [[]], 28.0
+            for a, b in pieces(two[:, ch]):
+                if packs[-1] and room < b - a + 1:
+                    packs.append([])
+                    room = 28.0
+                packs[-1].append((a, b))
+                room -= b - a + 1
+            for pack in filter(None, packs):
+                sound, spots, at = [np.zeros(SR // 4, np.float32)], [], 0.25
+                for a, b in pack:
+                    cut = two[int(max(0, a - 0.05) * SR) : int((b + 0.1) * SR), ch]
+                    spots.append([at, at + len(cut) / SR, a, b, []])
+                    sound += [cut, np.zeros(SR, np.float32)]
+                    at += len(cut) / SR + 1
+                r = self._write(np.concatenate(sound), lang)
+                if lang is None:
+                    lang = {"ur": "hi", "fa": "ar"}.get(r["language"], r["language"])
+                    if lang not in known:
+                        lang = "en"
+                    if lang != r["language"]:
+                        r = self._write(np.concatenate(sound), lang)
+                for w in (w for s in r["segments"] for w in s.get("words", [])):
+                    mid = (w["start"] + w["end"]) / 2
+                    min(spots, key=lambda s: max(s[0] - mid, mid - s[1], 0))[4].append(w["word"])
+                turns += [dict(who=who, text="".join(ws).strip(), t0=round(a, 2), t1=round(b, 2)) for _, _, a, b, ws in spots if "".join(ws).strip()]
+        turns.sort(key=lambda t: t["t0"])
+        return dict(lang=lang, turns=[dict(i=i, **t) for i, t in enumerate(turns)], seconds=round(len(two) / SR, 2))

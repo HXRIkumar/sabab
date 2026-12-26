@@ -105,8 +105,8 @@ def main():
         weeks.append(row)
         if w == conf.get("week"):
             story_f = f
-    # promises, as they stood at the end of the story week. "kept" comes from the bank's (made-up) list of finished work.
-    now = bank.START + dt.timedelta(weeks=conf.get("week", weeks[0]["week"]), days=6)
+    # promises, as they stand on the last day. "kept" comes from the bank's (made-up) list of finished work.
+    now = bank.START + dt.timedelta(weeks=weeks[-1]["week"], days=6)
     led = []
     for cid, r in readings.items():
         c = data.calls[cid]

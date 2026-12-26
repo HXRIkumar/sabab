@@ -208,7 +208,7 @@ def judge_week(data: Data, readings: dict, week: int, topics) -> dict:
     f = b.judge(week, similar=groups.similar, name=groups.name)
     if f["verdict"] == "cause":
         p = f["cause"]["place"]
-        mine = [r for r in rows if r["week"] == week and r["topic"] == f["cause"]["topic"]]
+        mine = [r for r in rows if r["week"] == week and r["topic"] in (f["cause"]["topic"], *f["cause"]["also"])]
         f["callers"] = sorted({r["customer"] for r in mine if data.by_id[r["customer"]][p["facet"]] == p["value"]})
         f["proof"] = [r["id"] for r in mine if data.by_id[r["customer"]][p["facet"]] == p["value"]]
     return f

@@ -1,0 +1,426 @@
+{
+ "total": {
+  "causes_found": 11,
+  "causes": 12,
+  "wrong_blame": 0,
+  "said_unsure": 0,
+  "false_alarms": 0,
+  "quiet_weeks": 4,
+  "quotes_checked": 996,
+  "quotes_made_up": 0,
+  "promise_recall": 0.9739,
+  "promise_precision": 0.8117,
+  "promises": 1492,
+  "problem_line": 0.9598,
+  "mood_recall": 0.903,
+  "mood_precision": 0.6737,
+  "calls": 5000,
+  "read_seconds": 60.9,
+  "meanings_from_disk": false,
+  "judge_seconds": 13.7,
+  "bank": "second",
+  "label": "second-exam"
+ },
+ "weeks": [
+  {
+   "week": 4,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.0,
+    "usual": 38.0,
+    "last": 37.9,
+    "fair": 28.1,
+    "fair_usual": 37.8,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "The login code never comes",
+   "change": "Text messages to Network B numbers go through a new provider",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.37,
+   "named": "बार बार code भेजने को बोलता हूँ, फिर भी OTP phone पर नहीं पहुँचता।",
+   "named_change": "Text messages to Network B numbers go through a new provider",
+   "size": {
+    "points": 10.9,
+    "without": 38.9
+   },
+   "ok": true
+  },
+  {
+   "week": 5,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 32.4,
+    "usual": 37.9,
+    "last": 28.0,
+    "fair": 31.9,
+    "fair_usual": 37.8,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "hidden": "New cards don't arrive",
+   "change": "Card delivery in Sharjah moved to a new courier",
+   "problem": true,
+   "place": true,
+   "right_change": false,
+   "pure": 1.0,
+   "heard": 0.32,
+   "named": "I have been waiting 8 days for my card and nothing has come.",
+   "named_change": null,
+   "size": {
+    "points": 7.1,
+    "without": 39.5
+   },
+   "ok": false
+  },
+  {
+   "week": 6,
+   "kind": "noise",
+   "said": "quiet",
+   "score": {
+    "now": 33.0,
+    "usual": 37.9,
+    "last": 32.4,
+    "fair": 33.1,
+    "fair_usual": 37.7,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "ok": true,
+   "reason": "noise"
+  },
+  {
+   "week": 7,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.1,
+    "usual": 35.5,
+    "last": 33.0,
+    "fair": 28.2,
+    "fair_usual": 35.3,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Supplier payments held for papers",
+   "change": "Extra invoice check added for business transfers",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.38,
+   "named": "Hey, good evening. You ask for an invoice for every transfer, my supplier is still not paid.",
+   "named_change": "Extra invoice check added for business transfers",
+   "size": {
+    "points": 12.1,
+    "without": 40.2
+   },
+   "ok": true
+  },
+  {
+   "week": 8,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 24.5,
+    "usual": 32.7,
+    "last": 28.1,
+    "fair": 25.4,
+    "fair_usual": 32.5,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Reward points disappeared",
+   "change": "Reward points of premium clients moved to a new system",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.48,
+   "named": "All my reward points are gone, I had 8 thousand.",
+   "named_change": "Reward points of premium clients moved to a new system",
+   "size": {
+    "points": 13.7,
+    "without": 38.2
+   },
+   "ok": true
+  },
+  {
+   "week": 9,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 27.1,
+    "usual": 30.2,
+    "last": 24.5,
+    "fair": 27.1,
+    "fair_usual": 30.1,
+    "answers": 1100,
+    "se": 2.4
+   },
+   "hidden": "Money sent home takes days",
+   "change": "Transfers to India go through a new partner bank",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.85,
+   "named": "India transfer पहले एक घंटे में होता था, अब कई दिन लग रहे हैं। घर वाले रोज़ पूछते हैं।",
+   "named_change": "Transfers to India go through a new partner bank",
+   "size": {
+    "points": 11.7,
+    "without": 38.8
+   },
+   "ok": true
+  },
+  {
+   "week": 10,
+   "kind": "noise",
+   "said": "quiet",
+   "score": {
+    "now": 33.7,
+    "usual": 28.0,
+    "last": 27.1,
+    "fair": 34.0,
+    "fair_usual": 28.2,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "ok": true,
+   "reason": "noise"
+  },
+  {
+   "week": 11,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.5,
+    "usual": 30.2,
+    "last": 33.7,
+    "fair": 29.1,
+    "fair_usual": 30.1,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "hidden": "Refunds are stuck",
+   "change": "Refunds on credit cards now need a second signature",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.44,
+   "named": "The shop sent my refund 8 days ago and you still have not put it on my card.",
+   "named_change": "Refunds on credit cards now need a second signature",
+   "size": {
+    "points": 8.7,
+    "without": 37.2
+   },
+   "ok": true
+  },
+  {
+   "week": 12,
+   "kind": "mix",
+   "said": "quiet",
+   "score": {
+    "now": 32.0,
+    "usual": 28.3,
+    "last": 28.5,
+    "fair": 39.2,
+    "fair_usual": 28.7,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "ok": true,
+   "reason": "mix"
+  },
+  {
+   "week": 13,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.5,
+    "usual": 28.3,
+    "last": 32.0,
+    "fair": 28.3,
+    "fair_usual": 28.7,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "The phone menu goes in circles",
+   "change": "New phone menu for Arabic callers",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.5,
+   "named": "القائمة الصوتية تلف وتدور وما توصلني لأي موظف. شو السالفة؟",
+   "named_change": "New phone menu for Arabic callers",
+   "size": {
+    "points": 10.2,
+    "without": 38.7
+   },
+   "ok": true
+  },
+  {
+   "week": 14,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.5,
+    "usual": 28.5,
+    "last": 28.5,
+    "fair": 28.8,
+    "fair_usual": 28.7,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "hidden": "Cash machines keep the card",
+   "change": "Cash machines in Al Ain got new software",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.36,
+   "named": "My card is stuck inside the ATM, the screen just froze.",
+   "named_change": "Cash machines in Al Ain got new software",
+   "size": {
+    "points": 5.0,
+    "without": 33.5
+   },
+   "ok": true
+  },
+  {
+   "week": 15,
+   "kind": "mix",
+   "said": "quiet",
+   "score": {
+    "now": 31.6,
+    "usual": 28.5,
+    "last": 28.5,
+    "fair": 37.3,
+    "fair_usual": 29.0,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "ok": true,
+   "reason": "mix"
+  },
+  {
+   "week": 16,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 27.5,
+    "usual": 30.1,
+    "last": 31.6,
+    "fair": 28.1,
+    "fair_usual": 31.5,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Salary shows up late",
+   "change": "Salary payments are now processed at noon instead of at night",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.53,
+   "named": "My salary is not in my account and everyone else at work already has it. My wife is asking me every day.",
+   "named_change": "Salary payments are now processed at noon instead of at night",
+   "size": {
+    "points": 21.2,
+    "without": 48.7
+   },
+   "ok": true
+  },
+  {
+   "week": 17,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 28.7,
+    "usual": 28.5,
+    "last": 27.5,
+    "fair": 28.2,
+    "fair_usual": 29.0,
+    "answers": 1100,
+    "se": 2.3
+   },
+   "hidden": "Students charged a low balance fee",
+   "change": "The minimum balance fee now also applies to student accounts",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.6,
+   "named": "There is a new fee on my student account that was never there.",
+   "named_change": "The minimum balance fee now also applies to student accounts",
+   "size": {
+    "points": 9.4,
+    "without": 38.1
+   },
+   "ok": true
+  },
+  {
+   "week": 18,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 33.6,
+    "usual": 28.6,
+    "last": 28.7,
+    "fair": 33.6,
+    "fair_usual": 28.6,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "hidden": "Bank letters take weeks",
+   "change": "Letters for Ras Al Khaimah are now printed in the head office",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.67,
+   "named": "I need a letter from the bank for my visa and it takes weeks now.",
+   "named_change": "Letters for Ras Al Khaimah are now printed in the head office",
+   "size": {
+    "points": 4.5,
+    "without": 38.1
+   },
+   "ok": true
+  },
+  {
+   "week": 19,
+   "kind": "cause",
+   "said": "cause",
+   "score": {
+    "now": 31.3,
+    "usual": 28.6,
+    "last": 33.6,
+    "fair": 31.2,
+    "fair_usual": 28.6,
+    "answers": 1100,
+    "se": 2.2
+   },
+   "hidden": "The app closes at the face scan",
+   "change": "App version 7.2 released for Android",
+   "problem": true,
+   "place": true,
+   "right_change": true,
+   "pure": 1.0,
+   "heard": 0.91,
+   "named": "Hey, good evening. The app shuts down when it wants to scan my face.",
+   "named_change": "App version 7.2 released for Android",
+   "size": {
+    "points": 9.0,
+    "without": 40.3
+   },
+   "ok": true
+  }
+ ]
+}
