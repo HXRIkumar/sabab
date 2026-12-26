@@ -25,7 +25,7 @@ from sabab.world import bank
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def run(data, weeks, kills, port, seed=0, workers=4, mode="recorded", approve_first=3):
+def run(data, weeks, kills, port, seed=0, workers=4, mode="recorded", approve_first=3, only=None):
     rng = random.Random(seed)
     tmp = Path(tempfile.mkdtemp(prefix="sabab-", dir=ROOT / "run"))
     env = {**os.environ, "SABAB_MODE": mode, "SABAB_LEASE": "2.0", "SABAB_MAX_TRIES": "60", "SABAB_SPEED": "0.002" if kills else "0", "PYTHONPATH": str(ROOT / "src")}
@@ -59,7 +59,7 @@ def run(data, weeks, kills, port, seed=0, workers=4, mode="recorded", approve_fi
                 next_kill = time.time() + rng.uniform(0.15, 1.1)
             findings = store.db.execute("SELECT COUNT(*) FROM findings").fetchone()[0]
             for c in store.cases():  # a script stands in for the person who says yes
-                if c["state"] in ("waiting", "reopened") and (len(approved) < approve_first or c["id"] in approved or c["week"] in bad):
+                if c["state"] in ("waiting", "reopened") and (c["id"] in only if only else len(approved) < approve_first or c["id"] in approved or c["week"] in bad):
                     approve(store, c["id"], c["version"], "test script")
                     if c["id"] not in approved:
                         approved.append(c["id"])
@@ -97,7 +97,7 @@ def main():
     calm, _ = run(data, weeks, 0, port)
     total, runs = 0, []
     while total < kills:  # the job is over before all kills are used up, so it runs again, and each run is checked
-        r, k = run(data, weeks, kills - total, port, seed=len(runs) + 1)
+        r, k = run(data, weeks, kills - total, port, seed=len(runs) + 1, only=[c["id"] for c in calm["cases"]])  # the same cases get a yes, whatever order they are found in
         total += k
         runs.append(r)
         print(f"  run {len(runs)}: {k} workers killed, {r['bank_kills']} kills on the bank's side, {r['calls']} calls", flush=True)

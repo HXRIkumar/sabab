@@ -4,20 +4,20 @@
  "bank_side_killed": 6,
  "runs": 4,
  "calls": 6248,
- "asked": 1604,
- "acted": 1604,
+ "asked": 1612,
+ "acted": 1612,
  "checks": {
   "every call read, in every run": true,
   "no job given up": true,
   "same readings as without kills, byte for byte": true,
   "same findings as without kills, byte for byte": true,
   "no outside action done twice": true,
-  "same outside actions as without kills": false,
+  "same outside actions as without kills": true,
   "at least 3 cases closed by customers": true,
   "one bad fix was opened again": true
  },
  "without_kills": {
-  "seconds": 4.9,
+  "seconds": 6.7,
   "kills": 0,
   "bank_kills": 0,
   "calls": 6248,
@@ -87,17 +87,7 @@
     "what": "calling"
    },
    {
-    "case": "case-06",
-    "who": "sabab",
-    "what": "found"
-   },
-   {
     "case": "case-05",
-    "who": "test script",
-    "what": "approved"
-   },
-   {
-    "case": "case-06",
     "who": "test script",
     "what": "approved"
    },
@@ -105,6 +95,16 @@
     "case": "case-05",
     "who": "bank",
     "what": "fixed"
+   },
+   {
+    "case": "case-06",
+    "who": "sabab",
+    "what": "found"
+   },
+   {
+    "case": "case-06",
+    "who": "test script",
+    "what": "approved"
    },
    {
     "case": "case-06",
@@ -159,12 +159,12 @@
   ]
  },
  "with_kills": {
-  "seconds": 12.4,
-  "kills": 10,
+  "seconds": 15.2,
+  "kills": 15,
   "bank_kills": 4,
   "calls": 6248,
   "dead": 0,
-  "retried": 7,
+  "retried": 9,
   "effects": {
    "keys": 403,
    "asked": 403,
@@ -229,31 +229,6 @@
     "what": "closed"
    },
    {
-    "case": "case-06",
-    "who": "sabab",
-    "what": "found"
-   },
-   {
-    "case": "case-06",
-    "who": "test script",
-    "what": "approved"
-   },
-   {
-    "case": "case-06",
-    "who": "bank",
-    "what": "fixed"
-   },
-   {
-    "case": "case-06",
-    "who": "sabab",
-    "what": "calling"
-   },
-   {
-    "case": "case-06",
-    "who": "customers",
-    "what": "closed"
-   },
-   {
     "case": "case-05",
     "who": "sabab",
     "what": "found"
@@ -297,111 +272,46 @@
     "case": "case-05",
     "who": "customers",
     "what": "closed"
+   },
+   {
+    "case": "case-06",
+    "who": "sabab",
+    "what": "found"
+   },
+   {
+    "case": "case-06",
+    "who": "test script",
+    "what": "approved"
+   },
+   {
+    "case": "case-06",
+    "who": "bank",
+    "what": "fixed"
+   },
+   {
+    "case": "case-06",
+    "who": "sabab",
+    "what": "calling"
+   },
+   {
+    "case": "case-06",
+    "who": "customers",
+    "what": "closed"
    }
   ]
  },
  "all_runs": [
   {
-   "seconds": 12.4,
-   "kills": 10,
+   "seconds": 15.2,
+   "kills": 15,
    "bank_kills": 4,
-   "calls": 6248,
-   "dead": 0,
-   "retried": 7,
-   "effects": {
-    "keys": 403,
-    "asked": 403,
-    "acted": 403,
-    "acted_twice": 0
-   },
-   "readings": "d661faa02b42632ae1f119f1b1524fec7289ff086742520bb7eedf945208ef53",
-   "findings": "8fb2f4a9d68a964e37314227fec81792af95a3042a364bb9af6bcbd515e7e673",
-   "cases": [
-    {
-     "id": "case-04",
-     "state": "closed",
-     "rounds": 1,
-     "yes": 45,
-     "no": 6,
-     "handed": 11,
-     "called": 56
-    },
-    {
-     "id": "case-05",
-     "state": "closed",
-     "rounds": 2,
-     "yes": 39,
-     "no": 0,
-     "handed": 5,
-     "called": 44
-    },
-    {
-     "id": "case-06",
-     "state": "closed",
-     "rounds": 1,
-     "yes": 49,
-     "no": 1,
-     "handed": 6,
-     "called": 55
-    }
-   ]
-  },
-  {
-   "seconds": 16.5,
-   "kills": 19,
-   "bank_kills": 0,
-   "calls": 6248,
-   "dead": 0,
-   "retried": 13,
-   "effects": {
-    "keys": 403,
-    "asked": 403,
-    "acted": 403,
-    "acted_twice": 0
-   },
-   "readings": "d661faa02b42632ae1f119f1b1524fec7289ff086742520bb7eedf945208ef53",
-   "findings": "8fb2f4a9d68a964e37314227fec81792af95a3042a364bb9af6bcbd515e7e673",
-   "cases": [
-    {
-     "id": "case-04",
-     "state": "closed",
-     "rounds": 1,
-     "yes": 45,
-     "no": 6,
-     "handed": 11,
-     "called": 56
-    },
-    {
-     "id": "case-05",
-     "state": "closed",
-     "rounds": 2,
-     "yes": 39,
-     "no": 0,
-     "handed": 5,
-     "called": 44
-    },
-    {
-     "id": "case-06",
-     "state": "closed",
-     "rounds": 1,
-     "yes": 49,
-     "no": 1,
-     "handed": 6,
-     "called": 55
-    }
-   ]
-  },
-  {
-   "seconds": 14.1,
-   "kills": 13,
-   "bank_kills": 2,
    "calls": 6248,
    "dead": 0,
    "retried": 9,
    "effects": {
-    "keys": 395,
-    "asked": 395,
-    "acted": 395,
+    "keys": 403,
+    "asked": 403,
+    "acted": 403,
     "acted_twice": 0
    },
    "readings": "d661faa02b42632ae1f119f1b1524fec7289ff086742520bb7eedf945208ef53",
@@ -426,23 +336,113 @@
      "called": 44
     },
     {
-     "id": "case-07",
+     "id": "case-06",
      "state": "closed",
      "rounds": 1,
-     "yes": 46,
+     "yes": 49,
      "no": 1,
+     "handed": 6,
+     "called": 55
+    }
+   ]
+  },
+  {
+   "seconds": 17.9,
+   "kills": 21,
+   "bank_kills": 0,
+   "calls": 6248,
+   "dead": 0,
+   "retried": 14,
+   "effects": {
+    "keys": 403,
+    "asked": 403,
+    "acted": 403,
+    "acted_twice": 0
+   },
+   "readings": "d661faa02b42632ae1f119f1b1524fec7289ff086742520bb7eedf945208ef53",
+   "findings": "8fb2f4a9d68a964e37314227fec81792af95a3042a364bb9af6bcbd515e7e673",
+   "cases": [
+    {
+     "id": "case-04",
+     "state": "closed",
+     "rounds": 1,
+     "yes": 45,
+     "no": 6,
+     "handed": 11,
+     "called": 56
+    },
+    {
+     "id": "case-05",
+     "state": "closed",
+     "rounds": 2,
+     "yes": 39,
+     "no": 0,
      "handed": 5,
-     "called": 51
+     "called": 44
+    },
+    {
+     "id": "case-06",
+     "state": "closed",
+     "rounds": 1,
+     "yes": 49,
+     "no": 1,
+     "handed": 6,
+     "called": 55
     }
    ]
   },
   {
    "seconds": 14.8,
-   "kills": 18,
+   "kills": 14,
+   "bank_kills": 2,
+   "calls": 6248,
+   "dead": 0,
+   "retried": 8,
+   "effects": {
+    "keys": 403,
+    "asked": 403,
+    "acted": 403,
+    "acted_twice": 0
+   },
+   "readings": "d661faa02b42632ae1f119f1b1524fec7289ff086742520bb7eedf945208ef53",
+   "findings": "8fb2f4a9d68a964e37314227fec81792af95a3042a364bb9af6bcbd515e7e673",
+   "cases": [
+    {
+     "id": "case-04",
+     "state": "closed",
+     "rounds": 1,
+     "yes": 45,
+     "no": 6,
+     "handed": 11,
+     "called": 56
+    },
+    {
+     "id": "case-05",
+     "state": "closed",
+     "rounds": 2,
+     "yes": 39,
+     "no": 0,
+     "handed": 5,
+     "called": 44
+    },
+    {
+     "id": "case-06",
+     "state": "closed",
+     "rounds": 1,
+     "yes": 49,
+     "no": 1,
+     "handed": 6,
+     "called": 55
+    }
+   ]
+  },
+  {
+   "seconds": 13.0,
+   "kills": 10,
    "bank_kills": 0,
    "calls": 6248,
    "dead": 0,
-   "retried": 10,
+   "retried": 6,
    "effects": {
     "keys": 403,
     "asked": 403,

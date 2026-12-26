@@ -113,6 +113,7 @@ table{border-collapse:collapse;width:100%;font-size:1rem}th,td{text-align:left;p
   .steps li{padding:12px 0;font-size:1rem;gap:2px}.steps li span{font-size:.9rem}
   .voices{grid-template-columns:minmax(0,1fr);gap:18px}.duo{grid-template-columns:minmax(0,1fr);gap:22px}.duo .phone{margin:auto;min-height:430px;padding:22px 18px}.duo .lead{font-size:1rem}.duo>div:first-child{gap:12px}.talk{max-height:270px}
   .screen{padding-top:92px;padding-bottom:104px}.steps li{grid-template-columns:1fr}
+  .engine .nums{grid-template-columns:1fr 1fr;gap:18px}
   .top nav{gap:16px}.word i{display:none}
   .weeks{grid-template-columns:repeat(16,34px);overflow-x:auto;padding-bottom:8px}
   .go{padding:16px 24px}

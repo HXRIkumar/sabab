@@ -35,11 +35,11 @@ def main():
     closed = [c for c in chaos["with_kills"]["cases"] if c["state"] == "closed"]
     whole = chaos["workers_killed"], all(chaos["checks"].values())
     rows = [
-        ("1 finds the cause", "10 of 12, 0 false alarms", f"{exam['causes_found']} of {exam['causes']}, {exam['false_alarms']} false alarms in {exam['quiet_weeks']} quiet weeks", exam["causes_found"] >= 10 and exam["false_alarms"] == 0, f"{b('causes_found')} of 12, {b('false_alarms')} false alarms"),
-        ("2 never makes up a quote", "0 of at least 300", f"{exam['quotes_made_up']} of {exam['quotes_checked']}", exam["quotes_made_up"] == 0 and exam["quotes_checked"] >= 300, f"{b('quotes_made_up')} of {b('quotes_checked')}"),
+        ("1 finds the cause", "10 of 12, 0 false alarms", f"{exam['causes_found']} of {exam['causes']}, {exam['false_alarms']} false alarms in {exam['quiet_weeks']} quiet weeks", exam["causes_found"] >= 10 and exam["false_alarms"] == 0, f"{b('causes_found')} of 12, {b('false_alarms')} false alarms" if base else "not run"),
+        ("2 never makes up a quote", "0 of at least 300", f"{exam['quotes_made_up']} of {exam['quotes_checked']}", exam["quotes_made_up"] == 0 and exam["quotes_checked"] >= 300, f"{b('quotes_made_up')} of {b('quotes_checked')}" if base else "not run"),
         ("3 opens the exact second", "1 s middle, 3 s in 95%, 120 calls", f"{sound['seconds_off_middle']} s middle, {sound['seconds_off_95']} s in 95%, {sound['calls']} calls", sound["seconds_off_middle"] <= 1 and sound["seconds_off_95"] <= 3 and sound["calls"] >= 120, "gives no second"),
         ("4 hears every promise", "90% found, 90% real", f"{pc(last['promise_recall'])} found, {pc(last['promise_precision'])} real", last["promise_recall"] >= 0.9 and last["promise_precision"] >= 0.9, f"{b('promise_recall', pc)} found, {b('promise_precision', pc)} real"),
-        ("5 keeps its word when killed", "50 kills, 3 closed cases", f"{whole[0]} kills, nothing lost, nothing twice, {len(closed)} cases closed", whole[1] and whole[0] >= 50 and len(closed) >= 3, "has no memory to lose"),
+        ("5 keeps its word when killed", "50 kills, 3 closed cases", f"{whole[0]} kills, {'nothing lost, nothing twice' if whole[1] else 'A CHECK FAILED'}, {len(closed)} cases closed", whole[1] and whole[0] >= 50 and len(closed) >= 3, "has no memory to lose"),
     ]
     print(f"\nOn calls Sabab had not seen (simulated bank). Simple way: {base['method'] + ', ' + base['model'] if base else 'not run yet'}\n")
     for name, want, got, ok, simple in rows:
