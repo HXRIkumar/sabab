@@ -1,1 +1,76 @@
+<div align="center">
+
 # Sabab
+
+**When your score falls, Sabab listens to every call, finds the one reason, gets it fixed, and calls the customer back to make sure.**
+
+<img src="docs/images/story.png" width="820" alt="A screen that says: It wasn't Ramadan. Three suspects are crossed out, each with a reason. One is marked in yellow: supplier payments held for papers.">
+
+<sub>The bank, its customers and their calls are made up. The analysis is real.</sub>
+
+</div>
+
+Nadia runs a small business. Her supplier isn't paid. She leaves work to call her bank. They promise to ring her, and nobody does.
+That week the bank's score falls from 37 to 27. The meeting blames the loudest topic. It's innocent.
+
+*Sabab* (سبب) is Arabic for "the reason". People know the word in Hindi and Urdu too.
+
+- **It gives every suspect a trial.** The loudest topic, the slowest queue, the team with the worst marks. Most of them go free, each with a reason you can check.
+- **You can hear the proof.** Tap a claim and the call plays from that second. In Arabic, English and Hinglish.
+- **Only the customer closes a case.** Not the bank, and not Sabab.
+
+## Try it
+
+You need [uv](https://docs.astral.sh/uv/) and Python 3.11. No key, no model, no account.
+
+```bash
+make demo      # opens http://localhost:4100
+make check     # all tests, 25 kills, and the five promises
+```
+
+`make live` uses your own keys. It shows the cost first and stops at 3 dollars.
+
+---
+
+# For engineers
+
+[How it works](docs/ARCHITECTURE.md) · [Results](#results) · [What went wrong](#what-went-wrong) · [Limits](#limits)
+
+## The idea
+
+Most tools count topics. But the topic that rose the most is often harmless, and the team with the worst marks may only have picked up the angry calls. So a cause has to answer five questions: did it rise, did it hurt, does it come from the group whose score fell, how much of the fall does it explain, and what did the bank change there, just before?
+
+- **The model points, code copies.** The reader answers with a line number. It can't write a quote, so it can't make one up. A second program checks each one anyway.
+- **Three languages, one problem.** A 118 MB model groups Arabic, English and Hinglish lines after two small corrections. That took it from F1 0.67 to 0.86 on problems it wasn't taught.
+- **The verdict is statistics.** No language model decides. Same calls, same answer.
+- **"Not sure" is an answer.** So is "the change is not on your list".
+- **It survives.** Jobs are leased, results are written in one transaction, and every outside action has a key. Kill any process at any time.
+
+## Results
+
+<!-- RESULTS -->
+
+## What went wrong
+
+I kept the failures, because they shaped the design. Every round is in [results/](results).
+
+1. **Everything was perfect in round 1.** That meant my bank was too easy. I built a harder one, and the score dropped to 7 of 12.
+2. **It blamed the wrong change.** When the guilty change wasn't on the list, it took the least bad one: "Job page moved to a new website". Now a change has to fit, or it says so.
+3. **It couldn't see quiet anger.** With few survey answers it missed half of the causes. The calls held the answer: the moment the voice turns.
+4. **It listed too many promises.** In the first sealed exam only 48% of the listed promises were real. The Arabic word for "bank" starts like "we will". I fixed the reasons, and wrote a new exam with new sentences each time.
+
+## Limits
+
+- It has only met a made-up bank. Real calls are messier, and real banks have more than one problem a week.
+- I wrote both the banks and the system. New wording was sealed before each exam, but it is still my wording.
+- The voices are computer voices. Real Gulf Arabic on a bad line will be harder to hear.
+- Encryption at rest, user roles and deleting by age are not built.
+- The paid services in `make live` are connected but have not been run yet.
+
+## Builds on my earlier work
+
+- [Kist](https://github.com/HXRIkumar/kist), a voice agent: fixed lines for a call, and results that arrive once.
+- [Rootline](https://github.com/HXRIkumar/rootline), many alerts and one cause: the list of changes, and a fix that needs a person.
+- [Conduit](https://github.com/HXRIkumar/LLM-Gateway): money set aside before a request goes out.
+
+Open models used: multilingual-e5-small (MIT), Whisper large v3 turbo (MIT), Qwen3.5 (Apache 2.0), Supertonic 3 (OpenRAIL-M).
