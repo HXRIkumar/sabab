@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def run(data, weeks, kills, port, seed=0, workers=4, mode="recorded", approve_first=3, only=None):
     rng = random.Random(seed)
     tmp = Path(tempfile.mkdtemp(prefix="sabab-", dir=ROOT / "run"))
-    env = {**os.environ, "SABAB_MODE": mode, "SABAB_LEASE": "2.0", "SABAB_MAX_TRIES": "60", "SABAB_HOURS": "off", "SABAB_SPEED": "0.002" if kills else "0", "PYTHONPATH": str(ROOT / "src")}
+    env = {**os.environ, "SABAB_MODE": mode, "SABAB_LEASE": "2.0", "SABAB_MAX_TRIES": "60", "SABAB_HOURS": "off", "SABAB_PARENT": str(os.getpid()), "SABAB_SPEED": "0.002" if kills else "0", "PYTHONPATH": str(ROOT / "src")}
     store = Store(tmp / "work.db")
     fill(store, data, weeks)
     weeks[-1]  # for one case the first repair will not help

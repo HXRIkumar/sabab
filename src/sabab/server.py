@@ -55,7 +55,7 @@ class Engine:
         return self.data
 
     def spawn(self):
-        env = {**os.environ, "SABAB_MODE": "recorded", "SABAB_LEASE": "3", "SABAB_SPEED": "0.012", "PYTHONPATH": str(ROOT / "src")}
+        env = {**os.environ, "SABAB_MODE": "recorded", "SABAB_LEASE": "3", "SABAB_SPEED": "0.012", "SABAB_PARENT": str(os.getpid()), "PYTHONPATH": str(ROOT / "src")}
         p = subprocess.Popen([sys.executable, "-m", "sabab.work", str(self.path), str(self._data().folder), f"http://127.0.0.1:{BANK_PORT}"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.workers[p.pid] = p
 
@@ -68,7 +68,7 @@ class Engine:
         self.path, bank_db = RUN / f"live-{tag}.db", RUN / f"live-bank-{tag}.db"
         self.store = Store(self.path)
         fill(self.store, self._data())
-        self.bank = subprocess.Popen([sys.executable, "-m", "sabab.bankside", str(bank_db), str(BANK_PORT)], env={**os.environ, "PYTHONPATH": str(ROOT / "src")}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        self.bank = subprocess.Popen([sys.executable, "-m", "sabab.bankside", str(bank_db), str(BANK_PORT)], env={**os.environ, "SABAB_PARENT": str(os.getpid()), "PYTHONPATH": str(ROOT / "src")}, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.kills, self.started, self.ended = 0, time.time(), None
         for _ in range(self.want):
             self.spawn()

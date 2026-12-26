@@ -102,7 +102,7 @@ def serve(path, port: int, bad=()):
         def log_message(self, *a):
             pass
 
-    server, parent = ThreadingHTTPServer(("127.0.0.1", port), H), os.getppid()
+    server, parent = ThreadingHTTPServer(("127.0.0.1", port), H), int(os.environ.get("SABAB_PARENT") or os.getppid())
 
     def watch():
         while os.getppid() == parent:
