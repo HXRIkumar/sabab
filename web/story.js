@@ -11,7 +11,8 @@ const screens = [
   () => `<h1>${esc(S.words.open)}</h1>
     <p class="lead">${S.words.lead}</p>
     <div class="call">${bars(S.person)}${player(S.person, esc(S.words.hear), `${mmss(S.person.seconds)}, starts at ${mmss(S.person.at)}`)}</div>
-    <div class="acts">${next("Why did nobody notice?")}</div>`,
+    <div class="acts">${next("Why did nobody notice?")}</div>
+    <p class="foot">Sabab listens to every call, finds the one reason behind a fallen score, and calls the customer back until it is fixed. The bank is made up. The system is real.</p>`,
 
   () => `<h2>${esc(S.words.fell)}</h2>
     <div class="chart">${line(S.series, S.week.usual)}</div>
