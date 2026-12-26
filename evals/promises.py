@@ -52,9 +52,9 @@ def main():
     proof = [
         dict(big=f"{exam['causes_found']} of {exam['causes']}", title="hidden reasons found in calls it had never seen.", text=f"I hid 12 causes in a made-up bank with 5,000 calls, sealed it, and opened it once. In the 4 quiet weeks it blamed {'nothing' if not exam['false_alarms'] else exam['false_alarms']}."),
         dict(title="Next to the simple way.", text="The same calls, given to one language model: one prompt for each call, one prompt for each week.",
-             table=dict(head=["", "Sabab", "One prompt for each call"], rows=[["Right cause and right change", f"{exam['causes_found']} of 12", b("causes_found") + " of 12"], ["False alarms in 4 quiet weeks", str(exam["false_alarms"]), b("false_alarms")], ["Quotes that were made up", f"0 of {exam['quotes_checked']:,}", f"{b('quotes_made_up')} of {b('quotes_checked')}"],
+             table=dict(head=["", "Sabab", "One prompt for each call"], rows=[["Right cause and right change", f"{exam['causes_found']} of 12", b("causes_found") + " of 12"], ["False alarms in 4 quiet weeks", str(exam["false_alarms"]), b("false_alarms")], ["Quotes that are not the customer's words", f"0 of {exam['quotes_checked']:,}", f"{b('quotes_made_up')} of {b('quotes_checked')}"],
                         ["Promises found, with the right day", pc(last["promise_recall"]), b("promise_recall", pc)], ["Listed promises that are real", pc(last["promise_precision"]), b("promise_precision", pc)]]),
-             foot="The simple way uses a 2B model on the same computer and sees 60 calls a week. A big paid model will do better. That test is ready, and runs with a key." + (f" With GPT-6 Luna: {big['total']['causes_found']} of 12." if big else "")),
+             foot=f"Blaming the topic that rose the most is right in {b('loudest_right')} of 12 weeks. The simple way uses a 2B model on the same computer and sees 60 calls a week. A big paid model will do better. That test is ready, and runs with a key." + (f" With GPT-6 Luna: {big['total']['causes_found']} of 12." if big else "")),
         dict(big=f"{pc(sound['within_1s'])}", title="of claims open within one second of the true moment.", text=f"{sound['calls']} calls have real sound: {sound['languages']['en']} English, {sound['languages']['ar']} Arabic, {sound['languages']['hi']} Hinglish. Sabab hears them itself, on this computer. It gets words wrong and still knows the second, because the pauses are cut before any model hears a word.",
              nums=[[pc(sound["words_wrong"]["en"]), "of English words misheard"], [pc(sound["words_wrong"]["ar"]), "of Arabic words misheard"], [pc(sound["words_wrong"]["hi"]), "of Hinglish words misheard"], [f"{sound['promises_right_day']} of {sound['promises']}", "promises found from sound alone, with the right day"]],
              foot="A free model does the hearing here, and computer voices do the talking. Better Arabic ears are the first thing I would work on."),
@@ -66,6 +66,16 @@ def main():
              foot="The bank, the customers, their calls and their answers are simulated. In the kill test a script pressed “yes”."),
     ]
     (ROOT / "web/data/proof.json").write_text(json.dumps(dict(sections=proof), ensure_ascii=False))
+    table = ["| On calls it had never seen | Sabab | One prompt for each call | Promised |", "|---|---|---|---|"]
+    for name, want, got, _, simple in rows:
+        table.append(f"| {name[2:].capitalize()} | **{got}** | {simple} | {want} |")
+    table += ["", f"First exam of promise 4: only {pc(exam['promise_precision'])} of the list was real. Second: {pc(second['promise_precision'])}. Third, new sentences again: {pc(last['promise_precision'])}. From real sound: {sound['promises_right_day']} of {sound['promises']} promises.", f"On a harder bank with speech errors and fewer answers: {hard['causes_found']} of 12 causes, {hard['wrong_blame']} wrong blames, {hard['false_alarms']} false alarms.", "The simple way uses Qwen3.5-2B and 60 calls a week. `make live` repeats it with GPT-6 Luna."]
+    readme = (ROOT / "README.md").read_text()
+    a, z = "<!-- RESULTS -->", "<!-- /RESULTS -->"
+    if z not in readme:
+        readme = readme.replace(a, a + "\n" + z)
+    head, tail = readme.split(a)[0], readme.split(z)[1]
+    (ROOT / "README.md").write_text(head + a + "\n" + "\n".join(table) + "\n" + z + tail)
     ok = now["causes_found"] >= 10 and now["false_alarms"] == 0 and now["quotes_made_up"] == 0
     sys.exit(0 if ok else 1)
 

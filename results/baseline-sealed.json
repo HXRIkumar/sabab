@@ -1,0 +1,213 @@
+{
+ "total": {
+  "bank": "sealed",
+  "method": "one prompt per call, one per week",
+  "model": "Qwen3.5-2B-MLX-4bit",
+  "calls": 960,
+  "causes_found": 7,
+  "causes": 12,
+  "false_alarms": 4,
+  "quiet_weeks": 4,
+  "quotes_checked": 960,
+  "quotes_made_up": 32,
+  "promises": 282,
+  "promise_recall": 0.0993,
+  "promise_precision": 0.2932,
+  "loudest_right": 6,
+  "seconds": 3409
+ },
+ "weeks": [
+  {
+   "week": 4,
+   "kind": "cause",
+   "hidden": "Salary shows up late",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Salary payments delayed until July 1st",
+    "change": "X017"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 5,
+   "kind": "cause",
+   "hidden": "The login code never comes",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "SMS code entry failed",
+    "change": "X023"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 6,
+   "kind": "cause",
+   "hidden": "Supplier payments held for papers",
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Card machines got a routine update",
+    "change": "X031"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 7,
+   "kind": "cause",
+   "hidden": "Students charged a low balance fee",
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Card machines for shops in Abu Dhabi got a routine update",
+    "change": "X033"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 8,
+   "kind": "noise",
+   "hidden": null,
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Customer lost wallet",
+    "change": "X044"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 9,
+   "kind": "cause",
+   "hidden": "Money sent home takes days",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Customer reports delayed funds from India.",
+    "change": "X045"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 10,
+   "kind": "cause",
+   "hidden": "The phone menu goes in circles",
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Refunds on credit cards now need a second signature",
+    "change": "X057"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 11,
+   "kind": "cause",
+   "hidden": "Refunds are stuck",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Refunds on credit cards now need a second signature",
+    "change": "X057"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 12,
+   "kind": "cause",
+   "hidden": "Cash machines keep the card",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "ATM card stuck",
+    "change": "X064"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 13,
+   "kind": "mix",
+   "hidden": null,
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Branch in Al Ain painted over the weekend",
+    "change": "X068"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 14,
+   "kind": "cause",
+   "hidden": "New cards don't arrive",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Card delivery delayed in Sharjah",
+    "change": "X074"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 15,
+   "kind": "mix",
+   "hidden": null,
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Card machines in Fujairah got a routine update",
+    "change": "X078"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 16,
+   "kind": "cause",
+   "hidden": "The app closes at the face scan",
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Customer lost their card and demanded the agent stop it.",
+    "change": "X086"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 17,
+   "kind": "cause",
+   "hidden": "Bank letters take weeks",
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Card machines in Al Ain got a routine update",
+    "change": "X093"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 18,
+   "kind": "noise",
+   "hidden": null,
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Customer calls due to rude service from a bank counter.",
+    "change": null
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 19,
+   "kind": "cause",
+   "hidden": "Reward points disappeared",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Points vanished",
+    "change": "X101"
+   },
+   "loudest_right": true
+  }
+ ]
+}

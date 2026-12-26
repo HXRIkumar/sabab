@@ -66,7 +66,9 @@ def main():
     def title(f, s, w):
         key = (w, s["topic"])
         if key not in titles:
-            titles[key] = llm.title(ask, lines_of(f, s["topic"], w)) or f"“{said(s['name'])}”"
+            own = said(s["name"])
+            clear = own.isascii() and len(own.split()) >= 4 and s["verdict"] == "cause"  # a customer's own sentence beats a model's name
+            titles[key] = f"“{own}”" if clear else llm.title(ask, lines_of(f, s["topic"], w)) or f"“{said(s['name'])}”"
         return titles[key]
 
     def why(s, f, w):

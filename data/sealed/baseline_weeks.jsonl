@@ -1,0 +1,16 @@
+{"key": "1bb6fe7f27703f8f3b22", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Salary payments delayed until July 1st\",\n  \"change\": \"X017\"\n}"}
+{"key": "97232a11f9cbb9bba451", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"SMS code entry failed\",\n  \"change\": \"X023\"\n}"}
+{"key": "4163ed68d24ccb1bfd97", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Card machines got a routine update\",\n  \"change\": \"X031\"\n}"}
+{"key": "19e8009437c88c1e7335", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Card machines for shops in Abu Dhabi got a routine update\",\n  \"change\": \"X033\"\n}"}
+{"key": "8c3415a5b5aafa423192", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Customer lost wallet\",\n  \"change\": \"X044\"\n}"}
+{"key": "86ea8d1141c24322754d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Customer reports delayed funds from India.\",\n  \"change\": \"X045\"\n}"}
+{"key": "56d4fd4b264091ee92ad", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Refunds on credit cards now need a second signature\",\n  \"change\": \"X057\"\n}"}
+{"key": "28063cdaaf06a99f60e7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Refunds on credit cards now need a second signature\",\n  \"change\": \"X057\"\n}"}
+{"key": "f9223245882204821e9b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"ATM card stuck\",\n  \"change\": \"X064\"\n}"}
+{"key": "dfbcd40cc9a50340ff43", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Branch in Al Ain painted over the weekend\",\n  \"change\": \"X068\"\n}"}
+{"key": "fa510d8ac8b8dda472a0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Card delivery delayed in Sharjah\",\n  \"change\": \"X074\"\n}"}
+{"key": "4e9523a78d1d09065168", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Card machines in Fujairah got a routine update\",\n  \"change\": \"X078\"\n}"}
+{"key": "0c884051754d5f32517f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Customer lost their card and demanded the agent stop it.\",\n  \"change\": \"X086\"\n}"}
+{"key": "d7e368d89260f810740a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Card machines in Al Ain got a routine update\",\n  \"change\": \"X093\"\n}"}
+{"key": "bc598a60f42df7dfb8b1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Customer calls due to rude service from a bank counter.\",\n  \"change\": null\n}"}
+{"key": "888d7dc2f7b9ad4a28dd", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\n  \"broke\": true,\n  \"problem\": \"Points vanished\",\n  \"change\": \"X101\"\n}"}

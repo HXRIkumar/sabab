@@ -49,6 +49,18 @@ Most tools count topics. But the topic that rose the most is often harmless, and
 ## Results
 
 <!-- RESULTS -->
+| On calls it had never seen | Sabab | One prompt for each call | Promised |
+|---|---|---|---|
+| Finds the cause | **12 of 12, 0 false alarms in 4 quiet weeks** | 7 of 12, 4 false alarms | 10 of 12, 0 false alarms |
+| Never makes up a quote | **0 of 1247** | 32 of 960 | 0 of at least 300 |
+| Opens the exact second | **0.0 s middle, 0.07 s in 95%, 136 calls** | gives no second | 1 s middle, 3 s in 95%, 120 calls |
+| Hears every promise | **98% found, 99% real** | 10% found, 29% real | 90% found, 90% real |
+| Keeps its word when killed | **60 kills, nothing lost, nothing twice, 3 cases closed** | has no memory to lose | 50 kills, 3 closed cases |
+
+First exam of promise 4: only 48% of the list was real. Second: 81%. Third, new sentences again: 99%. From real sound: 46 of 62 promises.
+On a harder bank with speech errors and fewer answers: 11 of 12 causes, 0 wrong blames, 0 false alarms.
+The simple way uses Qwen3.5-2B and 60 calls a week. `make live` repeats it with GPT-6 Luna.
+<!-- /RESULTS -->
 
 ## What went wrong
 

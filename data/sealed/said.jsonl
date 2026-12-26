@@ -1,0 +1,243 @@
+{"key": "b5acf441ea6361ddc430", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Ramadan Branch Hours\"}"}
+{"key": "ca5fa8ec6ce862e35222", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat\"}"}
+{"key": "b6d89a5438552a003c19", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Mobile Numbers\"}"}
+{"key": "f3ea2a27f693d32087d6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Automated Monthly Rent Payments\"}"}
+{"key": "fc3e72d032244362c60c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "5269dcae9b71afc78213", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "3b3524211ac9fb6a2c01", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "16174db0a116d3647e1f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding spouses to bank accounts\"}"}
+{"key": "57ec0ddabad3cdea449d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Mocking at Customer's Concern\"}"}
+{"key": "0694cc5f56680db46a1d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance Inquiry\"}\n```"}
+{"key": "6fe99adec7e14e32beb5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "cf526a310bb780450a1d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Family Money Transfers\"}\n```"}
+{"key": "759973b48f83c3b998ce", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking outstanding account balances\"}"}
+{"key": "1d1373de28e5bf9d1e83", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "8cbb0533083608a404c2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Missing Payday Salary\"}"}
+{"key": "efeb311a9212ffa05cff", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rent Payment Setup\"}"}
+{"key": "c93253be2aeacf909ee8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "e809dd6068ccf7caff0f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "bcfb665be5d2d3e02a6e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat\"}"}
+{"key": "5a3aa05fab5d6b5bc159", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Time for Human Being\"}"}
+{"key": "b8c8d81956a7c9116f06", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "582b5d484d253f1270bc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Laughter at Customer's Question\"}"}
+{"key": "57f1bc6a67cc5b432846", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Money from Brother\"}"}
+{"key": "1e5aab9769aeab7f2a9d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Checking Account Balance\"}\n```"}
+{"key": "d7e2e4d4c704a07b3186", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "7ae2d32787ace6236ea2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rude Service at the Counter\"}"}
+{"key": "4ca82dbde42c58dc733e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "0786540cc8a9df5d5262", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking my account balance\"}"}
+{"key": "3ca1ea2cd78e90363b65", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Voice Connection\"}"}
+{"key": "0c4a8adacd79350ce5f5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Missing Payday Payday\"}"}
+{"key": "283c5330c8db0de601f8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Account Inquiry\"}"}
+{"key": "f1231ec9cb33986dba6b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Account Balance Inquiry\"}"}
+{"key": "7d443a313e5807b73e89", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "e1ae32fa8f3ca17ad6ef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Unreceiving One-Time Login Codes\"}"}
+{"key": "f1438564fa854f3f250d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Ramadan Branch Hours\"}"}
+{"key": "db510cfa5a06382f30c4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "348302dc26892b79d4e2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Monthly Payment Setup\"}"}
+{"key": "c2a7155926c88b2867ae", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Buying a Flat\"}\n```"}
+{"key": "d27cda389cad852f8362", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding spouses to bank accounts\"}"}
+{"key": "0dbd6093030ccb8683aa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Mobile Numbers\"}"}
+{"key": "ff6e4afa01234025da19", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "818ebcfc1dfe91a4fb05", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Account Balance Inquiry\"}"}
+{"key": "b9dc00c19832e40d8a2e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rude Service at the Counter\"}"}
+{"key": "456d3388fd0f98c95bf4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "e3aed8810cfb64280835", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Laughter at Customer's Question\"}"}
+{"key": "10757a43be24c3cb0c1b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Money from Family\"}"}
+{"key": "50879609c9fcf4b305dc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "79699987e89780ff0f41", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Invoice Delays and Payment Holds\"}"}
+{"key": "ad1735cc1ec2431c80b0", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gold Buying Inquiry\"}"}
+{"key": "870ef63e2dc96edbbba9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Monthly Payment Setup\"}"}
+{"key": "a9a1bfd51ed7d1711d92", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "7ada4be2f6ed4e4d2a5f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "a810e0174e143d4e5956", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat\"}"}
+{"key": "fbd89efd8bfad5b73788", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance and New Account\"}\n```"}
+{"key": "b0b3f0816d75841507f5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Bank Account\"}"}
+{"key": "294a3b6a11d514b6db8d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "d9e3a81418b5b287f62a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "ad5913c90335f41479b1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking incoming dirhams from family\"}"}
+{"key": "fa96174647d58abf431c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "40947e9d2b8e8a22e4ed", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "8b33d971181b69f95b4d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Penalty for Low Account Balance\"}"}
+{"key": "f8d790307701b42f2e0c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Student Balance Issues\"}"}
+{"key": "99714a54b21926bbedee", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Times for a Human Being\"}"}
+{"key": "ebf4e6ba19b80f49503e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat and Home Loans\"}"}
+{"key": "6a0bf1fc7cffcea52ed3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rent and Landlord Payment Setup\"}"}
+{"key": "408dffc89ff8b54522ba", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "09e0089525de3b7c7f86", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "d2393737001b51fd137d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "4d6f5b4c5c7f9b33a455", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Deposit Queries\"}"}
+{"key": "396fb3f0b919dfca7502", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Account Balance Inquiry\"}"}
+{"key": "c7dd5e09ac152cf93148", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Unpaid Gym Fees\"}"}
+{"key": "c43eaf00ea54ea3856cc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "0dafaa64e4576c55c46e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Branch Staff Mocking Up\"}\n```"}
+{"key": "7e8cef6e37c74d5d0f5e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "e05d86d65933a6769b2a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Wallet and Card\"}\n```"}
+{"key": "6a442eeef37ad838b042", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Automatic monthly rent payments\"}"}
+{"key": "4842103a24ac67c919d3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"House Down Payment\"}"}
+{"key": "a1a4bd5142bc8fabba32", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "be2de2c21ceb2e29c1cc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "5f87239385335ffaf72d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "bf78c7d132e9f0b59e76", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "a4b178b1f7d15a193986", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking incoming dirhams from family\"}"}
+{"key": "ff4a628daef51e59011a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Mocking Question\"}"}
+{"key": "104f3fe41a4e6f5a6ee5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking Account Balance\"}"}
+{"key": "4f0ed833ad60d6d8ef42", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Customer Service: New Account and Balance Inquiry\"}\n```"}
+{"key": "7badc3f8a1defaf2320f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Customer Service: New Account and Balance Inquiry\"}\n```"}
+{"key": "d50cc2b391913f8d4edc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "853dc70eb99aa38f5f01", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"India Paise Delayed\"}"}
+{"key": "42270e8b14f4df1b61e4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Automated Rent Payments\"}"}
+{"key": "b20a41b41000bc5f7063", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Time for Human Being\"}"}
+{"key": "d86c367b4f592631babc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat and Home Loans\"}"}
+{"key": "dddd5fbf5654dff0665b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Mobile Numbers\"}"}
+{"key": "dbc17e32cbf31c38faec", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "95c7524330e842793506", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Dirhams from Brother\"}"}
+{"key": "52736c33f3bea094c4bf", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "2172a5deb0120a7052b7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "c6bf8773a1250ba3c6b6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Laughter at a Question\"}"}
+{"key": "5f5c028bf60da653ef47", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "770c5a7dfa893f6021aa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance Inquiry\"}\n```"}
+{"key": "35916687e4fcdb802683", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Purse and Card\"}"}
+{"key": "839205b3dfa47c98f885", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Delayed India Transfers\"}"}
+{"key": "bac0a97835c49dda380b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rude Service at the Counter\"}"}
+{"key": "f8396e093e4f92d1ed35", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking Account Balance\"}"}
+{"key": "393583fa132bf7f01931", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Voice Menu and Employee Selection\"}"}
+{"key": "996bb1d9458e6d7cb5ab", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Ramadan Branch Opening Hours\"}"}
+{"key": "2d9ebf8305521b6d5ffa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Time for Human Being\"}"}
+{"key": "acc9369f8d0908d94f61", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Automated Rent Payments\"}"}
+{"key": "e279368ffb4ac533be54", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Buying a house\"}\n```"}
+{"key": "203124cbe96731d884ca", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "aa6c51b9c8b83caf5070", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "47f7fca45fb3a583e2c9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Checking Account Balance\"}\n```"}
+{"key": "e88a65a3504b2897cb3c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "a58d961b0c8c760cc5bc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Deposit from Brother\"}"}
+{"key": "592134ae962463935522", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "8d64859e6e6a89e37d9b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Laughter at a Customer's Question\"}"}
+{"key": "be12e82aa2f71595acac", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Purse and Card\"}"}
+{"key": "16bf99113a2c01867b29", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Voice Connection\"}"}
+{"key": "7b2fd5b82210c6204e05", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Refund Delays and Airline Proof\"}"}
+{"key": "6703134205d0343984de", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"App Interface Changes\"}"}
+{"key": "323d849d8274f3968a97", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "7eb65eb9fa3041388569", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Unpaid Subscription Fees\"}"}
+{"key": "060ef71a955efec597a6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Joint account sharing\"}"}
+{"key": "1ce3e602604fa5ad4ee5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card and Screen Failure\"}\n```"}
+{"key": "d487414e7a1103ffb603", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Mobile Phone Numbers\"}"}
+{"key": "2cf0fbdb391b21afcab6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"House Down Payment Inquiry\"}"}
+{"key": "c473d9452207eef9bf1e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "2e2e70f473c34901a6d8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Mocking Question\"}"}
+{"key": "b5972ad53cc782dc5d4f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance Inquiry\"}\n```"}
+{"key": "b9dada3ad74bc0af17e2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "d7e11f81473c39b80058", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Flat Buyers Seeking Home Loan Guidance\"}"}
+{"key": "09722824e3cadd02a66e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Money from Brother\"}"}
+{"key": "8a4367befbc62565d65d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "3f9ba94e4df2d1f303b5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "bcfb76525c68404cc9eb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"ATM Card Stuck\"}"}
+{"key": "6c972cd4c5691c4c9924", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Ramadan Opening Hours\"}"}
+{"key": "b9fb054b771f6f5afb02", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rent Payment Setup\"}"}
+{"key": "bd672c035a54ef9f7770", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Joint account sharing\"}"}
+{"key": "1173284ff77713487ae6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "a53ca584bdc74d317897", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "26637ea731dee700ab85", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "1f8e8fdb206157a04860", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking incoming dirhams from brother\"}"}
+{"key": "e01c464a32a581754d01", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Checking Account Balance\"}\n```"}
+{"key": "5e6587ea54016b164e0c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card and Voice Response\"}\n```"}
+{"key": "9acfcfbbf46445678cb1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"House Down Payment\"}"}
+{"key": "953990f4ed638ebc57ff", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Buying a Flat and Home Loans\"}\n```"}
+{"key": "ab64b1c50e78142f6572", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Staff Humor at Branch\"}\n```"}
+{"key": "51cf57514c10610aed2b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "16ba1545325798c58868", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "cb40210a484e267ce299", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card and Lost Wallet\"}\n```"}
+{"key": "494e6b16c351daa5686a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking Account Balance\"}"}
+{"key": "337a1d625823d2e697bf", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rent Payment Setup\"}"}
+{"key": "f5c9d2194cddac442c4b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "629e1affcbd74639cd43", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Wallet and Card Issue\"}\n```"}
+{"key": "6437374afbae37279cc3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Waiting Time\"}"}
+{"key": "3c1698d87be189732258", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Bank Account\"}"}
+{"key": "cf7ec97292ca89266e96", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "6d86f9d9be62518ce29f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "bbc37289495f76019233", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat and Home Loans\"}"}
+{"key": "17d9e6aa23838958d96b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"House Down Payment Inquiry\"}"}
+{"key": "129d5cd834c9c3eaad07", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance Inquiry\"}\n```"}
+{"key": "369733b5e01d9eb65ac1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Bank Account Deposits\"}"}
+{"key": "1ac02cc262cea1859fd5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking my account balance\"}"}
+{"key": "cbca198ed32f89fd2d90", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "a80847152eb4e0b77e30", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Colleague's Mockery of a Customer's Inquiry\"}\n```"}
+{"key": "e56a8b57562b64eb9af1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "40bddb872513a9bef913", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rude Service at the Counter\"}"}
+{"key": "88037464fc3a6171772b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost New Card\"}"}
+{"key": "a443e166783fadd6f949", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"App Interface Changes\"}"}
+{"key": "e2564fecb44b75f96282", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Monthly Subscription Fees\"}"}
+{"key": "0994e8df04e9347c8f0a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat\"}"}
+{"key": "fd279db38684946ac414", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Joint account sharing\"}"}
+{"key": "649cb2f27826a2b2b284", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Time\"}"}
+{"key": "4ddddaf2af0208b5e696", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "4f57783a432bb970511c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Wallets and Card Losses\"}\n```"}
+{"key": "a32300be0b001607dfef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"PIN Change Procedures\"}"}
+{"key": "c49a33bca6e051342b29", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"New Account Inquiry\"}\n```"}
+{"key": "aaf2753932ddb745d45d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Dirhams from Brother\"}"}
+{"key": "e36a3c18e610afc2d851", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "cfb75e8952918b3f2dc8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "f84599e65ae5679448aa", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Mockery at the Branch\"}"}
+{"key": "0c1cbff88c9cb948bce4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "4bd6a813470e95e14dbd", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking Account Balance\"}"}
+{"key": "e159fab062bcc857c9ad", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Times for Human Being\"}"}
+{"key": "e21cbbc07d7db24d1031", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Automated Rent Payments\"}"}
+{"key": "d8f0044b4091edcbd9d7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "96f71ae383bf1159b98c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Wife and Husband Joint Account\"}"}
+{"key": "e8a8011a56dac03df6ef", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"House Down Payment\"}"}
+{"key": "38f80e93e46fd16741f2", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "bcb9eca7f8e13b2a8976", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "59d1e91278942ca548e1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Mobile Phone Numbers\"}"}
+{"key": "5f1db219faf00a528143", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "4fda520c335cae35d47b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Money from Brother\"}"}
+{"key": "6ea14b198667f174b7a9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance and Password\"}\n```"}
+{"key": "0b8d6b77cb7023cc2a21", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Home Loan Consultation\"}"}
+{"key": "bb3a1009c54c74792a3e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking my account balance\"}"}
+{"key": "e9e10ac572eef64ef191", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Face scan crashes\"}"}
+{"key": "c4cffd7bcbef20474ae4", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rent Payment Setup\"}"}
+{"key": "957e338458769a5a6b5a", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Queue Wait Times\"}"}
+{"key": "848db5a87d8138a06608", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "ffa5666675c52546b7d1", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "b605a760c5f467020413", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat\"}"}
+{"key": "b0e0e21ed1d33f23b358", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Queries\"}\n```"}
+{"key": "f930a58c1cd92fe5da79", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "bc89182aad8afe44d584", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "41ebcb60d70698796651", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "5df9424a89ee00dd07b5", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rude Service at the Counter\"}"}
+{"key": "b93eed2070f44f4299dc", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Insult at the Branch\"}"}
+{"key": "15a1457735739c0f0d3f", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Money from Brother\"}"}
+{"key": "da4649597cde2d2cba1d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "097f7888c34687924cbb", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Card Theft\"}\n```"}
+{"key": "9f66f6c67e07f3472c7c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Face Scan App Failure\"}\n```"}
+{"key": "5c0ab9eb8268860cfea9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Visa letter delays\"}"}
+{"key": "c466f92b6c664e09b038", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rent Payment Setup\"}"}
+{"key": "35fd8ecb9345a42e1e7c", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "3c094016c4fd8d140ba8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Waiting Time for a Human Being\"}"}
+{"key": "96b295faed5d5f45222d", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Buying a Flat\"}"}
+{"key": "52e6428f68da5d3c7337", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"New Phone Number Replacement\"}"}
+{"key": "206fd107408681fae0b7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"PIN Change Assistance\"}"}
+{"key": "853a35953ec9357b97b6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Account Balance and New Account\"}\n```"}
+{"key": "0d865d033ba24209f720", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Incoming Dirhams from Brother\"}"}
+{"key": "3068e9deebba1291e465", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Staff Disrespect in Banking\"}"}
+{"key": "ce199bbe6a40ed1f7b12", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Card Assistance\"}"}
+{"key": "d2b67478a19c91b22b3e", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Wallets and Card Losses\"}\n```"}
+{"key": "3e0fa7ed6687342fd7ec", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Unpaid Gym Fees\"}"}
+{"key": "62a9d754bf724e61076b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "0c2311bbc0405a896549", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Rude Service at the Counter\"}\n```"}
+{"key": "a8f7ac477c4c39c6c845", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Automatic Rent Payments\"}"}
+{"key": "3710be2151be23230394", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Waiting in Line\"}"}
+{"key": "4cdc1a93e410a25b8bc6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"House Down Payment\"}"}
+{"key": "e0c9a1cc94e86c2052d7", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Adding a Spouse to a Joint Account\"}"}
+{"key": "b7634441c76b2e280c4b", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing Phone Numbers\"}"}
+{"key": "3d7067c850bd85a28416", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking incoming dirhams from brother\"}"}
+{"key": "7f800f51699c07aecdc9", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Checking Account Balance\"}\n```"}
+{"key": "ac467a701cc8d728ab78", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Changing PIN Codes\"}"}
+{"key": "dfc3d02dcfb36c43dbd3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Lost Card Assistance\"}\n```"}
+{"key": "f2dc0dfe1ae3edebf704", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\"title\": \"Bank Card Theft\"}\n```"}
+{"key": "f28cad00de30f52c5ee6", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Gym Billing After Cancellation\"}"}
+{"key": "1a9af6d3c1070d41c916", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Colleague's Laughter at Work\"}"}
+{"key": "1f54fbd9c1522ab50583", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost purse and card\"}"}
+{"key": "5a1607ad65b925e56ab8", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Rude Customer Service\"}"}
+{"key": "0ad84fa4e7b44b92e201", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Checking my account balance\"}"}
+{"key": "a77b14c287b02638a5d3", "model": "Qwen3.5-2B-MLX-4bit", "answer": "{\"title\": \"Lost Reward Points\"}"}
+{"key": "9901ca6472e75f5df608", "model": "Qwen3.5-2B-MLX-4bit", "answer": "```json\n{\n  \"steps\": [\n    \"Stop the delay by pausing the business transfer immediately.\",\n    \"Help the customer by providing the extra invoice check they need.\",\n    \"Make sure the fix stays in place by confirming the new check is received.\"\n  ]\n}\n```"}
