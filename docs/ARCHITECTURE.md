@@ -30,7 +30,7 @@ flowchart LR
 | Grouping | `topics.py` | Puts lines about the same problem together, across languages | Only the problem lines |
 | Trial | `trial.py` | Statistics. Decides cause, innocent, not sure, or quiet week | No text at all |
 | Names | `llm.py` | Short title and three steps for the fix | Six lines, or four facts |
-| Work | `work.py`, `store.py` | Queue, saved steps, cases, promises | Ids |
+| Work | `work.py`, `store.py` | Queue, saved steps, cases. The day before a promise is due, it asks the bank if it is done and reminds the person who made it | Ids |
 | Call back | `callback.py`, `lines.py` | Hello, ask, understand, close or open again | One customer, one problem |
 
 ## The trial
@@ -58,7 +58,7 @@ In sound, the pauses are cut before any model hears a word. A misheard word can'
 | A worker, in the middle of a job | Its lease runs out. Another worker takes the job. The result, the next jobs and the messages are written in one transaction, so there is no half result. |
 | A worker that was only slow | It comes back with an old lease token. The store refuses its result. |
 | A worker during a phone call | Each sentence has its own key. The next worker continues after the last saved answer, and doesn't ask twice. |
-| The bank's system | The job waits and is tried again: 1 s, 2 s, 4 s, up to a minute. After too many tries it is set aside and shown. |
+| The bank's system | The job waits and is tried again: 1 s, 2 s, 4 s, up to a minute. After too many tries it is set aside as dead, with the reason. A screen for these is not built yet. |
 | The network, after the bank did the work but before we heard it | We ask again with the same key. The bank's side answers from memory and does nothing twice. |
 | The language model | Titles fall back to the customer's own words. The verdict doesn't use a language model. |
 | The database file | One file, write-ahead log. Copy it for a backup. After a power cut the last moment may be lost, and those jobs run again. |
@@ -89,7 +89,7 @@ These sizes are my estimate from the measured speed. I have not run a million ca
 
 - The UAE Consumer Protection Standards ask banks for root cause analysis on complaints and quick correction (8.2.1.3), an acknowledgement in 2 business days (8.1.3.6), and a final answer in 30 (8.1.3.7). A case here holds the cause, the evidence, who approved, and what the customer said.
 - Saudi Arabia asks for personal data to stay in the Kingdom, with exemptions. That is why private mode comes first.
-- Calls back only between 9 and 18. The UAE sets these hours for marketing calls. A service call isn't one. I keep them anyway.
+- Calls back only between 9 and 18, Dubai time. A call that comes up at night waits until nine. The UAE sets these hours for marketing calls. A service call isn't one. I keep them anyway.
 
 I'm an engineer, not a lawyer. A bank's own team has to check this.
 
