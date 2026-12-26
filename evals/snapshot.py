@@ -77,7 +77,7 @@ def main():
     def voiced(cid, turn=None, kind="problem"):
         """A claim about a call with a recording, at the second the system heard."""
         h = heard.get(cid)
-        if not h:
+        if not h or "reading" not in h:
             return None
         call, r = h["call"], h["reading"]
         t = r["problem"]["turn"] if kind == "problem" else turn
