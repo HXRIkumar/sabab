@@ -5,7 +5,7 @@ The idea comes from my voice agent Kist: code decides what is said, a model only
 
 HELLO = {
     "en": "Hello {name}. This is the assistant of Nakhla Bank. I'm a computer voice, and this call is recorded. Is now a good moment?",
-    "ar": "مرحباً {name}. معك المساعد الآلي من بنك نخلة، والمكالمة مسجلة. هل الوقت مناسب؟",
+    "ar": "مرحباً {name}. معك المساعدة الآلية من بنك نخلة، والمكالمة مسجلة. هل الوقت مناسب؟",
     "hi": "नमस्ते {name}। मैं Nakhla Bank की computer आवाज़ हूँ, और ये call record हो रही है। क्या अभी बात कर सकते हैं?",
 }
 ASK = {
@@ -20,7 +20,7 @@ CLOSE = {
 }
 REOPEN = {
     "en": "Thank you for telling me. I'm opening it again right now, and a person will call you today. You don't have to explain it again.",
-    "ar": "شكراً لأنك أخبرتني. سأفتح الموضوع من جديد الآن، وسيتصل بك موظف اليوم. لا تحتاج أن تشرح مرة ثانية.",
+    "ar": "شكراً على التوضيح. سأفتح الموضوع من جديد الآن، وسيتصل بك موظف اليوم. لا داعي لإعادة الشرح.",
     "hi": "बताने के लिए धन्यवाद। मैं इसे अभी फिर से खोल रही हूँ, और आज एक इंसान आपको call करेगा। आपको दोबारा समझाना नहीं पड़ेगा।",
 }
 LATER = {

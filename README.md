@@ -87,3 +87,4 @@ I kept the failures, because they shaped the design. Every round is in [results/
 - [Conduit](https://github.com/HXRIkumar/LLM-Gateway): money set aside before a request goes out.
 
 Open models used: multilingual-e5-small (MIT), Whisper large v3 turbo (MIT), Qwen3.5 (Apache 2.0), Supertonic 3 (OpenRAIL-M).
+The call back voices on the page were recorded once with ElevenLabs. `evals/say_lines.py` makes them again with no outside call.
