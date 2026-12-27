@@ -89,6 +89,8 @@ h2{font-size:clamp(2.1rem,6.4vw,4.6rem)}
 .langs{display:flex;gap:18px;color:var(--soft)}.langs button{padding:8px 0;border-bottom:2px solid transparent}.langs button[aria-pressed=true]{color:var(--white);border-color:var(--yellow)}
 .foot{color:var(--soft);font-size:.92rem;max-width:46em}
 
+.film{padding:96px var(--pad) 48px;max-width:1500px;margin:auto;display:grid;gap:28px;min-height:100svh;align-content:center}.film video{width:100%;max-height:72svh;aspect-ratio:16/9;border-radius:clamp(12px,2vw,24px);background:var(--deep);display:block}
+
 /* the bank and the proof */
 .page{padding:116px var(--pad) 90px;max-width:1500px;margin:auto;display:grid;gap:clamp(60px,9vw,120px)}
 .page section{display:grid;gap:26px;align-content:start}
@@ -107,6 +109,7 @@ table{border-collapse:collapse;width:100%;font-size:1rem}th,td{text-align:left;p
 .pids{display:flex;flex-wrap:wrap;gap:10px;min-height:44px}.pids span{border:1px solid var(--line);border-radius:99px;padding:8px 16px;font-variant-numeric:tabular-nums;color:var(--soft)}
 .warn{background:none;border:1.5px solid var(--white);border-radius:999px;padding:15px 26px;font-weight:500}.warn:hover{background:var(--white);color:var(--ink)}.warn[disabled]{opacity:.35;pointer-events:none}
 @media(max-width:820px){
+  .film .go{flex:1 0 100%}.page td:first-child{min-width:118px}.page th,.page td{padding-right:14px;font-size:.94rem}.page th:last-child,.page td:last-child{padding-right:0}
   .tests{grid-template-columns:1fr;gap:0}.tests div{display:grid;grid-template-columns:6.6em 1fr;gap:14px;align-items:baseline;border-top:1px solid var(--line);padding:13px 0}.tests span{margin:0}
   .screen .acts{position:sticky;bottom:54px;z-index:4;margin-top:auto}.acts .go{flex:1;justify-content:center}.screen[data-screen="8"] .go{flex:1 0 100%}.veil{height:128px}
   .screen{justify-content:flex-start;gap:20px}.screen[data-screen="0"],.screen[data-screen="8"]{justify-content:center}.screen[data-screen="0"] .acts,.screen[data-screen="8"] .acts{margin-top:0}
