@@ -8,6 +8,9 @@
 
 <sub>The bank, its customers and their calls are made up. The analysis is real.</sub>
 
+
+**[Try it on your phone](https://sabab-reason.vercel.app)** &nbsp; · &nbsp; **[Watch the film, 58 seconds](https://sabab-reason.vercel.app/film)**
+
 </div>
 
 Nadia runs a small business. Her supplier isn't paid. She leaves work to call her bank. They promise to ring her, and nobody does.
@@ -89,3 +92,7 @@ I kept the failures, because they shaped the design. Every round is in [results/
 
 Open models used: multilingual-e5-small (MIT), Whisper large v3 turbo (MIT), Qwen3.5 (Apache 2.0), Supertonic 3 (OpenRAIL-M).
 The voices you hear on the page were recorded once with ElevenLabs. `evals/say_lines.py` makes them again with no outside call.
+
+## Copyright
+
+© 2026 Hari K. All rights reserved. You are welcome to read this code and run it to try it. Please ask me before you use it anywhere else. The open models and fonts keep their own licences.
