@@ -55,7 +55,7 @@ const screens = [
   () => `<h1>${talkState === "not_fixed" ? `Still open. Because ${esc(S.person.first)} said no.` : `Closed by ${esc(S.person.first)}. Not by the bank.`}</h1>
     <p class="lead">${talkState === "not_fixed" ? "A person calls today, with the whole story in front of them. Nobody has to explain it again." : esc(S.words.end)}</p>
     <div class="acts"><a class="go" href="bank.html">See all 16 weeks</a><a class="quiet" href="proof.html">How often is it right?</a></div>
-    <p class="foot">The bank, its customers and all calls are made up. The analysis is real: it ran on 5,000 calls it had never seen. I designed this from public information. Hari K, AI engineer. <a href="https://hxri.dev">hxri.dev</a></p>`,
+    <p class="foot">The bank, its customers and all calls are made up. The analysis is real: it ran on 5,000 calls it had never seen. I designed this from public information. Hari K, AI engineer. <a href="https://hxri.dev">hxri.dev</a><br>© 2026 Hari K. All rights reserved.</p>`,
 ];
 
 let now = 0;
