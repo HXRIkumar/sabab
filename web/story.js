@@ -5,14 +5,17 @@ const root = $("#story"), dots = $("#dots");
 const voice = Object.fromEntries(S.voices.map((v) => [v.call, v]));
 const cause = S.suspects.find((s) => s.verdict === "cause");
 let blamed = null, lang = S.person.lang, talkState = null;
+const LANG = { ar: "Arabic", hi: "Hinglish", en: "English" };
+// the menu at the bottom: a name, the screens it covers, and the screen it opens
+const PARTS = [["Voices", 0, 0, 0], ["Score", 1, 1, 1], ["Reason", 2, 4, 4], ["Fix", 5, 5, 5], ["Call back", 6, 7, 6]];
 const next = (label) => `<button class="go" data-next>${label}</button>`;
 
 const screens = [
-  () => `<h1>${esc(S.words.open)}</h1>
+  () => `<h1 class="ask">${esc(S.words.open)}</h1>
     <p class="lead">${S.words.lead}</p>
-    <div class="call">${bars(S.person)}${player(S.person, esc(S.words.hear), `${mmss(S.person.seconds)}, starts at ${mmss(S.person.at)}`)}</div>
-    <div class="acts">${next("Why did nobody notice?")}</div>
-    <p class="foot">Sabab listens to every call, finds the one reason behind a fallen score, and calls the customer back until it is fixed. The bank is made up. The system is real.</p>`,
+    <div class="voices">${S.voices.map((v) => `<div class="voice" data-voice="${v.call}"><p class="said" lang="${v.lang}">${esc(v.quote)}</p>${v.en ? `<p class="en">${esc(v.en)}</p>` : ""}${bars(v)}${player(v, esc(v.label.split(",")[0]), LANG[v.lang])}</div>`).join("")}</div>
+    <div class="acts"><button class="go" data-all>Hear all three, ${Math.round(S.voices.reduce((s, v) => s + v.until - v.at, 0))} seconds</button><button class="quiet" data-next>Why did the score fall?</button></div>
+    <p class="foot">A made-up bank. A real system.</p>`,
 
   () => `<h2>${esc(S.words.fell)}</h2>
     <div class="chart">${line(S.series, S.week.usual)}</div>
@@ -35,11 +38,6 @@ const screens = [
   () => `<h2>${esc(S.words.cause)}</h2>
     <p class="lead">${esc(S.words.change)}</p>
     <div class="tests">${S.tests.map((t) => `<div><b>${esc(t.big)}</b><span>${esc(t.text)}</span></div>`).join("")}</div>
-    <div class="acts">${next("Let me hear it")}</div>`,
-
-  () => `<h2>Three people.<br>Three languages. One reason.</h2>
-    <div class="voices">${S.voices.map((v) => `<div class="voice" data-voice="${v.call}"><p class="said" lang="${v.lang}">${esc(v.quote)}</p>${v.en ? `<p class="en">${esc(v.en)}</p>` : ""}${bars(v)}${player(v, "Hear this second", `${esc(v.label)}, ${mmss(v.at)}`)}</div>`).join("")}</div>
-    <p class="foot">Sabab never writes a quote. It points at a second in the call, and code copies the words.</p>
     <div class="acts">${next("How do we fix it?")}</div>`,
 
   () => `<h2>Nothing happens without a yes.</h2>
@@ -48,7 +46,7 @@ const screens = [
     <p class="foot" data-note>Sabab can't approve its own fix. There is no button for it on the inside.</p>`,
 
   () => `<div class="duo"><div><h2>Now you are ${esc(S.person.first)}.</h2>
-      <p class="lead">The bank says it is fixed. Sabab doesn't believe the bank. It calls ${esc(S.person.first)} and asks.</p>
+      <p class="lead">Your supplier wasn't paid. The bank says it is fixed. Sabab doesn't believe the bank. It calls you and asks.</p>
       <div class="langs" role="group" aria-label="Language">${[["en", "English"], ["ar", "العربية"], ["hi", "हिन्दी"]].map(([k, n]) => `<button data-lang="${k}" aria-pressed="${k === lang}">${n}</button>`).join("")}</div></div>
       <div class="phone" id="phone"></div></div>`,
 
@@ -63,12 +61,11 @@ function show(i, push = true) {
   stopSound();
   now = Math.max(0, Math.min(screens.length - 1, i));
   root.innerHTML = `<section class="screen on" data-screen="${now}">${screens[now]()}</section>`;
-  dots.innerHTML = screens.map((_, k) => `<button role="tab" aria-selected="${k === now}" aria-label="Step ${k + 1} of ${screens.length}" class="${k < now ? "done" : k === now ? "now" : ""}" data-go="${k}"></button>`).join("");
+  dots.innerHTML = PARTS.map(([name, a, z, go]) => `<button ${now >= a && now <= z ? 'aria-current="step"' : ""} class="${now > z ? "done" : now >= a ? "now" : ""}" data-go="${go}">${name}</button>`).join("");
   if (push) history.pushState({ i: now }, "", now ? `#${now}` : location.pathname);
   scrollTo(0, 0);
-  if (now === 0) wire(root, S.person, S.person.at);
-  if (now === 5) S.voices.forEach((v) => wire($(`[data-voice="${v.call}"]`), v));
-  if (now === 7) ring();
+  if (now === 0) voices();
+  if (now === 6) ring();
 }
 addEventListener("popstate", (e) => show(e.state?.i ?? 0, false));
 addEventListener("keydown", (e) => { if (e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") show(now + 1); if (e.key === "ArrowLeft") show(now - 1); });
@@ -80,8 +77,20 @@ document.addEventListener("click", (e) => {
   else if (t.dataset.blame) { blamed = t.dataset.blame; show(now + 1); }
   else if ("yes" in t.dataset) yes(t);
   else if ("no" in t.dataset) $("[data-note]").textContent = "Fine. It waits here, and reminds you before the next promise to a customer breaks.";
-  else if (t.dataset.lang) { lang = t.dataset.lang; show(7, false); }
+  else if (t.dataset.lang) { lang = t.dataset.lang; show(6, false); }
 });
+
+// ---- the three voices: only the sentence that matters, one after the other if you like ----
+function voices() {
+  let all = false;
+  const box = (k) => $(`[data-voice="${S.voices[k].call}"]`), play = (k) => $("[data-play]", box(k)).click(), more = $("[data-all]"), why = $(".acts [data-next]");
+  const heard = () => { more.classList.replace("go", "quiet"); why.classList.replace("quiet", "go"); };
+  S.voices.forEach((v, k) => {
+    wire(box(k), v, v.at, v.until + 0.15, () => { if (all && k + 1 < S.voices.length) play(k + 1); else { all = false; heard(); } });
+    box(k).onclick = (e) => { if (e.isTrusted) all = false; if (!e.target.closest("[data-play],[data-bars]")) play(k); };
+  });
+  more.onclick = () => { all = true; play(0); };
+}
 
 async function yes(btn) {
   btn.disabled = true;
@@ -90,7 +99,7 @@ async function yes(btn) {
     if (c?.state === "waiting") await fetch(`api/cases/${c.id}/approve`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: c.version, who: "Visitor" }) });
   } catch {}
   $("[data-note]").textContent = `Approved by you. ${S.fix.owner} has it now.`;
-  setTimeout(() => show(7), 900);
+  setTimeout(() => show(6), 900);
 }
 
 // ---- the call back: you are the customer ----
@@ -108,7 +117,7 @@ async function talk(p, c) {
   const put = (who, text) => { box.insertAdjacentHTML("beforeend", `<p class="${who}">${esc(text)}</p>`); box.scrollTop = 1e6; };
   const bot = async (key, then) => { busy = true; ans.innerHTML = ""; put("bot", c.lines[key]); const sound = say(`audio/cb-${lang}-${key}.m4a`); options(then); busy = false; await sound; };
   const options = (list) => { ans.innerHTML = list.map(([m, t]) => `<button data-m="${m}">${esc(t)}</button>`).join(""); ans.querySelectorAll("button").forEach((b) => (b.onclick = () => hear(b.dataset.m, b.textContent))); };
-  const end = async (key, outcome) => { talkState = outcome; form.remove(); await bot(key, []); setTimeout(() => { if (now === 7) show(8); }, 700); };
+  const end = async (key, outcome) => { talkState = outcome; form.remove(); await bot(key, []); setTimeout(() => { if (now === 6) show(7); }, 700); };
   const hear = (means, text) => {
     if (busy) return;
     put("me", text);

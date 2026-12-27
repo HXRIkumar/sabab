@@ -20,7 +20,7 @@ def main():
             page.on("pageerror", lambda x, e=errors: e.append(str(x)))
             if "story" in what:
                 page.goto(URL)
-                for i in range(9):
+                for i in range(8):
                     page.wait_for_selector(f'[data-screen="{i}"]')
                     page.wait_for_timeout(1100)
                     page.screenshot(path=str(out / f"{w}-story{i}.png"), full_page=True)
@@ -29,9 +29,9 @@ def main():
                     print(w, i, "wide by", over, "height", tall)
                     if i == 2:
                         page.click("[data-blame]")
-                    elif i == 6:
+                    elif i == 5:
                         page.click("[data-yes]")
-                    elif i == 7:
+                    elif i == 6:
                         page.click("#phone .go")
                         page.wait_for_timeout(900)
                         page.click('.answers button[data-m="yes"]')

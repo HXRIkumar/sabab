@@ -4,20 +4,19 @@
  "voices": [
   {
    "call": "K01954",
-   "en": "For every transfer you ask our company for an invoice, and the supplier got nothing."
+   "en": "Always an invoice. Supplier got nothing."
   },
   {
    "call": "K01909",
-   "en": "You ask for an invoice on every transfer, and the supplier didn't get the money."
+   "en": "Always an invoice. Supplier not paid."
   },
   {
-   "call": "K02045"
+   "call": "K02040"
   }
  ],
  "words": {
   "open": "Your customers already told you why the score fell.",
-  "lead": "Nadia was one of them. Her supplier wasn’t paid, so she left work to call her bank. They said somebody would ring her <b>within a week</b>. Nobody did.",
-  "hear": "Hear her call",
+  "lead": "Three languages. <b>One reason.</b>",
   "fell": "That week, the score fell to {now}.",
   "cause": "The bank wanted one more invoice.",
   "change": "{change}, {day}. Nobody linked it to the score.",

@@ -79,7 +79,7 @@ I kept the failures, because they shaped the design. Every round is in [results/
 - It has only met a made-up bank. Real calls are messier, and real banks have more than one problem a week.
 - My made-up callers ask about Ramadan hours in summer weeks. I noticed after the exam and left the exam as it was. The page calls the topic "Branch opening hours".
 - I wrote both the banks and the system. New wording was sealed before each exam, but it is still my wording.
-- **The ears are the weakest part.** The free model mishears about a third of Arabic and Hinglish words, and from sound alone it finds 46 of 62 promises. The voices are computer voices, so a real bad line will be harder still. The 16 calls you can play on the page were recorded again with ElevenLabs voices and heard by ElevenLabs Scribe. There it misheard 13 of 163 Arabic words, the free model 26.
+- **The ears are the weakest part.** The free model mishears about a third of Arabic and Hinglish words, and from sound alone it finds 46 of 62 promises. The voices are computer voices, so a real bad line will be harder still. For the page, 16 calls were recorded again with ElevenLabs voices and heard by ElevenLabs Scribe. There it misheard 13 of 163 Arabic words, the free model 26.
 - The repair steps in the story are written by me. The small model's drafts didn't pass my checks ("ask the customer to wait"). In `make live`, GPT-6 Luna drafts them.
 - Encryption at rest, user roles and deleting by age are not built.
 - The paid services in `make live` are connected but have not been run yet.

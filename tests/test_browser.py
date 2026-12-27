@@ -58,7 +58,7 @@ def true_start(claim):
 
 
 def test_tapping_a_claim_plays_its_exact_second(page):
-    page.goto(URL + "#5")
+    page.goto(URL)
     for v in STORY["voices"]:
         at = heard_from(page, f'[data-play="{v["call"]}"]', v)
         assert abs(at - v["at"]) < 0.15, "the player starts where the claim points"
@@ -81,13 +81,13 @@ def test_the_whole_story_on_a_phone_and_her_no_keeps_it_open(page):
     page.goto(URL)
     page.click("[data-next]"), page.click("[data-next]"), page.click('[data-blame="hours"]')
     assert "wasn't" in page.locator("h2").inner_text()
-    page.click("[data-next]"), page.click("[data-next]"), page.click("[data-next]"), page.click("[data-yes]")
+    page.click("[data-next]"), page.click("[data-next]"), page.click("[data-yes]")
     page.wait_for_selector("#phone .go")
     page.click("#phone .go")
     page.click('.answers button[data-m="yes"]')
     page.fill(".type input", "yes but the money still isn't there")
     page.click(".type button")
-    page.wait_for_selector('[data-screen="8"]', timeout=25000)
+    page.wait_for_selector('[data-screen="7"]', timeout=25000)
     assert "said no" in page.locator("h1").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert not page.errors

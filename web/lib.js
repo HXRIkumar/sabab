@@ -23,13 +23,14 @@ export function bars(v) {
 export function player(v, label, small) {
   return `<button class="play" data-play="${esc(v.call)}"><span class="btn">${PLAY}</span><span>${label}<small>${small ?? `opens at ${mmss(v.at)}`}</small></span></button>`;
 }
-export function wire(root, v, from = v.at) {
+export function wire(root, v, from = v.at, to = null, done = null) {
   const btn = $(`[data-play="${v.call}"]`, root), strip = $("[data-bars]", root), all = strip ? [...strip.children] : [];
   const me = {
     paint() { const k = (audio.currentTime / v.seconds) * all.length; all.forEach((b, i) => b.classList.toggle("past", i <= k)); },
     idle() { $(".btn", btn).innerHTML = PLAY; all.forEach((b) => b.classList.remove("past")); },
   };
-  const start = (sec) => {
+  const start = (sec, end = null) => {
+    me.to = end;
     if (current && current !== me) current.idle();
     current = me;
     const src = new URL(`audio/${v.call}.m4a`, location.href).href;
@@ -40,10 +41,14 @@ export function wire(root, v, from = v.at) {
     };
     if (audio.src !== src) { audio.src = src; audio.addEventListener("loadedmetadata", go, { once: true }); audio.load(); } else go();
   };
-  btn.onclick = () => (current === me && !audio.paused ? stopSound() : start(from));
+  btn.onclick = () => (current === me && !audio.paused ? stopSound() : start(from, to));
+  me.done = done;
   if (strip) strip.onclick = (e) => { const r = strip.getBoundingClientRect(); start(((e.clientX - r.left) / r.width) * v.seconds); };
 }
-audio.ontimeupdate = () => current?.paint?.();
+audio.ontimeupdate = () => {
+  current?.paint?.();
+  if (current?.to && !audio.paused && audio.currentTime >= current.to) { const { done } = current; stopSound(); done?.(); }
+};
 audio.onended = () => stopSound();
 export const say = (src) => new Promise((done) => { stopSound(); audio.src = src; audio.onended = () => { audio.onended = () => stopSound(); done(); }; audio.play().catch(() => done()); });
 
