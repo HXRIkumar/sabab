@@ -28,7 +28,7 @@ def again(name):
 def main():
     exam, hard, second, third = (load(n)["total"] if load(n) else None for n in ("sealed-exam", "sealed-hard-exam", "second-exam", "third-exam"))
     base, sound, chaos, big = load("baseline-sealed"), load("hearing-sealed"), load("chaos"), load("baseline-sealed-gpt-6-luna")
-    base = base and base["total"]
+    base, big = base["total"], big["total"]
     now, last = again("sealed"), third or second
     pc = lambda x: f"{100 * x:.0f}%"
     b = lambda k, f=str: f(base[k]) if base else "not run"
@@ -52,12 +52,18 @@ def main():
     proof = [
         dict(big=f"{exam['causes_found']} of {exam['causes']}", title="hidden reasons found in calls it had never seen.", text=f"I hid 12 causes in a made-up bank with 5,000 calls, sealed it, and opened it once. In the 4 quiet weeks it blamed {'nothing' if not exam['false_alarms'] else exam['false_alarms']}."),
         dict(title="Next to the simple way.", text="The same calls, given to one language model: one prompt for each call, one prompt for each week.",
-             table=dict(head=["", "Sabab", "One prompt for each call"], rows=[["Right cause and right change", f"{exam['causes_found']} of 12", b("causes_found") + " of 12"], ["False alarms in 4 quiet weeks", str(exam["false_alarms"]), b("false_alarms")], ["Quotes that are not the customer's words", f"0 of {exam['quotes_checked']:,}", f"{b('quotes_made_up')} of {b('quotes_checked')}"],
-                        ["Promises found, with the right day", pc(last["promise_recall"]), b("promise_recall", pc)], ["Listed promises that are real", pc(last["promise_precision"]), b("promise_precision", pc)]]),
-             foot=f"Blaming the topic that rose the most is right in {b('loudest_right')} of 12 weeks. The simple way uses a 2B model on the same computer and sees 60 calls a week. A big paid model will do better. That test is ready, and runs with a key." + (f" With GPT-6 Luna: {big['total']['causes_found']} of 12." if big else "")),
+             table=dict(head=["", "Sabab", "GPT-6 Luna", "2B model"], rows=[["Right cause and right change", f"{exam['causes_found']} of 12", f"{big['causes_found']} of 12", b("causes_found") + " of 12"], ["False alarms in 4 quiet weeks", str(exam["false_alarms"]), str(big["false_alarms"]), b("false_alarms")],
+                        ["Quotes that are not the customer's words", f"0 of {exam['quotes_checked']:,}", f"{big['quotes_made_up']} of {big['quotes_checked']}", f"{b('quotes_made_up')} of {b('quotes_checked')}"],
+                        ["Promises found, with the right day", pc(last["promise_recall"]), pc(big["promise_recall"]), b("promise_recall", pc)], ["Listed promises that are real", pc(last["promise_precision"]), pc(big["promise_precision"]), b("promise_precision", pc)]]),
+             foot=f"The simple way sees 60 calls a week. Blaming the topic that rose the most is right in {b('loudest_right')} of 12 weeks. My promise numbers are from the third exam. In the first one, on the same calls as GPT-6 Luna, only {pc(exam['promise_precision'])} of my list was real, so there it was better than me."),
+        dict(title="It fits what a feedback team already has.", text="Nothing gets thrown away. Sabab sits between the score and the ticket.",
+             table=dict(head=["You have", "Sabab adds"], rows=[["Surveys and a score", "Which group of customers really fell, and when a dip is only chance"], ["Topics and key drivers", "A trial. One is the cause, the others go free, each with a reason"],
+                        ["Tickets", "One case for one cause, with an owner and everybody who is waiting"], ["A closed ticket", "A call to the customer. Only their own yes closes it"]])),
+        dict(big="83%", title="My own small model picks the right next step.", text="That is Switchboard, my project for support chats. I trained a 2B model on 4,000 chats between people. On chats it had never seen, GPT-6 Luna gets 72%. Mine does 66% of the steps alone, and 94% of those are right. It runs on a laptop, with no network.",
+             foot="Switchboard is a separate project with its own tests: github.com/HXRIkumar/switchboard. It is not connected to Sabab yet."),
         dict(big=f"{pc(sound['within_1s'])}", title="of claims open within one second of the true moment.", text=f"{sound['calls']} calls have real sound: {sound['languages']['en']} English, {sound['languages']['ar']} Arabic, {sound['languages']['hi']} Hinglish. Sabab hears them itself, on this computer. It gets words wrong and still knows the second, because the pauses are cut before any model hears a word.",
              nums=[[pc(sound["words_wrong"]["en"]), "of English words misheard"], [pc(sound["words_wrong"]["ar"]), "of Arabic words misheard"], [pc(sound["words_wrong"]["hi"]), "of Hinglish words misheard"], [f"{sound['promises_right_day']} of {sound['promises']}", "promises found from sound alone, with the right day"]],
-             foot="A free model does the hearing here, and computer voices do the talking. Better Arabic ears are the first thing I would work on."),
+             foot="These numbers are from a free model and simple computer voices. The 16 calls you can play here were recorded again with ElevenLabs voices and heard by ElevenLabs. On those, it misheard 8% of the Arabic words, the free model 16%."),
         dict(title="What went wrong.", text=f"In the first exam it found {pc(exam['promise_recall'])} of the promises, but only {pc(exam['promise_precision'])} of its list was real. The Arabic word for “bank” looked like the start of “we will”. I fixed the reasons and wrote new exams with new sentences.",
              nums=[[pc(e["promise_precision"]), f"of the list was real, {n} exam"] for n, e in (("first", exam), ("second", second), ("third", third)) if e]),
         dict(title="Where it breaks.", text="It never blamed the wrong thing in these tests. But with too few calls or answers it stops finding the cause, and says so.",
@@ -66,10 +72,11 @@ def main():
              foot="The bank, the customers, their calls and their answers are simulated. In the kill test a script pressed “yes”."),
     ]
     (ROOT / "web/data/proof.json").write_text(json.dumps(dict(sections=proof), ensure_ascii=False))
-    table = ["| On calls it had never seen | Sabab | One prompt for each call | Promised |", "|---|---|---|---|"]
+    table = ["| On calls it had never seen | Sabab | One prompt for each call, GPT-6 Luna (small 2B model) | Promised |", "|---|---|---|---|"]
     for name, want, got, _, simple in rows:
-        table.append(f"| {name[2:].capitalize()} | **{got}** | {simple} | {want} |")
-    table += ["", f"First exam of promise 4: only {pc(exam['promise_precision'])} of the list was real. Second: {pc(second['promise_precision'])}. Third, new sentences again: {pc(last['promise_precision'])}. From real sound: {sound['promises_right_day']} of {sound['promises']} promises.", f"On a harder bank with speech errors and fewer answers: {hard['causes_found']} of 12 causes, {hard['wrong_blame']} wrong blames, {hard['false_alarms']} false alarms.", "The simple way uses Qwen3.5-2B and 60 calls a week. `make live` repeats it with GPT-6 Luna."]
+        paid = {"1": f"{big['causes_found']} of 12, {big['false_alarms']} false alarm", "2": f"{big['quotes_made_up']} of {big['quotes_checked']}", "4": f"{pc(big['promise_recall'])} found, {pc(big['promise_precision'])} real"}.get(name[0])
+        table.append(f"| {name[2:].capitalize()} | **{got}** | {f'{paid} ({simple})' if paid else simple} | {want} |")
+    table += ["", f"First exam of promise 4: only {pc(exam['promise_precision'])} of the list was real. Second: {pc(second['promise_precision'])}. Third, new sentences again: {pc(last['promise_precision'])}. From real sound: {sound['promises_right_day']} of {sound['promises']} promises.", f"On a harder bank with speech errors and fewer answers: {hard['causes_found']} of 12 causes, {hard['wrong_blame']} wrong blames, {hard['false_alarms']} false alarms.", "The simple way sees 60 calls a week. " + f"In the first exam GPT-6 Luna was better at promises than my first version: {pc(big['promise_precision'])} of its list was real, {pc(exam['promise_precision'])} of mine."]
     readme = (ROOT / "README.md").read_text()
     a, z = "<!-- RESULTS -->", "<!-- /RESULTS -->"
     if z not in readme:

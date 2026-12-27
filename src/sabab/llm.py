@@ -62,6 +62,7 @@ class OpenAI:
 
     def __call__(self, system: str, user: str, most: int) -> str:
         i, o = PRICE[self.name]
+        most += 1000  # it thinks before it writes, and the thinking counts. Without this room its answers were cut off
         worst = (len((system + user).encode()) * i + most * o) / 1e6
         if worst > self.left:
             raise OverBudget(f"{self.left:.4f} dollars left, this call could cost {worst:.4f}")

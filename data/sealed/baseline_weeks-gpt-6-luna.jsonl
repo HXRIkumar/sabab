@@ -1,0 +1,16 @@
+{"key": "c6b73d3a41756f2a0ed8", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Salary payments missing or delayed\",\"change\":\"X017\"}"}
+{"key": "ed8cbb82c077b245c319", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Network B OTPs not arriving\",\"change\":\"X023\"}"}
+{"key": "1d425f740915eaa85a17", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Business transfers delayed by added invoice checks\",\"change\":\"X029\"}"}
+{"key": "0f57eb1c3c90940b6378", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"New minimum-balance fees on student accounts\",\"change\":\"X034\"}"}
+{"key": "783b52d35d9eabf89cdd", "model": "gpt-6-luna", "answer": "{\"broke\":false,\"problem\":\"No score decline this week\",\"change\":null}"}
+{"key": "5ae3590d531c1958ce19", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"India transfers delayed after partner-bank switch\",\"change\":\"X045\"}"}
+{"key": "90351186bfcc94d13abc", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Arabic phone menu loops prevent callers reaching agents\",\"change\":\"X051\"}"}
+{"key": "65c2a7949a1353745fda", "model": "gpt-6-luna", "answer": "{\"broke\":false,\"problem\":\"Score rose above usual; nothing broke\",\"change\":null}"}
+{"key": "fa40e70e815dfa9362de", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Al Ain cash machines are retaining cards\",\"change\":\"X064\"}"}
+{"key": "b4c268bb995c4f9aaa73", "model": "gpt-6-luna", "answer": "{\"broke\":false,\"problem\":\"No score drop; score stayed at usual level\",\"change\":null}"}
+{"key": "f7982534efb3b60fe58b", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Sharjah card delivery delays\",\"change\":\"X074\"}"}
+{"key": "1e6ba183e80c09d5dc0b", "model": "gpt-6-luna", "answer": "{\"broke\":false,\"problem\":\"Score increased, not fell\",\"change\":null}"}
+{"key": "b7dc2f9b2a3a1f947f3d", "model": "gpt-6-luna", "answer": "{\"broke\":false,\"problem\":\"No score fall; this week’s score is above usual\",\"change\":null}"}
+{"key": "ba92c0c545103db0ff84", "model": "gpt-6-luna", "answer": "{\"broke\":false,\"problem\":\"Score increased from usual; nothing broke\",\"change\":null}"}
+{"key": "beea272ec10fd1c6022d", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Gold-buying callers received poor support after in-app gold launch\",\"change\":\"X095\"}"}
+{"key": "579abef41b116c1bd8aa", "model": "gpt-6-luna", "answer": "{\"broke\":true,\"problem\":\"Premium clients’ reward points disappeared or showed zero\",\"change\":\"X101\"}"}

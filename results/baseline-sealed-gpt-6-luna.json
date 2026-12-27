@@ -1,0 +1,213 @@
+{
+ "total": {
+  "bank": "sealed",
+  "method": "one prompt per call, one per week",
+  "model": "gpt-6-luna",
+  "calls": 960,
+  "causes_found": 9,
+  "causes": 12,
+  "false_alarms": 1,
+  "quiet_weeks": 4,
+  "quotes_checked": 960,
+  "quotes_made_up": 5,
+  "promises": 282,
+  "promise_recall": 0.9858,
+  "promise_precision": 0.748,
+  "loudest_right": 6,
+  "seconds": 598
+ },
+ "weeks": [
+  {
+   "week": 4,
+   "kind": "cause",
+   "hidden": "Salary shows up late",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Salary payments missing or delayed",
+    "change": "X017"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 5,
+   "kind": "cause",
+   "hidden": "The login code never comes",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Network B OTPs not arriving",
+    "change": "X023"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 6,
+   "kind": "cause",
+   "hidden": "Supplier payments held for papers",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Business transfers delayed by added invoice checks",
+    "change": "X029"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 7,
+   "kind": "cause",
+   "hidden": "Students charged a low balance fee",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "New minimum-balance fees on student accounts",
+    "change": "X034"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 8,
+   "kind": "noise",
+   "hidden": null,
+   "ok": true,
+   "said": {
+    "broke": false,
+    "problem": "No score decline this week",
+    "change": null
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 9,
+   "kind": "cause",
+   "hidden": "Money sent home takes days",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "India transfers delayed after partner-bank switch",
+    "change": "X045"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 10,
+   "kind": "cause",
+   "hidden": "The phone menu goes in circles",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Arabic phone menu loops prevent callers reaching agents",
+    "change": "X051"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 11,
+   "kind": "cause",
+   "hidden": "Refunds are stuck",
+   "ok": false,
+   "said": {
+    "broke": false,
+    "problem": "Score rose above usual; nothing broke",
+    "change": null
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 12,
+   "kind": "cause",
+   "hidden": "Cash machines keep the card",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Al Ain cash machines are retaining cards",
+    "change": "X064"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 13,
+   "kind": "mix",
+   "hidden": null,
+   "ok": true,
+   "said": {
+    "broke": false,
+    "problem": "No score drop; score stayed at usual level",
+    "change": null
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 14,
+   "kind": "cause",
+   "hidden": "New cards don't arrive",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Sharjah card delivery delays",
+    "change": "X074"
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 15,
+   "kind": "mix",
+   "hidden": null,
+   "ok": true,
+   "said": {
+    "broke": false,
+    "problem": "Score increased, not fell",
+    "change": null
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 16,
+   "kind": "cause",
+   "hidden": "The app closes at the face scan",
+   "ok": false,
+   "said": {
+    "broke": false,
+    "problem": "No score fall; this week’s score is above usual",
+    "change": null
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 17,
+   "kind": "cause",
+   "hidden": "Bank letters take weeks",
+   "ok": false,
+   "said": {
+    "broke": false,
+    "problem": "Score increased from usual; nothing broke",
+    "change": null
+   },
+   "loudest_right": true
+  },
+  {
+   "week": 18,
+   "kind": "noise",
+   "hidden": null,
+   "ok": false,
+   "said": {
+    "broke": true,
+    "problem": "Gold-buying callers received poor support after in-app gold launch",
+    "change": "X095"
+   },
+   "loudest_right": false
+  },
+  {
+   "week": 19,
+   "kind": "cause",
+   "hidden": "Reward points disappeared",
+   "ok": true,
+   "said": {
+    "broke": true,
+    "problem": "Premium clients’ reward points disappeared or showed zero",
+    "change": "X101"
+   },
+   "loudest_right": true
+  }
+ ]
+}

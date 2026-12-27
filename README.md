@@ -4,7 +4,7 @@
 
 **When your score falls, Sabab listens to every call, finds the one reason, gets it fixed, and calls the customer back to make sure.**
 
-<img src="docs/images/story.png" width="820" alt="A screen that says: It wasn't Ramadan. Three suspects are crossed out, each with a reason. One is marked in yellow: supplier payments held for papers.">
+<img src="docs/images/story.png" width="820" alt="A screen that says: It wasn't the opening hours. Three suspects are crossed out, each with a reason. One is marked in yellow: supplier payments held for papers.">
 
 <sub>The bank, its customers and their calls are made up. The analysis is real.</sub>
 
@@ -49,17 +49,17 @@ Most tools count topics. But the topic that rose the most is often harmless, and
 ## Results
 
 <!-- RESULTS -->
-| On calls it had never seen | Sabab | One prompt for each call | Promised |
+| On calls it had never seen | Sabab | One prompt for each call, GPT-6 Luna (small 2B model) | Promised |
 |---|---|---|---|
-| Finds the cause | **12 of 12, 0 false alarms in 4 quiet weeks** | 7 of 12, 4 false alarms | 10 of 12, 0 false alarms |
-| Never makes up a quote | **0 of 1247** | 32 of 960 | 0 of at least 300 |
+| Finds the cause | **12 of 12, 0 false alarms in 4 quiet weeks** | 9 of 12, 1 false alarm (7 of 12, 4 false alarms) | 10 of 12, 0 false alarms |
+| Never makes up a quote | **0 of 1247** | 5 of 960 (32 of 960) | 0 of at least 300 |
 | Opens the exact second | **0.0 s middle, 0.07 s in 95%, 136 calls** | gives no second | 1 s middle, 3 s in 95%, 120 calls |
-| Hears every promise | **98% found, 99% real** | 10% found, 29% real | 90% found, 90% real |
+| Hears every promise | **98% found, 99% real** | 99% found, 75% real (10% found, 29% real) | 90% found, 90% real |
 | Keeps its word when killed | **60 kills, nothing lost, nothing twice, 3 cases closed** | has no memory to lose | 50 kills, 3 closed cases |
 
 First exam of promise 4: only 48% of the list was real. Second: 81%. Third, new sentences again: 99%. From real sound: 46 of 62 promises.
 On a harder bank with speech errors and fewer answers: 11 of 12 causes, 0 wrong blames, 0 false alarms.
-The simple way uses Qwen3.5-2B and 60 calls a week. `make live` repeats it with GPT-6 Luna.
+The simple way sees 60 calls a week. In the first exam GPT-6 Luna was better at promises than my first version: 75% of its list was real, 48% of mine.
 <!-- /RESULTS -->
 
 ## What went wrong
@@ -74,8 +74,9 @@ I kept the failures, because they shaped the design. Every round is in [results/
 ## Limits
 
 - It has only met a made-up bank. Real calls are messier, and real banks have more than one problem a week.
+- My made-up callers ask about Ramadan hours in summer weeks. I noticed after the exam and left the exam as it was. The page calls the topic "Branch opening hours".
 - I wrote both the banks and the system. New wording was sealed before each exam, but it is still my wording.
-- **The ears are the weakest part.** The free model mishears about a third of Arabic and Hinglish words, and from sound alone it finds 46 of 62 promises. The voices are computer voices, so a real bad line will be harder still.
+- **The ears are the weakest part.** The free model mishears about a third of Arabic and Hinglish words, and from sound alone it finds 46 of 62 promises. The voices are computer voices, so a real bad line will be harder still. The 16 calls you can play on the page were recorded again with ElevenLabs voices and heard by ElevenLabs Scribe. There it misheard 13 of 163 Arabic words, the free model 26.
 - The repair steps in the story are written by me. The small model's drafts didn't pass my checks ("ask the customer to wait"). In `make live`, GPT-6 Luna drafts them.
 - Encryption at rest, user roles and deleting by age are not built.
 - The paid services in `make live` are connected but have not been run yet.
@@ -87,4 +88,4 @@ I kept the failures, because they shaped the design. Every round is in [results/
 - [Conduit](https://github.com/HXRIkumar/LLM-Gateway): money set aside before a request goes out.
 
 Open models used: multilingual-e5-small (MIT), Whisper large v3 turbo (MIT), Qwen3.5 (Apache 2.0), Supertonic 3 (OpenRAIL-M).
-The call back voices on the page were recorded once with ElevenLabs. `evals/say_lines.py` makes them again with no outside call.
+The voices you hear on the page were recorded once with ElevenLabs. `evals/say_lines.py` makes them again with no outside call.
