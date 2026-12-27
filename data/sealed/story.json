@@ -15,8 +15,8 @@
   }
  ],
  "words": {
-  "open": "Nadia’s supplier is still not paid.",
-  "lead": "She runs a small business. She left work to call her bank. They said somebody would ring her <b>within a week</b>. Nobody did.",
+  "open": "Your customers already told you why the score fell.",
+  "lead": "Nadia was one of them. Her supplier wasn’t paid, so she left work to call her bank. They said somebody would ring her <b>within a week</b>. Nobody did.",
   "hear": "Hear her call",
   "fell": "That week, the score fell to {now}.",
   "cause": "The bank wanted one more invoice.",
@@ -25,11 +25,11 @@
  },
  "names": {
   "cause": "Supplier payments held for papers",
-  "ramadan": "Ramadan opening hours",
+  "hours": "Branch opening hours",
   "hold": "Long waiting time on the phone"
  },
  "match": {
-  "ramadan": [
+  "hours": [
    "ramadan"
   ],
   "hold": [
@@ -39,11 +39,11 @@
  },
  "hints": {
   "cause": "Payments to suppliers are on hold",
-  "ramadan": "The topic everybody has heard about",
+  "hours": "The topic everybody has heard about",
   "hold": "People hate to wait"
  },
  "free": {
-  "ramadan": "It wasn't Ramadan.",
+  "hours": "It wasn't the opening hours.",
   "hold": "It wasn't the waiting."
  },
  "guilty": "{calls} calls. Usually {usual}. All from business customers, and only their score fell.",

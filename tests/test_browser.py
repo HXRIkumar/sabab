@@ -13,7 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 PORT = 4103
 URL = f"http://127.0.0.1:{PORT}/"
-TRUE = json.loads((ROOT / "data/sealed/audio_truth.json").read_text())
+TRUE = json.loads((ROOT / "data/sealed/audio_truth.json").read_text()) | json.loads((ROOT / "data/sealed/page.json").read_text())
 STORY = json.loads((ROOT / "web/data/story.json").read_text())
 BANK = json.loads((ROOT / "web/data/bank.json").read_text())
 
@@ -79,7 +79,7 @@ def test_every_week_with_sound_opens_at_its_second(page):
 
 def test_the_whole_story_on_a_phone_and_her_no_keeps_it_open(page):
     page.goto(URL)
-    page.click("[data-next]"), page.click("[data-next]"), page.click('[data-blame="ramadan"]')
+    page.click("[data-next]"), page.click("[data-next]"), page.click('[data-blame="hours"]')
     assert "wasn't" in page.locator("h2").inner_text()
     page.click("[data-next]"), page.click("[data-next]"), page.click("[data-next]"), page.click("[data-yes]")
     page.wait_for_selector("#phone .go")

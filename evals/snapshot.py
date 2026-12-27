@@ -21,6 +21,9 @@ OWNERS = [("chat|menu", "Contact centre"), ("app|password|face", "App team"), ("
           ("transfer|salar|payment", "Payments team"), ("refund|point|fee|loan", "Products and fees"), ("branch|letter|chequebook|banker", "Branch network"), ("", "Operations")]
 
 
+SHOWN = {"Ramadan opening hours": "Branch opening hours"}  # these made-up weeks are not in Ramadan, so the page names the topic, not the season
+
+
 def group(v):
     return GROUP.get(v, f"people in {v}" if v in bank.CITIES else f"customers on {v}")
 
@@ -52,6 +55,7 @@ def main():
     heard = {}  # calls with real audio use the seconds the system heard, not the estimate
     if (folder / "heard.json").exists():
         heard = json.loads((folder / ("heard-live.json" if "--live" in sys.argv else "heard.json")).read_text())
+        heard.update(json.loads((folder / "heard-page.json").read_text()))  # the calls a visitor can play, see evals/page.py
     ask = llm.Saved(folder / "said.jsonl", llm.OpenAI(0.05) if "--live" in sys.argv else llm.Local() if "--model" in sys.argv else None)
     conf = json.loads((folder / "story.json").read_text()) if (folder / "story.json").exists() else {}
     people, truth = data.by_id, bank.read_truth(folder)["calls"]
@@ -68,7 +72,8 @@ def main():
         if key not in titles:
             own = said(s["name"])
             clear = own.isascii() and len(own.split()) >= 4 and s["verdict"] == "cause"  # a customer's own sentence beats a model's name
-            titles[key] = f"“{own}”" if clear else llm.title(ask, lines_of(f, s["topic"], w)) or f"“{said(s['name'])}”"
+            name = f"“{own}”" if clear else llm.title(ask, lines_of(f, s["topic"], w)) or f"“{said(s['name'])}”"
+            titles[key] = SHOWN.get(name, name)
         return titles[key]
 
     def why(s, f, w):
